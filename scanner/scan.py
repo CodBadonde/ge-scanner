@@ -1,0 +1,204 @@
+#!/usr/bin/env python3
+"""GE scanner: ranks Old School RuneScape Grand Exchange flip candidates.
+
+Pulls the OSRS Wiki real-time price API, applies the trading model's filters
+(2% tax, mobile-mode thresholds, liquidity and sanity checks) and writes:
+  data/candidates.md   - human-readable ranked table (view on phone)
+  data/candidates.json - same data, machine-readable
+  data/history.csv     - top clean candidates per scan (capped)
+Data only: this never interacts with the game.
+"""
+import csv
+import json
+import os
+import sys
+import time
+import urllib.request
+from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+API = "https://prices.runescape.wiki/api/v1/osrs"
+TAX_EXEMPT = {13190}  # Old school bond
+TAX_CAP = 5_000_000
+UK = ZoneInfo("Europe/London")
+
+
+def load_config():
+    with open(os.path.join(ROOT, "config.json")) as f:
+        return json.load(f)
+
+
+def fetch(path, ua):
+    req = urllib.request.Request(API + path, headers={"User-Agent": ua})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def tax(sell, item_id):
+    if item_id in TAX_EXEMPT or sell < 50:
+        return 0
+    return min(sell * 2 // 100, TAX_CAP)
+
+
+def load_mapping(ua):
+    """Item names and buy limits, cached for 24h to keep requests light."""
+    path = os.path.join(DATA, "mapping.json")
+    if os.path.exists(path) and time.time() - os.path.getmtime(path) < 86400:
+        with open(path) as f:
+            cached = json.load(f)
+        if cached:
+            return {int(k): v for k, v in cached.items()}
+    raw = fetch("/mapping", ua)
+    mapping = {m["id"]: {"name": m["name"], "limit": m.get("limit") or 0} for m in raw}
+    with open(path, "w") as f:
+        json.dump(mapping, f, separators=(",", ":"))
+    return mapping
+
+
+def scan(cfg, mapping, latest, hour, now_s):
+    rows = []
+    for id_str, L in latest.items():
+        item_id = int(id_str)
+        m, v = mapping.get(item_id), hour.get(id_str)
+        if not m or not v:
+            continue
+        hi, lo, hi_t, lo_t = L.get("high"), L.get("low"), L.get("highTime"), L.get("lowTime")
+        if not (hi and lo and hi_t and lo_t):
+            continue
+
+        # freshness: both sides traded recently
+        age_hi, age_lo = (now_s - hi_t) / 60, (now_s - lo_t) / 60
+        if age_hi > cfg["maxAgeMin"] or age_lo > cfg["maxAgeMin"]:
+            continue
+
+        # liquidity: both sides active in the last hour
+        avg_hi, avg_lo = v.get("avgHighPrice"), v.get("avgLowPrice")
+        buys_h, sells_h = v.get("highPriceVolume") or 0, v.get("lowPriceVolume") or 0
+        if not (avg_hi and avg_lo):
+            continue
+        if buys_h < cfg["minVol1h"] or sells_h < cfg["minVol1h"]:
+            continue
+
+        # conservative prices (lesson L1): lower of live / 1h average on each side
+        buy = round(min(lo, avg_lo))
+        sell = round(min(hi, avg_hi))
+        if not (cfg["minPrice"] <= buy <= cfg["maxPrice"]):
+            continue
+
+        t = tax(sell, item_id)
+        net = sell - buy - t
+        roi = net / buy
+        if roi < cfg["minNetRoi"]:
+            continue
+
+        flags = []
+        spread, avg_spread = hi - lo, avg_hi - avg_lo
+        if avg_spread > 0 and spread > cfg["maxSpreadVs1h"] * avg_spread:
+            flags.append("WIDE_SPREAD")
+        mid, avg_mid = (hi + lo) / 2, (avg_hi + avg_lo) / 2
+        if abs(mid - avg_mid) / avg_mid > cfg["maxMoveVs1h"]:
+            flags.append("MOVING")
+        if hi < lo:
+            flags.append("INVERTED")
+
+        limit = m["limit"]
+        cap_qty = int(cfg["maxCapitalPerItem"] // buy)
+        qty = min(limit, cap_qty) if limit else cap_qty
+        if qty < 1:
+            continue
+
+        # expected value: we get ~phi of 4h volume on the thinner side
+        fill = min(1.0, min(buys_h, sells_h) * 4 * cfg["phi"] / qty)
+        net_cycle = net * qty
+        rows.append({
+            "expected": round(net_cycle * fill), "name": m["name"], "id": item_id,
+            "buy": buy, "sell": sell, "tax": t, "net": net, "roi": roi, "qty": qty,
+            "capital": buy * qty, "net_all": net_cycle, "limit": limit or None,
+            "sells_h": sells_h, "buys_h": buys_h,
+            "age_lo": round(age_lo), "age_hi": round(age_hi),
+            "flags": " ".join(flags) or "OK",
+        })
+    rows.sort(key=lambda r: (r["flags"] != "OK", -r["expected"]))
+    return rows
+
+
+def gp(n):
+    return f"{n:,}"
+
+
+def write_outputs(rows, passed, hour_ts, cfg, error=None):
+    now = datetime.now(timezone.utc)
+    stamp_uk = now.astimezone(UK).strftime("%Y-%m-%d %H:%M")
+    top = rows[: cfg["topN"]]
+    lines = [
+        "# GE Scanner – top candidates",
+        "",
+        f"**Updated:** {stamp_uk} UK time",
+    ]
+    if error:
+        lines += ["", f"**⚠️ LAST SCAN FAILED:** {error}", ""]
+    else:
+        h1 = datetime.fromtimestamp(hour_ts, timezone.utc).astimezone(UK).strftime("%H:%M")
+        lines += [
+            f"**1h volume window from:** {h1} UK · **{passed}** items passed filters",
+            "",
+            "Screening only. Prices must be confirmed live before any offer.",
+            "",
+            "| # | Item | Buy @ | Sell @ | Net/unit | ROI | Qty | Capital | Exp. net | Flags |",
+            "|---|---|---|---|---|---|---|---|---|---|",
+        ]
+        for i, r in enumerate(top, 1):
+            lines.append(
+                f"| {i} | {r['name']} | {gp(r['buy'])} | {gp(r['sell'])} | {gp(r['net'])} | "
+                f"{r['roi']*100:.1f}% | {r['qty']} | {gp(r['capital'])} | {gp(r['expected'])} | {r['flags']} |"
+            )
+        lines += [
+            "",
+            "Exp. net = net profit per 4h cycle × likely fill share. "
+            "Flags: MOVING = price >8% from the 1h average (dump/spike); "
+            "WIDE_SPREAD = spread >3× normal; INVERTED = instabuy below instasell.",
+        ]
+    with open(os.path.join(DATA, "candidates.md"), "w") as f:
+        f.write("\n".join(lines) + "\n")
+
+    with open(os.path.join(DATA, "candidates.json"), "w") as f:
+        json.dump({"updated_utc": now.isoformat(timespec="seconds"), "error": error,
+                   "passed": passed, "hour_window_ts": hour_ts, "candidates": top}, f, indent=1)
+
+    if error:
+        return
+    hist = os.path.join(DATA, "history.csv")
+    fields = ["time_utc", "id", "name", "buy", "sell", "net", "roi", "qty", "expected",
+              "sells_h", "buys_h", "flags"]
+    old = []
+    if os.path.exists(hist):
+        with open(hist) as f:
+            old = list(csv.DictReader(f))
+    new = [{"time_utc": now.isoformat(timespec="seconds"), **{k: r[k] for k in fields[1:]}}
+           for r in top if r["flags"] == "OK"][:15]
+    keep = (old + new)[-cfg["historyRowsMax"]:]
+    with open(hist, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows(keep)
+
+
+def main():
+    cfg = load_config()
+    os.makedirs(DATA, exist_ok=True)
+    try:
+        mapping = load_mapping(cfg["userAgent"])
+        latest = fetch("/latest", cfg["userAgent"])["data"]
+        hour = fetch("/1h", cfg["userAgent"])
+        rows = scan(cfg, mapping, latest, hour["data"], time.time())
+        write_outputs(rows, len(rows), hour["timestamp"], cfg)
+        print(f"OK: {len(rows)} passed, top: {[r['name'] for r in rows[:5]]}")
+    except Exception as e:  # record the failure so it is visible in the repo
+        write_outputs([], 0, 0, cfg, error=f"{type(e).__name__}: {e}")
+        print(f"ERROR: {e}", file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,14 @@
+{
+  "minPrice": 50000,
+  "maxPrice": 15000000,
+  "minNetRoi": 0.015,
+  "maxAgeMin": 30,
+  "minVol1h": 5,
+  "maxSpreadVs1h": 3,
+  "maxMoveVs1h": 0.08,
+  "maxCapitalPerItem": 4800000,
+  "phi": 0.10,
+  "topN": 40,
+  "historyRowsMax": 10000,
+  "userAgent": "ge-scanner (personal OSRS GE research; GitHub Actions; contact via GitHub repo)"
+}
