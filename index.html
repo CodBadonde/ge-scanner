@@ -195,6 +195,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const m = s.match(/^([\d.]+)\s*([kmb])?$/); if (!m) return 0; const v = parseFloat(m[1]);
     return v * ({k:1e3, m:1e6, b:1e9}[m[2]] || 1); };
   const liq = (r) => Math.min(r.sells_h, r.buys_h) * r.buy;
+  const trendPill = (t) => { if (t == null) return null; const s = el('span', 'pill ' + (t > 0.01 ? 'g' : t < -0.01 ? 'r' : 'm'), (t > 0.01 ? '▲ ' : t < -0.01 ? '▼ ' : '◆ ') + (t * 100).toFixed(1) + '%'); s.title = 'Price trend over the stored window (up to 24h)'; return s; };
+  const fillPill = (h) => (h == null ? null : el('span', 'pill ' + (h <= 1 ? 'g' : h <= 3 ? 'm' : 'a'), '⏱ ~' + (h < 1 ? '<1' : Math.round(h)) + 'h to fill'));
 
   let DATA = null, SPARK = {}, shown = 30;
   const state = { clean: true, big: false, two: false };
@@ -238,6 +240,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const right = el('div', 'right');
     right.append(el('div', 'big', '+' + short(r.expected)), el('span', 'pill g', '4h est.'), spark(r.id));
     c.append(name, right, m1, m2, m3);
+    const pr = el('div', 'flags'); [trendPill(r.trend), fillPill(r.fill_h)].forEach((x) => x && pr.append(x)); if (pr.childNodes.length) c.append(pr);
     if (r.flags !== 'OK') c.append(flagPills(r.flags));
     return c;
   }
@@ -246,7 +249,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const bad = /Above market|BELOW/.test(w.hint);
     const ok = /Filling/.test(w.hint);
     const c = el('div', 'card item ' + (ok && !bad ? 'c-green' : bad ? 'c-red' : 'c-orange'));
-    c.dataset.pos = JSON.stringify({ id: w.id, name: w.name, side: w.side, qty: w.qty, price: w.price, cost: w.cost || 0, target: w.target || 0, high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0 });
+    c.dataset.pos = JSON.stringify({ id: w.id, name: w.name, side: w.side, qty: w.qty, price: w.price, cost: w.cost || 0, target: w.target || 0, high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0, trend: w.trend == null ? null : w.trend });
     const name = el('div', 'name', w.name); name.append(el('span', 'tag', w.side));
     const m1 = el('div', 'meta'); m1.append('Your offer: ', el('b', null, full(w.qty) + ' @ ' + full(w.price)));
     const m2 = el('div', 'meta'); if (w.high || w.low) m2.append('Buyers ', el('b', null, full(w.high)), ' · Sellers ', el('b', null, full(w.low)));
@@ -257,6 +260,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     if (w.side === 'BUY' && w.low) gap = (w.price - w.low) / w.price;
     right.append(el('span', 'pill ' + (ok && !bad ? 'g' : bad ? 'r' : 'a'), ok && !bad ? 'Filling' : (gap >= 0 ? '+' : '') + pct(gap, 1)), spark(w.id));
     c.append(name, right, m1, m2, m3);
+    const pr = el('div', 'flags'); [trendPill(w.trend), fillPill(w.fill_h)].forEach((x) => x && pr.append(x)); if (pr.childNodes.length) c.append(pr);
     return c;
   }
 
@@ -435,7 +439,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       const w = byId[p.id] || {};
       const side = (p.side || 'HOLD').toUpperCase();
       return { id: p.id, name: p.name || w.name || (p.note || '').split(' - ')[0] || String(p.id), side, qty: p.qty || 0, price: p.price || 0, cost: p.cost || 0, target: p.target || 0,
-        high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0, avg_lo: w.avg_lo || 0, buys_h: w.buys_h || 0, sells_h: w.sells_h || 0,
+        high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0, avg_lo: w.avg_lo || 0, buys_h: w.buys_h || 0, sells_h: w.sells_h || 0, trend: w.trend == null ? null : w.trend, fill_h: w.fill_h == null ? null : w.fill_h,
         hint: hint(side, p.price || 0, p.cost || 0, w.high || 0, w.low || 0) };
     });
   };
@@ -464,6 +468,9 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     } else if (s === 'SELL' || s === 'SOLD') {
       if (p && c) { const n = p - c - tax(p); line(s === 'SOLD' ? 'Profit: ' : 'Profit if sold: ', b((n * q >= 0 ? '+' : '') + full(n * q), n >= 0 ? 'up' : 'dn'), ' (', b(full(n) + ' each'), ', tax ' + full(tax(p) * q) + ')'); }
       if (c) line('Break-even: ', b(full(be(c))));
+      if (c && p && p < be(c)) line(b('⚠ Below break-even — this locks in a loss of ' + full((be(c) - p) * q) + '. Only do this as a planned stop-loss.', 'dn'));
+      if (s === 'SELL' && cur.trend != null && cur.trend < -0.01) line('Price is falling (' + (cur.trend * 100).toFixed(1) + '%) — pricing at or just under live buyers fills faster.');
+      $('sh-save').textContent = (c && p && p < be(c)) ? 'Save anyway' : 'Save';
       if (s === 'SOLD' && cur.side === 'SELL' && q && q < cur.qty) line('Remaining ', b(full(cur.qty - q)), ' stay listed at ', b(full(cur.price)));
       if (!c) line('Enter what you paid each so profit can be worked out.');
     } else line('Removes this offer from your list (logged).');
@@ -488,7 +495,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       // a filled BUY usually becomes a SELL: pre-fill sensible values
       const next = p.side === 'BUY' ? 'SELL' : p.side === 'SELL' ? 'SOLD' : p.side;
       open({ id: p.id, name: p.name, existing: true, side: p.side, qty: p.qty, avg_hi: p.avg_hi,
-        target: p.target, price: next === 'SELL' ? (p.target || Math.max(p.avg_hi || 0, p.high || 0) || p.price) : p.price, cost: p.side === 'BUY' ? p.price : p.cost, status: next });
+        target: p.target, trend: p.trend, price: next === 'SELL' ? ((p.trend != null && p.trend < -0.01 && p.high) ? Math.min(p.target || Infinity, p.high) : (p.target || Math.max(p.avg_hi || 0, p.high || 0) || p.price)) : p.price, cost: p.side === 'BUY' ? p.price : p.cost, status: next });
     } else {
       const r = JSON.parse(card.dataset.pick);
       open({ id: r.id, name: r.name, existing: false, qty: r.qty, price: r.buy, sell: r.sell, status: 'BUY' });

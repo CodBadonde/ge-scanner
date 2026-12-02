@@ -164,13 +164,14 @@ def scan(cfg, mapping, latest, hour, now_s):
         # expected value: we get ~phi of 4h volume on the thinner side
         fill = min(1.0, min(buys_h, sells_h) * 4 * cfg["phi"] / qty)
         net_cycle = net * qty
+        fill_h = round(qty / max(0.05, min(buys_h, sells_h) * cfg.get("fillShare", 0.2)), 1)
         rows.append({
             "expected": round(net_cycle * fill), "name": m["name"], "id": item_id,
             "buy": buy, "sell": sell, "tax": t, "net": net, "roi": roi, "qty": qty,
             "capital": buy * qty, "net_all": net_cycle, "limit": limit or None,
             "sells_h": sells_h, "buys_h": buys_h,
             "age_lo": round(age_lo), "age_hi": round(age_hi),
-            "flags": " ".join(flags) or "OK",
+            "flags": " ".join(flags) or "OK", "fill_h": fill_h,
         })
     rows.sort(key=lambda r: (r["flags"] != "OK", -r["expected"]))
     return rows
@@ -236,6 +237,25 @@ def positions_report(cfg, mapping, latest, hour, now):
             "buys_h": v.get("highPriceVolume") or 0, "sells_h": v.get("lowPriceVolume") or 0,
             "hint": position_hint(p, high, low),
         })
+    return out
+
+
+def trend_map(min_age_h=3):
+    """% change of mid price over the stored window (>= min_age_h old), from spark.json."""
+    path = os.path.join(DATA, "spark.json")
+    out = {}
+    try:
+        with open(path) as f:
+            series = json.load(f).get("series", {})
+    except Exception:
+        return out
+    for k, pts in series.items():
+        if len(pts) < 2 or pts[-1][0] - pts[0][0] < min_age_h * 3600:
+            continue
+        a = (pts[0][1] + pts[0][2]) / 2
+        b = (pts[-1][1] + pts[-1][2]) / 2
+        if a:
+            out[int(k)] = round((b - a) / a, 4)
     return out
 
 
@@ -429,6 +449,13 @@ def main():
         rows = scan(cfg, mapping, latest, hour, now)
 
         watch = positions_report(cfg, mapping, latest, hour, now)
+        tr = trend_map()
+        for r in rows:
+            r["trend"] = tr.get(r["id"])
+        for w in watch:
+            w["trend"] = tr.get(w["id"])
+            side_vol = w["sells_h"] if w["side"] == "BUY" else w["buys_h"]
+            w["fill_h"] = round(w["qty"] / max(0.05, side_vol * cfg.get("fillShare", 0.2)), 1) if w["qty"] else None
         save_positions_history(watch)
         save_hourly_snapshot(cfg, mapping, latest, hour)
         save_sparks(rows[: cfg["topN"]], watch, latest, now)

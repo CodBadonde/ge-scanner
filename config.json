@@ -62,5 +62,6 @@
   "userAgent": "ge-scanner (personal OSRS GE research; GitHub Actions; contact via GitHub repo)",
   "exclude": {
     "13190": "Old school bond: becomes untradeable after a GE purchase; 10% fee to re-sell"
-  }
+  },
+  "fillShare": 0.2
 }
