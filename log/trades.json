@@ -98,6 +98,15 @@
       "qty": 14,
       "price": 865000,
       "cost": 825000
+    },
+    {
+      "ts": "2026-12-02T20:21:43.166Z",
+      "status": "SELL",
+      "id": 28939,
+      "name": "Sunfire fanatic chausses",
+      "qty": 7,
+      "price": 2125000,
+      "cost": 2050000
     }
   ],
   "closed": [
