@@ -89,6 +89,15 @@
       "qty": 10000,
       "price": 317,
       "cost": null
+    },
+    {
+      "ts": "2026-12-02T20:19:31.821Z",
+      "status": "CANCELLED",
+      "id": 34428,
+      "name": "Elemental amulet",
+      "qty": 14,
+      "price": 865000,
+      "cost": 825000
     }
   ],
   "closed": [
