@@ -33,25 +33,19 @@
     },
     {
       "id": 25416,
-      "side": "BUY",
-      "price": 166500,
-      "qty": 28,
-      "note": "Bloodbark legs - ABORT buy (14:52); sell any bought @173,500"
-    },
-    {
-      "id": 30810,
       "side": "SELL",
-      "price": 71000,
-      "qty": 29,
-      "note": "Glyphic contract - 29 bought 14:03",
-      "cost": 63000
+      "price": 173500,
+      "qty": 7,
+      "note": "Bloodbark legs ~7 bought (approx), buy aborted",
+      "cost": 166500
     },
     {
       "id": 4675,
-      "side": "BUY",
-      "price": 60000,
+      "side": "SELL",
+      "price": 62500,
       "qty": 70,
-      "note": "Ancient staff - ABORT buy (14:52); sell any bought @62,500"
+      "note": "Ancient staff 70 bought 15:04; fallback 62,000",
+      "cost": 60000
     },
     {
       "id": 8788,
@@ -64,7 +58,7 @@
       "id": 24635,
       "side": "BUY",
       "price": 19100,
-      "qty": 600,
+      "qty": 450,
       "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300"
     }
   ],
