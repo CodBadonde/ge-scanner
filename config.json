@@ -33,6 +33,72 @@
       "note": "Ancient staff 70 bought 15:04; fallback 62,000",
       "cost": 60000,
       "name": "Ancient staff"
+    },
+    {
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "side": "BUY",
+      "qty": 20,
+      "price": 887000,
+      "target": 928000,
+      "stop": 851520,
+      "opened": "2026-12-02T19:20:00Z",
+      "note": "Obsidian platebody - COM pick 19:20"
+    },
+    {
+      "id": 28939,
+      "name": "Sunfire fanatic chausses",
+      "side": "BUY",
+      "qty": 8,
+      "price": 2050000,
+      "target": 2135000,
+      "stop": 1968000,
+      "opened": "2026-12-02T19:20:00Z",
+      "note": "Sunfire fanatic chausses - COM pick 19:20"
+    },
+    {
+      "id": 22294,
+      "name": "Uncharged toxic trident (e)",
+      "side": "BUY",
+      "qty": 4,
+      "price": 3850000,
+      "target": 4010000,
+      "stop": 3696000,
+      "opened": "2026-12-02T19:20:00Z",
+      "note": "Uncharged toxic trident (e) - COM pick 19:20"
+    },
+    {
+      "id": 34428,
+      "name": "Elemental amulet",
+      "side": "BUY",
+      "qty": 14,
+      "price": 825000,
+      "target": 865000,
+      "stop": 792000,
+      "opened": "2026-12-02T19:20:00Z",
+      "note": "Elemental amulet - COM pick 19:20"
+    },
+    {
+      "id": 21298,
+      "name": "Obsidian helmet",
+      "side": "BUY",
+      "qty": 19,
+      "price": 546000,
+      "target": 574000,
+      "stop": 524160,
+      "opened": "2026-12-02T19:20:00Z",
+      "note": "Obsidian helmet - COM pick 19:20"
+    },
+    {
+      "id": 31081,
+      "name": "Antler guard",
+      "side": "BUY",
+      "qty": 40,
+      "price": 276000,
+      "target": 288000,
+      "stop": 264960,
+      "opened": "2026-12-02T19:20:00Z",
+      "note": "Antler guard - COM pick 19:20"
     }
   ],
   "topN": 100,
