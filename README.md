@@ -1,6 +1,6 @@
 # ge-scanner
 
-Screens the Old School RuneScape Grand Exchange every 15 minutes using the
+Screens the Old School RuneScape Grand Exchange every 10 minutes (on the hour, :10, :20 …) using the
 OSRS Wiki real-time price API, and ranks flip candidates after the 2% GE tax.
 
 **Latest results:** [`data/candidates.md`](data/candidates.md)

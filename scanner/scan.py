@@ -30,10 +30,55 @@ def load_config():
         return json.load(f)
 
 
-def fetch(path, ua):
-    req = urllib.request.Request(API + path, headers={"User-Agent": ua})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+def fetch(path, ua, tries=3):
+    """GET with retries and backoff (2s, 4s) for transient errors."""
+    last = None
+    for attempt in range(tries):
+        try:
+            req = urllib.request.Request(API + path, headers={"User-Agent": ua})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception as e:  # network error, HTTP 5xx/429, bad JSON
+            last = e
+            if attempt < tries - 1:
+                time.sleep(2 ** (attempt + 1))
+    raise RuntimeError(f"{path} failed after {tries} tries: {last}")
+
+
+def last_hour(ua):
+    """Build a fresh 1-hour window from the twelve newest 5-minute buckets.
+
+    The /1h endpoint can lag by hours; /5m buckets are close to real time.
+    Returns (per-item averages, window_end_ts, source). Falls back to /1h.
+    """
+    try:
+        newest = fetch("/5m", ua)
+        t0 = newest["timestamp"]
+        buckets = [newest["data"]]
+        for k in range(1, 12):
+            time.sleep(0.3)  # stay polite to the Wiki API
+            buckets.append(fetch(f"/5m?timestamp={t0 - 300 * k}", ua)["data"])
+        agg = {}
+        for b in buckets:
+            for id_str, v in b.items():
+                a = agg.setdefault(id_str, [0, 0, 0, 0])  # hi_sum, hi_vol, lo_sum, lo_vol
+                hv, lv = v.get("highPriceVolume") or 0, v.get("lowPriceVolume") or 0
+                if v.get("avgHighPrice") and hv:
+                    a[0] += v["avgHighPrice"] * hv
+                    a[1] += hv
+                if v.get("avgLowPrice") and lv:
+                    a[2] += v["avgLowPrice"] * lv
+                    a[3] += lv
+        hour = {
+            k: {"avgHighPrice": a[0] / a[1] if a[1] else None, "highPriceVolume": a[1],
+                "avgLowPrice": a[2] / a[3] if a[3] else None, "lowPriceVolume": a[3]}
+            for k, a in agg.items()
+        }
+        return hour, t0 + 300, "5m×12"
+    except Exception as e:
+        print(f"5m window failed, falling back to /1h: {e}", file=sys.stderr)
+        h = fetch("/1h", ua)
+        return h["data"], h["timestamp"] + 3600, "1h (fallback)"
 
 
 def tax(sell, item_id):
@@ -128,10 +173,15 @@ def gp(n):
     return f"{n:,}"
 
 
-def write_outputs(rows, passed, hour_ts, cfg, error=None):
+def uk(ts):
+    return datetime.fromtimestamp(ts, timezone.utc).astimezone(UK).strftime("%H:%M")
+
+
+def write_outputs(rows, passed, cfg, meta=None, error=None):
     now = datetime.now(timezone.utc)
     stamp_uk = now.astimezone(UK).strftime("%Y-%m-%d %H:%M")
     top = rows[: cfg["topN"]]
+    meta = meta or {}
     lines = [
         "# GE Scanner – top candidates",
         "",
@@ -140,9 +190,13 @@ def write_outputs(rows, passed, hour_ts, cfg, error=None):
     if error:
         lines += ["", f"**⚠️ LAST SCAN FAILED:** {error}", ""]
     else:
-        h1 = datetime.fromtimestamp(hour_ts, timezone.utc).astimezone(UK).strftime("%H:%M")
         lines += [
-            f"**1h volume window from:** {h1} UK · **{passed}** items passed filters",
+            f"**Data:** newest trade {uk(meta['latest_ts'])} · volume window ends {uk(meta['window_end'])} "
+            f"({meta['window_src']}) · **{passed}** items passed filters",
+        ]
+        for w in meta.get("warnings", []):
+            lines.append(f"\n**⚠️ {w}**")
+        lines += [
             "",
             "Screening only. Prices must be confirmed live before any offer.",
             "",
@@ -165,10 +219,10 @@ def write_outputs(rows, passed, hour_ts, cfg, error=None):
 
     with open(os.path.join(DATA, "candidates.json"), "w") as f:
         json.dump({"updated_utc": now.isoformat(timespec="seconds"), "error": error,
-                   "passed": passed, "hour_window_ts": hour_ts, "candidates": top}, f, indent=1)
+                   "passed": passed, "meta": meta, "candidates": top}, f, indent=1)
 
-    if error:
-        return
+    if error or meta.get("warnings"):
+        return  # don't pollute history with failed or stale scans
     hist = os.path.join(DATA, "history.csv")
     fields = ["time_utc", "id", "name", "buy", "sell", "net", "roi", "qty", "expected",
               "sells_h", "buys_h", "flags"]
@@ -189,15 +243,30 @@ def main():
     cfg = load_config()
     os.makedirs(DATA, exist_ok=True)
     try:
-        mapping = load_mapping(cfg["userAgent"])
-        latest = fetch("/latest", cfg["userAgent"])["data"]
-        hour = fetch("/1h", cfg["userAgent"])
-        rows = scan(cfg, mapping, latest, hour["data"], time.time())
-        write_outputs(rows, len(rows), hour["timestamp"], cfg)
-        print(f"OK: {len(rows)} passed, top: {[r['name'] for r in rows[:5]]}")
+        ua = cfg["userAgent"]
+        mapping = load_mapping(ua)
+        latest = fetch("/latest", ua)["data"]
+        hour, window_end, src = last_hour(ua)
+        now = time.time()
+
+        # staleness checks: if the feed itself is behind, say so loudly
+        latest_ts = max(max(v.get("highTime") or 0, v.get("lowTime") or 0) for v in latest.values())
+        warnings = []
+        if now - latest_ts > cfg["staleLatestMin"] * 60:
+            warnings.append(f"STALE FEED: newest trade is {round((now - latest_ts) / 60)} min old")
+        if now - window_end > cfg["staleWindowMin"] * 60:
+            warnings.append(f"STALE VOLUME WINDOW: ends {round((now - window_end) / 60)} min ago")
+
+        rows = scan(cfg, mapping, latest, hour, now)
+        meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
+                "warnings": warnings}
+        write_outputs(rows, len(rows), cfg, meta)
+        print(f"OK: {len(rows)} passed; window {src} ends {uk(window_end)}; "
+              f"warnings={warnings}; top: {[r['name'] for r in rows[:5]]}")
     except Exception as e:  # record the failure so it is visible in the repo
-        write_outputs([], 0, 0, cfg, error=f"{type(e).__name__}: {e}")
+        write_outputs([], 0, cfg, error=f"{type(e).__name__}: {e}")
         print(f"ERROR: {e}", file=sys.stderr)
+        sys.exit(1)  # mark the Action run red too (results file is still committed)
 
 
 if __name__ == "__main__":
