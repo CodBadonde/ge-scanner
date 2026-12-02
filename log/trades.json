@@ -1,5 +1,15 @@
 {
-  "events": [],
+  "events": [
+    {
+      "ts": "2026-12-02T17:52:57.260Z",
+      "status": "BUY",
+      "id": 11808,
+      "name": "Zamorak godsword",
+      "qty": 5,
+      "price": 13937000,
+      "cost": null
+    }
+  ],
   "closed": [
     {
       "id": 22557,
