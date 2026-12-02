@@ -43,15 +43,6 @@
       "name": "Ancient staff"
     },
     {
-      "id": 8788,
-      "side": "BUY",
-      "price": 988000,
-      "qty": 16,
-      "note": "CORE: Magic stone - then sell 1,030,000 (fallback 1,020,000); stop 943,000",
-      "name": "Magic stone",
-      "target": 1030000
-    },
-    {
       "id": 24635,
       "side": "SELL",
       "price": 19680,
