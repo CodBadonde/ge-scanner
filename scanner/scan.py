@@ -150,7 +150,8 @@ def scan(cfg, mapping, latest, hour, now_s):
 
         limit = m["limit"]
         cap_qty = int(cfg["maxCapitalPerItem"] // buy)
-        qty = min(limit, cap_qty) if limit else cap_qty
+        # no published limit: size to ~4h of the thinner side's real volume
+        qty = min(limit, cap_qty) if limit else min(cap_qty, max(1, int(min(buys_h, sells_h) * 4)))
         if qty < 1:
             continue
 
@@ -337,17 +338,18 @@ def write_outputs(rows, passed, cfg, meta=None, error=None):
             "",
             "Screening only. Prices must be confirmed live before any offer.",
             "",
-            "| # | Item | Buy @ | Sell @ | Net/unit | ROI | Qty | Capital | Exp. net | Flags |",
-            "|---|---|---|---|---|---|---|---|---|---|",
+            "| # | Item | Buy @ | Sell @ | Net/unit | ROI | Max qty (4h limit) | Capital at max | Net at max | Exp. net/4h | GP traded/h (thin side) | Trades/h buy/sell | Flags |",
+            "|---|---|---|---|---|---|---|---|---|---|---|---|---|",
         ]
         for i, r in enumerate(top, 1):
             lines.append(
                 f"| {i} | {r['name']} | {gp(r['buy'])} | {gp(r['sell'])} | {gp(r['net'])} | "
-                f"{r['roi']*100:.1f}% | {r['qty']} | {gp(r['capital'])} | {gp(r['expected'])} | {r['flags']} |"
+                f"{r['roi']*100:.1f}% | {r['qty']}{'' if r['limit'] else ' (no limit data)'} | {gp(r['capital'])} | {gp(r['net_all'])} | {gp(r['expected'])} | "
+                f"{gp(min(r['sells_h'], r['buys_h']) * r['buy'])} | {r['buys_h']}/{r['sells_h']} | {r['flags']} |"
             )
         lines += [
             "",
-            "Exp. net = net profit per 4h cycle × likely fill share. "
+            "Max qty = full 4h buy limit (sizing is decided at check-in, not here). Exp. net = net at max × likely fill share (10% of thin-side volume over 4h). "
             "Flags: MOVING = price >8% from the 1h average (dump/spike); "
             "WIDE_SPREAD = spread >3× normal; INVERTED = instabuy below instasell.",
         ]
@@ -401,7 +403,7 @@ def main():
         save_hourly_snapshot(cfg, mapping, latest, hour)
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
                 "warnings": warnings, "watch": watch,
-                "core": core_scan(cfg, mapping, latest, hour, now)}
+                "core": core_scan(cfg, mapping, latest, hour, now) if cfg.get("coreCapital") else []}
         write_outputs(rows, len(rows), cfg, meta)
         print(f"OK: {len(rows)} passed; window {src} ends {uk(window_end)}; "
               f"warnings={warnings}; top: {[r['name'] for r in rows[:5]]}")
