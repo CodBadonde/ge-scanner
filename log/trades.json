@@ -125,6 +125,15 @@
       "qty": 10000,
       "price": 330,
       "cost": 317
+    },
+    {
+      "ts": "2026-12-02T20:23:43.208Z",
+      "status": "CANCELLED",
+      "id": 21298,
+      "name": "Obsidian helmet",
+      "qty": 19,
+      "price": 574000,
+      "cost": 546000
     }
   ],
   "closed": [
