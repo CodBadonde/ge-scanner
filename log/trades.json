@@ -116,6 +116,15 @@
       "qty": 11000,
       "price": 225,
       "cost": 213
+    },
+    {
+      "ts": "2026-12-02T20:23:35.278Z",
+      "status": "CANCELLED",
+      "id": 3144,
+      "name": "Cooked karambwan",
+      "qty": 10000,
+      "price": 330,
+      "cost": 317
     }
   ],
   "closed": [
