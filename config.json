@@ -58,7 +58,14 @@
       "side": "BUY",
       "price": 982000,
       "qty": 16,
-      "note": "CORE: Magic stone - then sell 1,025,000; stop 943,000"
+      "note": "CORE: Magic stone - then sell 1,030,000 (fallback 1,020,000); stop 943,000"
+    },
+    {
+      "id": 24635,
+      "side": "BUY",
+      "price": 19100,
+      "qty": 600,
+      "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300"
     }
   ],
   "topN": 100,
