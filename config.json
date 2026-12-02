@@ -53,18 +53,6 @@
       "target": 20100,
       "cost": 19250,
       "updated": "2026-12-02T18:06:55.049Z"
-    },
-    {
-      "id": 11808,
-      "name": "Zamorak godsword",
-      "side": "BUY",
-      "qty": 5,
-      "price": 13937000,
-      "target": 14450000,
-      "updated": "2026-12-02T17:52:57.260Z",
-      "note": "Zamorak godsword - CHO decision 17:52; sell 14,450,000 (fallback 14,400,000); stop 13,350,000",
-      "opened": "2026-12-02T17:52:57.260Z",
-      "stop": 13350000
     }
   ],
   "topN": 100,
