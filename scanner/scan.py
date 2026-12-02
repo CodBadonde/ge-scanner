@@ -169,6 +169,26 @@ def scan(cfg, mapping, latest, hour, now_s):
     return rows
 
 
+def core_scan(cfg, mapping, latest, hour, now):
+    """Big single positions: same model, larger size, strict liquidity requirement."""
+    c = dict(cfg)
+    c["maxPrice"] = cfg.get("coreMaxPrice", 100_000_000)
+    c["maxCapitalPerItem"] = cfg.get("coreCapital", 18_000_000)
+    rows = scan(c, mapping, latest, hour, now)
+    out = []
+    for r in rows:
+        hourly_value = min(r["sells_h"], r["buys_h"]) * r["buy"]
+        if r["flags"] != "OK" or r["capital"] < cfg.get("coreMinCapital", 8_000_000):
+            continue
+        if hourly_value < cfg.get("coreMinHourlyValue", 7_500_000):
+            continue
+        r = dict(r, hourly_value=hourly_value,
+                 stop=round(r["buy"] * (1 - cfg.get("coreStopPct", 0.04))))
+        out.append(r)
+    out.sort(key=lambda r: -r["expected"])
+    return out[:10]
+
+
 def gp(n):
     return f"{n:,}" if isinstance(n, (int, float)) and n else "–"
 
@@ -297,6 +317,22 @@ def write_outputs(rows, passed, cfg, meta=None, error=None):
                     f"{gp(w['avg_hi'])} / {gp(w['avg_lo'])} | {w['hint']} |"
                 )
             lines += ["", "## New candidates"]
+        if meta.get("core"):
+            core_lines = [
+                "",
+                "## Core picks (big positions, up to 18M each)",
+                "",
+                "| # | Item | Buy @ | Sell @ | Net/unit | ROI | Qty | Capital | Net if all fill | Exp. net/4h | Stop-loss | GP traded/h (thin side) |",
+                "|---|---|---|---|---|---|---|---|---|---|---|---|",
+            ]
+            for i, r in enumerate(meta["core"], 1):
+                core_lines.append(
+                    f"| {i} | {r['name']} | {gp(r['buy'])} | {gp(r['sell'])} | {gp(r['net'])} | {r['roi']*100:.1f}% | "
+                    f"{r['qty']} | {gp(r['capital'])} | {gp(r['net_all'])} | {gp(r['expected'])} | {gp(r['stop'])} | {gp(r['hourly_value'])} |"
+                )
+            # place core picks before the general candidate list
+            idx = lines.index("## New candidates") if "## New candidates" in lines else len(lines)
+            lines[idx:idx] = core_lines + [""]
         lines += [
             "",
             "Screening only. Prices must be confirmed live before any offer.",
@@ -364,7 +400,8 @@ def main():
         save_positions_history(watch)
         save_hourly_snapshot(cfg, mapping, latest, hour)
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
-                "warnings": warnings, "watch": watch}
+                "warnings": warnings, "watch": watch,
+                "core": core_scan(cfg, mapping, latest, hour, now)}
         write_outputs(rows, len(rows), cfg, meta)
         print(f"OK: {len(rows)} passed; window {src} ends {uk(window_end)}; "
               f"warnings={warnings}; top: {[r['name'] for r in rows[:5]]}")

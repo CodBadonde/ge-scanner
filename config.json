@@ -9,6 +9,11 @@
   "maxCapitalPerItem": 4800000,
   "phi": 0.1,
   "snapshotDays": 14,
+  "coreCapital": 18000000,
+  "coreMaxPrice": 100000000,
+  "coreMinCapital": 8000000,
+  "coreMinHourlyValue": 7500000,
+  "coreStopPct": 0.04,
   "positions": [
     {
       "id": 11920,
