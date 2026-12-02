@@ -237,6 +237,30 @@ def positions_report(cfg, mapping, latest, hour, now):
     return out
 
 
+def save_sparks(rows, watch, latest, now):
+    """Rolling 24h price history (one point per ~30 min) for current picks and positions."""
+    path = os.path.join(DATA, "spark.json")
+    store = {}
+    if os.path.exists(path):
+        try:
+            with open(path) as f:
+                store = json.load(f).get("series", {})
+        except Exception:
+            store = {}
+    ids = {str(r["id"]) for r in rows} | {str(w["id"]) for w in watch}
+    t = int(now)
+    for i in ids:
+        L = latest.get(i) or {}
+        if not (L.get("high") and L.get("low")):
+            continue
+        pts = store.get(i, [])
+        if not pts or t - pts[-1][0] >= 25 * 60:
+            pts.append([t, L["low"], L["high"]])
+        store[i] = [p for p in pts if t - p[0] <= 24 * 3600]
+    store = {k: v for k, v in store.items() if v and t - v[-1][0] <= 24 * 3600}
+    with open(path, "w") as f:
+        json.dump({"updated": t, "series": store}, f, separators=(",", ":"))
+
 def save_positions_history(watch):
     """Append our positions' live prices every run (capped), to see how they moved."""
     if not watch:
@@ -405,6 +429,7 @@ def main():
         watch = positions_report(cfg, mapping, latest, hour, now)
         save_positions_history(watch)
         save_hourly_snapshot(cfg, mapping, latest, hour)
+        save_sparks(rows[: cfg["topN"]], watch, latest, now)
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
                 "warnings": warnings, "watch": watch,
                 "core": core_scan(cfg, mapping, latest, hour, now) if cfg.get("coreCapital") else []}

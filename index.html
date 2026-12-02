@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GE Scanner">
+<title>GE Scanner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151f'/%3E%3Cpath d='M12 44 L26 30 L36 38 L52 18' stroke='%23f5b82e' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2310151f'/%3E%3Cpath d='M34 124 L74 84 L102 106 L146 50' stroke='%23f5b82e' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#10151f; --card:#1a2130; --card2:#202939; --line:#2a3446;
+  --fg:#e8ecf3; --muted:#8b95a8; --gold:#f5b82e; --green:#22c55e; --red:#ef4444;
+  --blue:#3b82f6; --orange:#f59e0b; --purple:#a78bfa;
+  --greenbg:rgba(34,197,94,.14); --redbg:rgba(239,68,68,.14); --amberbg:rgba(245,158,11,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+.top .sub{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;padding:3px 9px;border-radius:8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.g{background:var(--greenbg);color:var(--green)} .pill.r{background:var(--redbg);color:var(--red)} .pill.a{background:var(--amberbg);color:var(--orange)} .pill.m{background:var(--card2);color:var(--muted)}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -14px 6px;padding:7px 0;font-size:13.5px;color:var(--fg)}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 45s linear infinite}
+.ticker b{color:var(--gold)}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:14px}}
+h2{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:16.5px;margin:20px 0 10px;font-weight:700}
+h2 .n{color:var(--muted);font-weight:500;font-size:13px}
+.warn{background:var(--redbg);color:var(--red);border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;border-left:4px solid var(--line);position:relative;min-width:0}
+.c-gold{border-left-color:var(--gold)} .c-blue{border-left-color:var(--blue)} .c-green{border-left-color:var(--green)} .c-orange{border-left-color:var(--orange)} .c-red{border-left-color:var(--red)} .c-purple{border-left-color:var(--purple)}
+.stat .lbl{color:var(--muted);font-size:12.5px}
+.stat .val{font-size:21px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .val small{font-size:13px;color:var(--muted);font-weight:500}
+.pressure{padding:14px}
+.pressure .row{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:5px;background:var(--red);overflow:hidden;margin:10px 0 8px}
+.bar>i{display:block;height:100%;background:var(--green)}
+.pressure .foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.item .name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-size:11.5px;color:var(--muted);background:var(--card2);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;font-weight:600}
+.item .meta{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.item .meta b{color:var(--fg);font-weight:600}
+.item .meta .up{color:var(--green);font-weight:700}
+.item .right{text-align:right;grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item .big{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.item .big.neg{color:var(--red)}
+.spark{width:96px;height:30px;display:block}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.filters label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.filters input,.filters select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.more{display:block;width:100%;margin-top:10px;background:var(--card);color:var(--gold);border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:700;font-size:14px}
+.chartcard{padding:10px}
+.chartcard svg{display:block;width:100%;height:auto}
+.chartcard text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:12px;color:var(--muted);font-size:12px;margin:2px 4px 6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+.foot a{color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 2px}
+.tip{position:fixed;z-index:5;background:#0b0f17;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;pointer-events:none;max-width:240px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 46 L24 30 L36 40 L56 16" stroke="#f5b82e" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div style="flex:1;min-width:0">
+      <h1>GE Scanner</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <span class="pill m" id="age">–</span>
+  </div>
+  <div class="ticker" aria-hidden="true"><span id="ticker">Loading market…</span></div>
+  <div id="warnings"></div>
+
+  <h2>📈 Market overview <span class="n">this scan</span></h2>
+  <div class="grid2">
+    <div class="card c-gold stat"><div class="lbl">Profitable flips found</div><div class="val" id="s-count">–</div></div>
+    <div class="card c-blue stat"><div class="lbl">Best expected GP / 4h</div><div class="val" id="s-best">–</div></div>
+    <div class="card c-green stat"><div class="lbl">Avg profit after tax</div><div class="val" id="s-roi">–</div></div>
+    <div class="card c-orange stat"><div class="lbl">Flagged as risky</div><div class="val" id="s-flag">–</div></div>
+  </div>
+
+  <h2>🎒 Your offers <span class="n" id="pos-n"></span></h2>
+  <div class="card c-purple pressure" id="pressure">
+    <div class="row"><span id="pr-l">–</span><span id="pr-r">–</span></div>
+    <div class="bar"><i id="pr-bar" style="width:50%"></i></div>
+    <div class="foot"><span>On track / filling</span><span>Needs attention</span></div>
+  </div>
+  <div class="list" id="positions" style="margin-top:10px"></div>
+
+  <h2>🔥 Top picks <span class="n">by expected GP per 4h</span></h2>
+  <div class="list" id="top"></div>
+
+  <h2>🎯 Profit vs. how much trades</h2>
+  <div class="card chartcard">
+    <div class="legend"><span><i style="background:var(--green)"></i>clean</span><span><i style="background:var(--orange)"></i>flagged</span><span>bubble = expected GP/4h</span></div>
+    <svg id="scatter" viewBox="0 0 360 230" role="img" aria-label="Scatter of profit percent against GP traded per hour"></svg>
+  </div>
+
+  <h2>🔎 All picks <span class="n" id="all-n"></span></h2>
+  <div class="filters">
+    <label>Budget (GP)<input id="f-budget" inputmode="numeric" placeholder="e.g. 20m"></label>
+    <label>Sort by<select id="f-sort">
+      <option value="expected">Expected GP / 4h</option>
+      <option value="roi">Profit %</option>
+      <option value="liq">GP traded / hour</option>
+      <option value="net">Profit each</option>
+    </select></label>
+  </div>
+  <div class="chips">
+    <button class="chip" id="c-clean" aria-pressed="true">Hide flagged</button>
+    <button class="chip" id="c-big" aria-pressed="false">Big &amp; liquid</button>
+    <button class="chip" id="c-2" aria-pressed="false">2%+ only</button>
+  </div>
+  <div class="list" id="all"></div>
+  <button class="more" id="more" hidden>Show more</button>
+
+  <div class="foot">Prices: OSRS Wiki real-time API (RuneLite sample). Screening only — confirm with Claude before placing offers.<br>Auto-refreshes every minute · <a href="https://github.com/CodBadonde/ge-scanner">source</a></div>
+</div>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+(function(){
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const short = (n) => { n = +n || 0; const a = Math.abs(n), s = n < 0 ? '−' : '';
+    if (a >= 1e9) return s + (a/1e9).toFixed(2) + 'B'; if (a >= 1e6) return s + (a/1e6).toFixed(2) + 'M';
+    if (a >= 1e3) return s + (a/1e3).toFixed(1) + 'K'; return s + Math.round(a); };
+  const full = (n) => Math.round(+n || 0).toLocaleString('en-GB');
+  const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+  const parseGP = (s) => { s = (s || '').trim().toLowerCase().replace(/,/g, ''); if (!s) return 0;
+    const m = s.match(/^([\d.]+)\s*([kmb])?$/); if (!m) return 0; const v = parseFloat(m[1]);
+    return v * ({k:1e3, m:1e6, b:1e9}[m[2]] || 1); };
+  const liq = (r) => Math.min(r.sells_h, r.buys_h) * r.buy;
+
+  let DATA = null, SPARK = {}, shown = 30;
+  const state = { clean: true, big: false, two: false };
+
+  function spark(id) {
+    const pts = (SPARK[id] || []).map((p) => (p[1] + p[2]) / 2);
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    svg.setAttribute('viewBox', '0 0 96 30'); svg.setAttribute('class', 'spark'); svg.setAttribute('aria-hidden', 'true');
+    if (pts.length < 2) return svg;
+    const lo = Math.min(...pts), hi = Math.max(...pts), span = hi - lo || 1;
+    const xy = pts.map((v, i) => [i * 96 / (pts.length - 1), 27 - (v - lo) / span * 24]);
+    const up = pts[pts.length - 1] >= pts[0];
+    const col = up ? '#22c55e' : '#ef4444';
+    const area = document.createElementNS(svg.namespaceURI, 'path');
+    area.setAttribute('d', 'M' + xy.map((p) => p.join(',')).join(' L') + ' L96,30 L0,30 Z');
+    area.setAttribute('fill', up ? 'rgba(34,197,94,.18)' : 'rgba(239,68,68,.18)');
+    const line = document.createElementNS(svg.namespaceURI, 'path');
+    line.setAttribute('d', 'M' + xy.map((p) => p.join(',')).join(' L'));
+    line.setAttribute('fill', 'none'); line.setAttribute('stroke', col); line.setAttribute('stroke-width', '1.8');
+    svg.append(area, line);
+    return svg;
+  }
+
+  function flagPills(flags) {
+    const box = el('div', 'flags');
+    (flags || '').split(' ').filter((f) => f && f !== 'OK').forEach((f) => {
+      const label = { MOVING: 'Price moving', WIDE_SPREAD: 'Wide gap', INVERTED: 'Odd prices' }[f] || f;
+      box.append(el('span', 'pill a', '⚠ ' + label));
+    });
+    return box;
+  }
+
+  function pickCard(r, rank) {
+    const c = el('div', 'card item ' + (r.flags === 'OK' ? (rank != null && rank < 3 ? 'c-gold' : 'c-green') : 'c-orange'));
+    const name = el('div', 'name', r.name);
+    if (rank != null) name.append(el('span', 'tag', '#' + (rank + 1)));
+    const m1 = el('div', 'meta'); m1.append('Buy ', el('b', null, full(r.buy)), ' → Sell ', el('b', null, full(r.sell)));
+    const m2 = el('div', 'meta'); m2.append('Profit each: ', el('span', 'up', '+' + full(r.net)), ' · ', el('b', null, pct(r.roi)));
+    const m3 = el('div', 'meta'); m3.append('Max ', el('b', null, full(r.qty)), ' (' + short(r.capital) + ') · trades ', el('b', null, short(liq(r)) + '/h'));
+    const right = el('div', 'right');
+    right.append(el('div', 'big', '+' + short(r.expected)), el('span', 'pill g', '4h est.'), spark(r.id));
+    c.append(name, right, m1, m2, m3);
+    if (r.flags !== 'OK') c.append(flagPills(r.flags));
+    return c;
+  }
+
+  function posCard(w) {
+    const bad = /Above market|BELOW/.test(w.hint);
+    const ok = /Filling/.test(w.hint);
+    const c = el('div', 'card item ' + (ok && !bad ? 'c-green' : bad ? 'c-red' : 'c-orange'));
+    const name = el('div', 'name', w.name); name.append(el('span', 'tag', w.side));
+    const m1 = el('div', 'meta'); m1.append('Your offer: ', el('b', null, full(w.qty) + ' @ ' + full(w.price)));
+    const m2 = el('div', 'meta'); m2.append('Buyers ', el('b', null, full(w.high)), ' · Sellers ', el('b', null, full(w.low)));
+    const m3 = el('div', 'meta', w.hint.replace(/ · /g, ' · '));
+    const right = el('div', 'right');
+    let gap = 0;
+    if (w.side === 'SELL' && w.high) gap = (w.high - w.price) / w.price;
+    if (w.side === 'BUY' && w.low) gap = (w.price - w.low) / w.price;
+    right.append(el('span', 'pill ' + (ok && !bad ? 'g' : bad ? 'r' : 'a'), ok && !bad ? 'Filling' : (gap >= 0 ? '+' : '') + pct(gap, 1)), spark(w.id));
+    c.append(name, right, m1, m2, m3);
+    return c;
+  }
+
+  function renderAll() {
+    if (!DATA) return;
+    const budget = parseGP($('f-budget').value);
+    const sort = $('f-sort').value;
+    let rows = DATA.candidates.slice();
+    if (state.clean) rows = rows.filter((r) => r.flags === 'OK');
+    if (state.big) rows = rows.filter((r) => liq(r) >= 7.5e6);
+    if (state.two) rows = rows.filter((r) => r.roi >= 0.02);
+    rows = rows.map((r) => {
+      if (!budget || r.capital <= budget) return r;
+      const q = Math.floor(budget / r.buy); if (q < 1) return null;
+      const f = Math.min(1, Math.min(r.buys_h, r.sells_h) * 4 * 0.1 / q);
+      return Object.assign({}, r, { qty: q, capital: q * r.buy, net_all: q * r.net, expected: Math.round(q * r.net * f) });
+    }).filter(Boolean);
+    const key = { expected: (r) => r.expected, roi: (r) => r.roi, liq: liq, net: (r) => r.net }[sort];
+    rows.sort((a, b) => key(b) - key(a));
+    $('all-n').textContent = rows.length + ' shown';
+    const box = $('all'); box.replaceChildren();
+    if (!rows.length) box.append(el('div', 'empty', 'Nothing matches these filters.'));
+    rows.slice(0, shown).forEach((r) => box.append(pickCard(r)));
+    $('more').hidden = rows.length <= shown;
+  }
+
+  function scatter() {
+    const svg = $('scatter'); svg.replaceChildren();
+    const NS = svg.namespaceURI, W = 360, H = 230, m = { l: 38, r: 10, t: 10, b: 26 };
+    const rows = DATA.candidates.filter((r) => liq(r) > 0);
+    if (!rows.length) return;
+    const lx = rows.map((r) => Math.log10(liq(r)));
+    const x0 = Math.floor(Math.min(...lx)), x1 = Math.ceil(Math.max(...lx));
+    const y1 = Math.max(0.06, Math.ceil(Math.max(...rows.map((r) => r.roi)) * 50) / 50);
+    const X = (v) => m.l + (Math.log10(v) - x0) / (x1 - x0 || 1) * (W - m.l - m.r);
+    const Y = (v) => H - m.b - v / y1 * (H - m.t - m.b);
+    const emax = Math.max(...rows.map((r) => r.expected), 1);
+    const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    for (let p = x0; p <= x1; p++) {
+      svg.append(mk('line', { x1: X(10 ** p), x2: X(10 ** p), y1: m.t, y2: H - m.b, stroke: '#2a3446' }));
+      const t = mk('text', { x: X(10 ** p), y: H - 8, 'text-anchor': 'middle' }); t.textContent = short(10 ** p) + '/h'; svg.append(t);
+    }
+    for (let v = 0; v <= y1 + 1e-9; v += y1 / 3) {
+      svg.append(mk('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: '#2a3446' }));
+      const t = mk('text', { x: m.l - 5, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = pct(v, 0); svg.append(t);
+    }
+    const tip = $('tip');
+    rows.slice().sort((a, b) => b.expected - a.expected).forEach((r) => {
+      const c = mk('circle', { cx: X(liq(r)), cy: Y(Math.min(r.roi, y1)), r: 3 + 9 * Math.sqrt(r.expected / emax),
+        fill: r.flags === 'OK' ? 'rgba(34,197,94,.55)' : 'rgba(245,158,11,.55)', stroke: r.flags === 'OK' ? '#22c55e' : '#f59e0b' });
+      const show = (ev) => { tip.hidden = false; tip.textContent = `${r.name}: ${pct(r.roi)} · ${short(liq(r))}/h · +${short(r.expected)} per 4h`;
+        tip.style.left = Math.min(innerWidth - 250, ev.clientX + 10) + 'px'; tip.style.top = (ev.clientY - 40) + 'px'; };
+      c.addEventListener('pointerenter', show); c.addEventListener('pointermove', show); c.addEventListener('pointerdown', show);
+      c.addEventListener('pointerleave', () => (tip.hidden = true));
+      svg.append(c);
+    });
+  }
+
+  function render() {
+    const d = DATA, meta = d.meta || {};
+    const upd = new Date(d.updated_utc);
+    $('updated').textContent = 'Updated ' + upd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK · every 10 min';
+    const mins = Math.round((Date.now() - upd) / 60000);
+    $('age').textContent = mins <= 0 ? 'now' : mins + 'm ago';
+    $('age').className = 'pill ' + (mins <= 15 ? 'g' : mins <= 30 ? 'a' : 'r');
+    const w = $('warnings'); w.replaceChildren();
+    if (d.error) w.append(el('div', 'warn', '⚠ Last scan failed: ' + d.error));
+    (meta.warnings || []).forEach((t) => w.append(el('div', 'warn', '⚠ ' + t)));
+    if (mins > 30) w.append(el('div', 'warn', '⚠ Data is ' + mins + ' minutes old — scanner may be paused.'));
+
+    const c = d.candidates || [], clean = c.filter((r) => r.flags === 'OK');
+    $('s-count').textContent = full(d.passed || c.length);
+    $('s-best').textContent = clean.length ? '+' + short(Math.max(...clean.map((r) => r.expected))) : '–';
+    $('s-roi').textContent = clean.length ? pct(clean.reduce((s, r) => s + r.roi, 0) / clean.length) : '–';
+    $('s-flag').textContent = full(c.length - clean.length);
+    const tops = clean.slice(0, 8);
+    $('ticker').replaceChildren(...tops.flatMap((r, i) => { const b = el('b', null, r.name); return [b, ` ${pct(r.roi)} · +${short(r.expected)}/4h` + (i < tops.length - 1 ? '   ◆   ' : '')]; }));
+
+    const pos = meta.watch || [];
+    $('pos-n').textContent = pos.length ? pos.length + ' open' : '';
+    const okN = pos.filter((p) => /Filling/.test(p.hint) && !/BELOW/.test(p.hint)).length;
+    $('pressure').hidden = !pos.length;
+    if (pos.length) { $('pr-l').textContent = okN + ' filling'; $('pr-r').textContent = (pos.length - okN) + ' waiting'; $('pr-bar').style.width = (okN / pos.length * 100) + '%'; }
+    const pb = $('positions'); pb.replaceChildren();
+    if (!pos.length) pb.append(el('div', 'empty', 'No open offers recorded.'));
+    pos.forEach((p) => pb.append(posCard(p)));
+
+    const top = $('top'); top.replaceChildren();
+    clean.slice(0, 10).forEach((r, i) => top.append(pickCard(r, i)));
+    scatter();
+    renderAll();
+  }
+
+  async function load() {
+    try {
+      const bust = '?t=' + Date.now();
+      const [a, b] = await Promise.all([fetch('data/candidates.json' + bust), fetch('data/spark.json' + bust).catch(() => null)]);
+      DATA = await a.json();
+      SPARK = b && b.ok ? ((await b.json()).series || {}) : {};
+      render();
+    } catch (e) {
+      $('updated').textContent = 'Could not load data — retrying…';
+    }
+  }
+
+  $('f-budget').addEventListener('input', () => { shown = 30; renderAll(); });
+  $('f-sort').addEventListener('change', () => { shown = 30; renderAll(); });
+  [['c-clean', 'clean'], ['c-big', 'big'], ['c-2', 'two']].forEach(([id, k]) => $(id).addEventListener('click', (e) => {
+    state[k] = !state[k]; e.currentTarget.setAttribute('aria-pressed', state[k]); shown = 30; renderAll(); }));
+  $('more').addEventListener('click', () => { shown += 30; renderAll(); });
+  document.addEventListener('scroll', () => ($('tip').hidden = true), { passive: true });
+  load();
+  setInterval(load, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+})();
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 Screens the Old School RuneScape Grand Exchange every 10 minutes (on the hour, :10, :20 …) using the
 OSRS Wiki real-time price API, and ranks flip candidates after the 2% GE tax.
 
-**Latest results:** [`data/candidates.md`](data/candidates.md)
+**Live page:** https://codbadonde.github.io/ge-scanner/ · **Latest results:** [`data/candidates.md`](data/candidates.md)
 
 - Runs on GitHub Actions (`.github/workflows/scan.yml`). Use *Actions → scan → Run workflow* for a manual scan.
 - Thresholds live in [`config.json`](config.json).
