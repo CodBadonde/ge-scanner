@@ -223,7 +223,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
   function flagPills(flags) {
     const box = el('div', 'flags');
     (flags || '').split(' ').filter((f) => f && f !== 'OK').forEach((f) => {
-      const label = { MOVING: 'Price moving', WIDE_SPREAD: 'Wide gap', INVERTED: 'Odd prices', SUSPECT: 'Too good to be true' }[f] || f;
+      const label = { MOVING: 'Price moving', WIDE_SPREAD: 'Wide gap', INVERTED: 'Odd prices', SUSPECT: 'Too good to be true', NO_STEADY_MARGIN: 'No margin at its usual prices' }[f] || f;
       box.append(el('span', 'pill a', '⚠ ' + label));
     });
     return box;
@@ -237,9 +237,11 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const m1 = el('div', 'meta'); m1.append('Buy ', el('b', null, full(r.buy)), ' → Sell ', el('b', null, full(r.sell)));
     const m2 = el('div', 'meta'); m2.append('Profit each: ', el('span', 'up', '+' + full(r.net)), ' · ', el('b', null, pct(r.roi)));
     const m3 = el('div', 'meta'); m3.append('Max ', el('b', null, full(r.qty)), ' (' + short(r.capital) + ') · trades ', el('b', null, short(liq(r)) + '/h'));
+    if (r.band_buy) { const m4 = el('div', 'meta'); m4.append('Usual (6h): ', el('b', null, full(r.band_buy)), ' → ', el('b', null, full(r.band_sell)), ' · ', el('b', null, pct(r.band_roi || 0))); c._m4 = m4; }
     const right = el('div', 'right');
     right.append(el('div', 'big', '+' + short(r.expected)), el('span', 'pill g', '4h est.'), spark(r.id));
     c.append(name, right, m1, m2, m3);
+    if (c._m4) c.append(c._m4);
     const pr = el('div', 'flags'); [trendPill(r.trend), fillPill(r.fill_h)].forEach((x) => x && pr.append(x)); if (pr.childNodes.length) c.append(pr);
     if (r.flags !== 'OK') c.append(flagPills(r.flags));
     return c;

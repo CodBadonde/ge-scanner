@@ -240,6 +240,28 @@ def positions_report(cfg, mapping, latest, hour, now):
     return out
 
 
+def band_map(hours=6, min_points=6):
+    """Steady band: median instasell / instabuy over the last N hours (from spark.json)."""
+    path = os.path.join(DATA, "spark.json")
+    out = {}
+    try:
+        with open(path) as f:
+            series = json.load(f).get("series", {})
+    except Exception:
+        return out
+    for k, pts in series.items():
+        if not pts:
+            continue
+        cut = pts[-1][0] - hours * 3600
+        win = [p for p in pts if p[0] >= cut]
+        if len(win) < min_points:
+            continue
+        lows = sorted(p[1] for p in win)
+        highs = sorted(p[2] for p in win)
+        out[int(k)] = (lows[len(lows) // 2], highs[len(highs) // 2])
+    return out
+
+
 def trend_map(min_age_h=3):
     """% change of mid price over the stored window (>= min_age_h old), from spark.json."""
     path = os.path.join(DATA, "spark.json")
@@ -450,8 +472,19 @@ def main():
 
         watch = positions_report(cfg, mapping, latest, hour, now)
         tr = trend_map()
+        bands = band_map()
         for r in rows:
             r["trend"] = tr.get(r["id"])
+            b = bands.get(r["id"])
+            if b:
+                blo, bhi = b
+                bnet = bhi - blo - tax(bhi, r["id"])
+                r["band_buy"], r["band_sell"], r["band_roi"] = blo, bhi, round(bnet / blo, 4) if blo else None
+                # lesson L9: the margin must exist at the levels prices keep returning to, not just this hour
+                if blo and bnet / blo < cfg.get("minBandRoi", 0.01) and r["flags"] == "OK":
+                    r["flags"] = "NO_STEADY_MARGIN"
+                elif blo and bnet / blo < cfg.get("minBandRoi", 0.01):
+                    r["flags"] += " NO_STEADY_MARGIN"
         for w in watch:
             w["trend"] = tr.get(w["id"])
             side_vol = w["sells_h"] if w["side"] == "BUY" else w["buys_h"]
