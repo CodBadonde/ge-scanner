@@ -59,18 +59,14 @@
       "price": 982000,
       "qty": 16,
       "note": "CORE: Magic stone - then sell 1,025,000; stop 943,000"
-    },
-    {
-      "id": 13190,
-      "side": "BUY",
-      "price": 11300000,
-      "qty": 1,
-      "note": "CORE: Old school bond (tax-free) - then sell 11,650,000; stop 10,700,000"
     }
   ],
   "topN": 100,
   "historyRowsMax": 10000,
   "staleLatestMin": 15,
   "staleWindowMin": 30,
-  "userAgent": "ge-scanner (personal OSRS GE research; GitHub Actions; contact via GitHub repo)"
+  "userAgent": "ge-scanner (personal OSRS GE research; GitHub Actions; contact via GitHub repo)",
+  "exclude": {
+    "13190": "Old school bond: becomes untradeable after a GE purchase; 10% fee to re-sell"
+  }
 }

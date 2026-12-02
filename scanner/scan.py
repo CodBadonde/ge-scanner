@@ -104,8 +104,11 @@ def load_mapping(ua):
 
 def scan(cfg, mapping, latest, hour, now_s):
     rows = []
+    excluded = {int(k) for k in cfg.get("exclude", {})}
     for id_str, L in latest.items():
         item_id = int(id_str)
+        if item_id in excluded:
+            continue  # items that cannot be flipped (see config 'exclude' for why)
         m, v = mapping.get(item_id), hour.get(id_str)
         if not m or not v:
             continue
