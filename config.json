@@ -48,7 +48,8 @@
       "price": 988000,
       "qty": 16,
       "note": "CORE: Magic stone - then sell 1,030,000 (fallback 1,020,000); stop 943,000",
-      "name": "Magic stone"
+      "name": "Magic stone",
+      "target": 1030000
     },
     {
       "id": 24635,
@@ -56,7 +57,8 @@
       "price": 19250,
       "qty": 450,
       "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300",
-      "name": "Divine bastion potion(4)"
+      "name": "Divine bastion potion(4)",
+      "target": 20100
     }
   ],
   "topN": 100,
