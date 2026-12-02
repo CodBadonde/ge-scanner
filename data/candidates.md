@@ -1,18 +1,18 @@
 # GE Scanner – top candidates
 
-**Updated:** 2026-12-02 12:56 UK time
-**Data:** newest trade 12:55 · volume window ends 12:55 (5m×12) · **42** items passed filters
+**Updated:** 2026-12-02 13:06 UK time
+**Data:** newest trade 13:04 · volume window ends 13:05 (5m×12) · **42** items passed filters
 
 ## Your positions (live)
 
-| Item | Instabuy (age) | Instasell (age) | 1h avg buy / sell | Trades/h buy / sell |
-|---|---|---|---|---|
-| Dragon pickaxe | 661,978 (2m) | 630,648 (3m) | 654,073 / 634,985 | 26 / 26 |
-| Amulet of avarice | 300,000 (3m) | 285,816 (3m) | 300,829 / 288,444 | 54 / 34 |
-| Occult necklace | 260,345 (3m) | 249,040 (3m) | 260,361 / 251,255 | 34 / 25 |
-| Bloodbark legs | 172,459 (5m) | 165,166 (4m) | 172,262 / 165,645 | 5 / 14 |
-| Contract of Glyphic Attenuation | 75,000 (93m) | 63,000 (23m) | 0 / 63,000 | 0 / 3 |
-| Ancient staff | 63,736 (6m) | 60,232 (3m) | 63,815 / 60,262 | 62 / 34 |
+| Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
+|---|---|---|---|---|---|
+| Dragon pickaxe | SELL 7 @ 662,000 | 661,978 (2m) | 655,093 (3m) | 654,388 / 635,378 | Above market: buyers 0.0% below your sell · break-even 646,939 |
+| Amulet of avarice | SELL 8 @ 300,000 | 300,000 (2m) | 285,579 (3m) | 300,571 / 287,273 | Filling: buyers at/above your price · break-even 291,837 |
+| Occult necklace | SELL 8 @ 268,000 | 260,364 (3m) | 249,040 (12m) | 260,360 / 251,447 | Above market: buyers 2.8% below your sell · break-even 280,612 · ⚠️ BELOW break-even (deliberate exit?) |
+| Bloodbark legs | BUY 28 @ 166,500 | 172,002 (4m) | 169,757 (4m) | 172,188 / 166,080 | Waiting: sellers 2.0% above your buy |
+| Contract of Glyphic Attenuation | BUY 30 @ 63,000 | 75,000 (102m) | 63,000 (8m) | – / 63,000 | Filling: sellers at/below your price |
+| Ancient staff | BUY 70 @ 60,000 | 63,735 (3m) | 60,230 (2m) | 63,735 / 60,262 | Waiting: sellers 0.4% above your buy |
 
 ## New candidates
 
@@ -20,45 +20,45 @@ Screening only. Prices must be confirmed live before any offer.
 
 | # | Item | Buy @ | Sell @ | Net/unit | ROI | Qty | Capital | Exp. net | Flags |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Abyssal dagger (p++) | 896,518 | 958,521 | 42,833 | 4.8% | 5 | 4,482,590 | 214,165 | OK |
-| 2 | Rosewood blowpipe (empty) | 1,040,378 | 1,117,679 | 54,948 | 5.3% | 4 | 4,161,512 | 153,854 | OK |
-| 3 | Sunfire fanatic cuirass | 1,386,290 | 1,484,828 | 68,842 | 5.0% | 3 | 4,158,870 | 137,684 | OK |
-| 4 | Dragonfire shield | 2,577,817 | 2,739,986 | 107,370 | 4.2% | 1 | 2,577,817 | 107,370 | OK |
-| 5 | Magic sapling | 70,219 | 73,196 | 1,514 | 2.2% | 68 | 4,774,892 | 102,952 | OK |
-| 6 | Dragon metal sheet | 110,000 | 116,406 | 4,078 | 3.7% | 43 | 4,730,000 | 101,134 | OK |
-| 7 | Trailblazer graceful ornament kit | 412,752 | 449,552 | 27,809 | 6.7% | 6 | 2,476,512 | 100,112 | OK |
-| 8 | Hueycoatl hide vambraces | 409,248 | 454,422 | 36,086 | 8.8% | 11 | 4,501,728 | 86,606 | OK |
-| 9 | Tome of Fire (empty) | 939,864 | 975,000 | 15,636 | 1.7% | 5 | 4,699,320 | 78,180 | OK |
-| 10 | Fremennik kilt | 1,655,601 | 1,728,507 | 38,336 | 2.3% | 2 | 3,311,202 | 76,672 | OK |
-| 11 | Dwarf cannon set | 753,047 | 780,887 | 12,223 | 1.6% | 6 | 4,518,282 | 73,338 | OK |
-| 12 | Dragon pickaxe | 630,648 | 654,073 | 10,344 | 1.6% | 7 | 4,414,536 | 72,408 | OK |
-| 13 | Zombie axe | 1,159,371 | 1,201,621 | 18,218 | 1.6% | 4 | 4,637,484 | 65,585 | OK |
-| 14 | Amulet of avarice | 285,816 | 300,000 | 8,184 | 2.9% | 8 | 2,286,528 | 65,472 | OK |
-| 15 | Eclipse Moon chestplate | 1,786,277 | 1,856,040 | 32,643 | 1.8% | 2 | 3,572,554 | 65,286 | OK |
-| 16 | Hueycoatl hide chaps | 865,185 | 904,629 | 21,352 | 2.5% | 5 | 4,325,925 | 51,245 | OK |
-| 17 | Occult necklace | 249,040 | 260,345 | 6,099 | 2.4% | 8 | 1,992,320 | 48,792 | OK |
-| 18 | Shattered relics void ornament kit | 378,001 | 403,321 | 17,254 | 4.6% | 5 | 1,890,005 | 48,311 | OK |
-| 19 | Dark bow | 405,000 | 422,834 | 9,378 | 2.3% | 8 | 3,240,000 | 45,014 | OK |
-| 20 | Elder chaos robe | 204,304 | 218,746 | 10,068 | 4.9% | 8 | 1,634,432 | 40,272 | OK |
-| 21 | Ring of the gods | 985,447 | 1,021,256 | 15,384 | 1.6% | 4 | 3,941,788 | 36,922 | OK |
-| 22 | Obsidian helmet | 543,000 | 571,743 | 17,309 | 3.2% | 8 | 4,344,000 | 34,618 | OK |
-| 23 | Armadyl d'hide boots | 177,208 | 196,405 | 15,269 | 8.6% | 8 | 1,417,664 | 30,538 | OK |
-| 24 | Ancient staff | 60,232 | 63,736 | 2,230 | 3.7% | 70 | 4,216,240 | 30,328 | OK |
-| 25 | Elder chaos top | 225,670 | 239,695 | 9,232 | 4.1% | 8 | 1,805,360 | 29,542 | OK |
-| 26 | Armadyl chaps | 111,809 | 128,999 | 14,611 | 13.1% | 8 | 894,472 | 29,222 | OK |
-| 27 | Eclipse atlatl | 281,000 | 299,129 | 12,147 | 4.3% | 15 | 4,215,000 | 29,153 | OK |
-| 28 | Spirit shield | 60,867 | 69,965 | 7,699 | 12.6% | 8 | 486,936 | 27,716 | OK |
-| 29 | Trouver parchment | 92,287 | 97,036 | 2,809 | 3.0% | 52 | 4,798,924 | 24,719 | OK |
-| 30 | Elder chaos hood | 212,659 | 222,167 | 5,065 | 2.4% | 8 | 1,701,272 | 24,312 | OK |
-| 31 | Toktz-ket-xil | 249,980 | 262,679 | 7,446 | 3.0% | 19 | 4,749,620 | 23,827 | OK |
-| 32 | Obsidian cape | 372,000 | 385,550 | 5,839 | 1.6% | 12 | 4,464,000 | 23,356 | OK |
-| 33 | Bandos chaps | 104,567 | 118,333 | 11,400 | 10.9% | 8 | 836,536 | 22,800 | OK |
-| 34 | Ancient d'hide boots | 105,516 | 117,030 | 9,174 | 8.7% | 8 | 844,128 | 22,018 | OK |
-| 35 | Antler guard | 276,162 | 289,843 | 7,885 | 2.9% | 17 | 4,694,754 | 18,924 | OK |
-| 36 | Bottomless compost bucket | 299,760 | 313,569 | 7,538 | 2.5% | 5 | 1,498,800 | 18,091 | OK |
-| 37 | Belle's folly | 50,383 | 55,519 | 4,026 | 8.0% | 15 | 755,745 | 14,494 | OK |
-| 38 | Glacial temotli | 51,777 | 56,906 | 3,991 | 7.7% | 15 | 776,655 | 11,175 | OK |
-| 39 | Bloodbark helm | 78,459 | 84,470 | 4,322 | 5.5% | 61 | 4,785,999 | 8,644 | OK |
-| 40 | Bloodbark legs | 165,166 | 172,262 | 3,651 | 2.2% | 29 | 4,789,814 | 7,302 | OK |
+| 1 | Sunfire fanatic cuirass | 1,386,290 | 1,473,082 | 57,331 | 4.1% | 3 | 4,158,870 | 114,662 | OK |
+| 2 | Trailblazer graceful ornament kit | 412,752 | 449,552 | 27,809 | 6.7% | 6 | 2,476,512 | 111,236 | OK |
+| 3 | Ahrim's hood | 177,810 | 228,679 | 46,296 | 26.0% | 15 | 2,667,150 | 111,110 | OK |
+| 4 | Rosewood blowpipe (empty) | 1,040,378 | 1,116,955 | 54,238 | 5.2% | 4 | 4,161,512 | 108,476 | OK |
+| 5 | Dragonfire shield | 2,579,118 | 2,736,633 | 102,783 | 4.0% | 1 | 2,579,118 | 102,783 | OK |
+| 6 | Dragon metal sheet | 110,000 | 116,404 | 4,076 | 3.7% | 43 | 4,730,000 | 97,824 | OK |
+| 7 | Dwarf cannon set | 751,234 | 780,887 | 14,036 | 1.9% | 6 | 4,507,404 | 84,216 | OK |
+| 8 | Abyssal dagger (p++) | 923,311 | 959,024 | 16,533 | 1.8% | 5 | 4,616,555 | 79,358 | OK |
+| 9 | Zombie axe | 1,162,270 | 1,206,021 | 19,631 | 1.7% | 4 | 4,649,080 | 78,524 | OK |
+| 10 | Hueycoatl hide vambraces | 409,248 | 454,422 | 36,086 | 8.8% | 11 | 4,501,728 | 72,172 | OK |
+| 11 | Large dragon keel parts | 336,000 | 378,853 | 35,276 | 10.5% | 14 | 4,704,000 | 70,552 | OK |
+| 12 | Amulet of avarice | 285,579 | 300,000 | 8,421 | 2.9% | 8 | 2,284,632 | 67,368 | OK |
+| 13 | Dark bow | 405,000 | 426,241 | 12,717 | 3.1% | 8 | 3,240,000 | 55,955 | OK |
+| 14 | Hueycoatl hide chaps | 868,565 | 907,900 | 21,177 | 2.4% | 5 | 4,342,825 | 50,825 | OK |
+| 15 | Occult necklace | 249,040 | 260,360 | 6,113 | 2.5% | 8 | 1,992,320 | 48,904 | OK |
+| 16 | Black mask (10) | 1,258,149 | 1,307,111 | 22,820 | 1.8% | 3 | 3,774,447 | 45,640 | OK |
+| 17 | Elder chaos robe | 204,304 | 219,017 | 10,333 | 5.1% | 8 | 1,634,432 | 45,465 | OK |
+| 18 | Obsidian helmet | 543,000 | 571,880 | 17,443 | 3.2% | 8 | 4,344,000 | 41,863 | OK |
+| 19 | Elder chaos hood | 212,659 | 224,503 | 7,354 | 3.5% | 8 | 1,701,272 | 41,182 | OK |
+| 20 | Ancient staff | 60,230 | 63,735 | 2,231 | 3.7% | 70 | 4,216,100 | 37,481 | OK |
+| 21 | Seers ring | 627,540 | 651,351 | 10,784 | 1.7% | 7 | 4,392,780 | 34,509 | OK |
+| 22 | Elder chaos top | 226,261 | 239,764 | 8,708 | 3.8% | 8 | 1,810,088 | 31,349 | OK |
+| 23 | Ring of the gods | 985,447 | 1,021,472 | 15,596 | 1.6% | 4 | 3,941,788 | 31,192 | OK |
+| 24 | Armadyl d'hide boots | 177,225 | 196,172 | 15,024 | 8.5% | 8 | 1,417,800 | 30,048 | OK |
+| 25 | Zamorak chaps | 129,000 | 146,917 | 14,979 | 11.6% | 8 | 1,032,000 | 29,958 | OK |
+| 26 | Wizard boots | 92,243 | 102,188 | 7,902 | 8.6% | 8 | 737,944 | 28,447 | OK |
+| 27 | Blue Moon spear | 313,829 | 334,656 | 14,134 | 4.5% | 15 | 4,707,435 | 28,268 | OK |
+| 28 | Bottomless compost bucket | 303,052 | 318,677 | 9,252 | 3.1% | 5 | 1,515,260 | 25,906 | OK |
+| 29 | Toktz-ket-xil | 249,995 | 262,428 | 7,185 | 2.9% | 19 | 4,749,905 | 25,866 | OK |
+| 30 | Saradomin chaps | 107,970 | 120,822 | 10,436 | 9.7% | 8 | 863,760 | 25,046 | OK |
+| 31 | Eclipse atlatl | 281,000 | 299,070 | 12,089 | 4.3% | 15 | 4,215,000 | 24,178 | OK |
+| 32 | Trouver parchment | 92,456 | 97,036 | 2,640 | 2.9% | 51 | 4,715,256 | 23,232 | OK |
+| 33 | Ancient d'hide boots | 104,570 | 116,446 | 9,548 | 9.1% | 8 | 836,560 | 22,915 | OK |
+| 34 | Antler guard | 276,162 | 289,994 | 8,033 | 2.9% | 17 | 4,694,754 | 22,492 | OK |
+| 35 | Guthix d'hide body | 67,456 | 76,886 | 7,893 | 11.7% | 8 | 539,648 | 22,100 | OK |
+| 36 | Ahrim's staff | 130,733 | 141,112 | 7,557 | 5.8% | 15 | 1,960,995 | 18,137 | OK |
+| 37 | Brine sabre | 442,427 | 458,858 | 7,254 | 1.6% | 8 | 3,539,416 | 14,508 | OK |
+| 38 | Belle's folly | 50,493 | 55,722 | 4,115 | 8.1% | 15 | 757,395 | 11,522 | OK |
+| 39 | Bloodbark helm | 78,459 | 84,563 | 4,413 | 5.6% | 61 | 4,785,999 | 8,826 | OK |
+| 40 | Spirit shield | 64,900 | 69,965 | 3,666 | 5.6% | 8 | 519,200 | 8,798 | OK |
 
 Exp. net = net profit per 4h cycle × likely fill share. Flags: MOVING = price >8% from the 1h average (dump/spike); WIDE_SPREAD = spread >3× normal; INVERTED = instabuy below instasell.
