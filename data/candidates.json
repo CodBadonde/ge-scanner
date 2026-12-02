@@ -1,9 +1,9 @@
 {
- "updated_utc": "2026-12-02T17:01:11+00:00",
+ "updated_utc": "2026-12-02T17:03:04+00:00",
  "error": null,
- "passed": 211,
+ "passed": 209,
  "meta": {
-  "latest_ts": 1796230859,
+  "latest_ts": 1796230918,
   "window_end": 1796230800,
   "window_src": "5m\u00d712",
   "warnings": [],
@@ -16,9 +16,9 @@
     "qty": 7,
     "cost": 634000,
     "high": 648105,
-    "age_hi": 3,
+    "age_hi": 5,
     "low": 635852,
-    "age_lo": 3,
+    "age_lo": 5,
     "avg_hi": 652019,
     "avg_lo": 637278,
     "buys_h": 33,
@@ -33,9 +33,9 @@
     "qty": 8,
     "cost": 275000,
     "high": 262164,
-    "age_hi": 0,
+    "age_hi": 2,
     "low": 248961,
-    "age_lo": 3,
+    "age_lo": 4,
     "avg_hi": 260081,
     "avg_lo": 249611,
     "buys_h": 49,
@@ -50,9 +50,9 @@
     "qty": 70,
     "cost": 60000,
     "high": 61439,
-    "age_hi": 1,
+    "age_hi": 3,
     "low": 59025,
-    "age_lo": 2,
+    "age_lo": 4,
     "avg_hi": 61681,
     "avg_lo": 59460,
     "buys_h": 80,
@@ -67,9 +67,9 @@
     "qty": 16,
     "cost": 0,
     "high": 1000568,
-    "age_hi": 2,
+    "age_hi": 4,
     "low": 988000,
-    "age_lo": 13,
+    "age_lo": 15,
     "avg_hi": 1001559,
     "avg_lo": 989795,
     "buys_h": 63,
@@ -84,9 +84,9 @@
     "qty": 450,
     "cost": 0,
     "high": 20148,
-    "age_hi": 2,
+    "age_hi": 4,
     "low": 19250,
-    "age_lo": 27,
+    "age_lo": 29,
     "avg_hi": 20165,
     "avg_lo": 19291,
     "buys_h": 390,
@@ -97,6 +97,25 @@
   "core": []
  },
  "candidates": [
+  {
+   "expected": 399212,
+   "name": "Goading potion(4)",
+   "id": 30137,
+   "buy": 43705,
+   "sell": 45562,
+   "tax": 911,
+   "net": 946,
+   "roi": 0.02164512069557259,
+   "qty": 2000,
+   "capital": 87410000,
+   "net_all": 1892000,
+   "limit": 2000,
+   "sells_h": 1589,
+   "buys_h": 1055,
+   "age_lo": 4,
+   "age_hi": 1,
+   "flags": "OK"
+  },
   {
    "expected": 374660,
    "name": "Gourmet impling jar",
@@ -112,8 +131,8 @@
    "limit": 18000,
    "sells_h": 10571,
    "buys_h": 6550,
-   "age_lo": 8,
-   "age_hi": 22,
+   "age_lo": 10,
+   "age_hi": 24,
    "flags": "OK"
   },
   {
@@ -131,27 +150,8 @@
    "limit": 8,
    "sells_h": 19,
    "buys_h": 30,
-   "age_lo": 13,
-   "age_hi": 3,
-   "flags": "OK"
-  },
-  {
-   "expected": 161832,
-   "name": "Skills necklace(4)",
-   "id": 11105,
-   "buy": 23484,
-   "sell": 44605,
-   "tax": 892,
-   "net": 20229,
-   "roi": 0.861394992335207,
-   "qty": 10000,
-   "capital": 234840000,
-   "net_all": 202290000,
-   "limit": 10000,
-   "sells_h": 20,
-   "buys_h": 57,
-   "age_lo": 1,
-   "age_hi": 2,
+   "age_lo": 15,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -169,27 +169,8 @@
    "limit": 70,
    "sells_h": 8,
    "buys_h": 6,
-   "age_lo": 0,
-   "age_hi": 3,
-   "flags": "OK"
-  },
-  {
-   "expected": 137492,
-   "name": "Iorwerth camp teleport",
-   "id": 12410,
-   "buy": 5280,
-   "sell": 6919,
-   "tax": 138,
-   "net": 1501,
-   "roi": 0.28428030303030305,
-   "qty": 10000,
-   "capital": 52800000,
-   "net_all": 15010000,
-   "limit": 10000,
-   "sells_h": 229,
-   "buys_h": 701,
-   "age_lo": 1,
-   "age_hi": 1,
+   "age_lo": 2,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -207,8 +188,8 @@
    "limit": 10000,
    "sells_h": 12463,
    "buys_h": 12016,
-   "age_lo": 6,
-   "age_hi": 4,
+   "age_lo": 1,
+   "age_hi": 6,
    "flags": "OK"
   },
   {
@@ -226,8 +207,8 @@
    "limit": 70,
    "sells_h": 78,
    "buys_h": 72,
-   "age_lo": 2,
-   "age_hi": 0,
+   "age_lo": 4,
+   "age_hi": 1,
    "flags": "OK"
   },
   {
@@ -245,8 +226,8 @@
    "limit": null,
    "sells_h": 12,
    "buys_h": 8,
-   "age_lo": 13,
-   "age_hi": 19,
+   "age_lo": 15,
+   "age_hi": 21,
    "flags": "OK"
   },
   {
@@ -264,8 +245,8 @@
    "limit": 10000,
    "sells_h": 956,
    "buys_h": 690,
-   "age_lo": 5,
-   "age_hi": 11,
+   "age_lo": 2,
+   "age_hi": 13,
    "flags": "OK"
   },
   {
@@ -283,46 +264,27 @@
    "limit": 4,
    "sells_h": 6,
    "buys_h": 5,
-   "age_lo": 6,
-   "age_hi": 18,
+   "age_lo": 8,
+   "age_hi": 20,
    "flags": "OK"
   },
   {
-   "expected": 92130,
+   "expected": 91890,
    "name": "Magic sapling",
    "id": 5374,
    "buy": 67390,
-   "sell": 71898,
+   "sell": 71890,
    "tax": 1437,
-   "net": 3071,
-   "roi": 0.04557055943018252,
+   "net": 3063,
+   "roi": 0.045451847455112035,
    "qty": 200,
    "capital": 13478000,
-   "net_all": 614200,
+   "net_all": 612600,
    "limit": 200,
    "sells_h": 75,
    "buys_h": 531,
-   "age_lo": 13,
+   "age_lo": 15,
    "age_hi": 2,
-   "flags": "OK"
-  },
-  {
-   "expected": 86008,
-   "name": "Divine magic potion(4)",
-   "id": 23745,
-   "buy": 4620,
-   "sell": 5558,
-   "tax": 111,
-   "net": 827,
-   "roi": 0.179004329004329,
-   "qty": 2000,
-   "capital": 9240000,
-   "net_all": 1654000,
-   "limit": 2000,
-   "sells_h": 430,
-   "buys_h": 260,
-   "age_lo": 8,
-   "age_hi": 1,
    "flags": "OK"
   },
   {
@@ -340,8 +302,8 @@
    "limit": 70,
    "sells_h": 11,
    "buys_h": 19,
-   "age_lo": 4,
-   "age_hi": 5,
+   "age_lo": 6,
+   "age_hi": 7,
    "flags": "OK"
   },
   {
@@ -359,8 +321,8 @@
    "limit": 8,
    "sells_h": 36,
    "buys_h": 28,
-   "age_lo": 2,
-   "age_hi": 10,
+   "age_lo": 4,
+   "age_hi": 11,
    "flags": "OK"
   },
   {
@@ -378,7 +340,7 @@
    "limit": 70,
    "sells_h": 22,
    "buys_h": 29,
-   "age_lo": 3,
+   "age_lo": 5,
    "age_hi": 2,
    "flags": "OK"
   },
@@ -397,8 +359,8 @@
    "limit": 64,
    "sells_h": 239,
    "buys_h": 329,
-   "age_lo": 1,
-   "age_hi": 4,
+   "age_lo": 3,
+   "age_hi": 6,
    "flags": "OK"
   },
   {
@@ -416,8 +378,8 @@
    "limit": null,
    "sells_h": 6,
    "buys_h": 6,
-   "age_lo": 25,
-   "age_hi": 7,
+   "age_lo": 27,
+   "age_hi": 9,
    "flags": "OK"
   },
   {
@@ -435,8 +397,8 @@
    "limit": 10000,
    "sells_h": 8392,
    "buys_h": 29874,
-   "age_lo": 1,
-   "age_hi": 26,
+   "age_lo": 3,
+   "age_hi": 27,
    "flags": "OK"
   },
   {
@@ -454,8 +416,8 @@
    "limit": 7500,
    "sells_h": 1464,
    "buys_h": 1975,
-   "age_lo": 3,
-   "age_hi": 5,
+   "age_lo": 5,
+   "age_hi": 7,
    "flags": "OK"
   },
   {
@@ -473,8 +435,8 @@
    "limit": 250,
    "sells_h": 3020,
    "buys_h": 750,
-   "age_lo": 0,
-   "age_hi": 7,
+   "age_lo": 1,
+   "age_hi": 9,
    "flags": "OK"
   },
   {
@@ -492,8 +454,8 @@
    "limit": null,
    "sells_h": 6,
    "buys_h": 12,
-   "age_lo": 4,
-   "age_hi": 1,
+   "age_lo": 6,
+   "age_hi": 3,
    "flags": "OK"
   },
   {
@@ -511,8 +473,8 @@
    "limit": 11000,
    "sells_h": 225,
    "buys_h": 260,
-   "age_lo": 0,
-   "age_hi": 10,
+   "age_lo": 1,
+   "age_hi": 12,
    "flags": "OK"
   },
   {
@@ -530,8 +492,8 @@
    "limit": 500,
    "sells_h": 51,
    "buys_h": 41,
-   "age_lo": 5,
-   "age_hi": 2,
+   "age_lo": 7,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -549,8 +511,8 @@
    "limit": 70,
    "sells_h": 16,
    "buys_h": 17,
-   "age_lo": 10,
-   "age_hi": 11,
+   "age_lo": 12,
+   "age_hi": 13,
    "flags": "OK"
   },
   {
@@ -568,8 +530,8 @@
    "limit": 8,
    "sells_h": 9,
    "buys_h": 33,
-   "age_lo": 6,
-   "age_hi": 1,
+   "age_lo": 8,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -587,8 +549,8 @@
    "limit": 15,
    "sells_h": 11,
    "buys_h": 6,
-   "age_lo": 14,
-   "age_hi": 9,
+   "age_lo": 16,
+   "age_hi": 10,
    "flags": "OK"
   },
   {
@@ -606,8 +568,8 @@
    "limit": 70,
    "sells_h": 11,
    "buys_h": 8,
-   "age_lo": 6,
-   "age_hi": 1,
+   "age_lo": 8,
+   "age_hi": 3,
    "flags": "OK"
   },
   {
@@ -625,8 +587,8 @@
    "limit": null,
    "sells_h": 5,
    "buys_h": 16,
-   "age_lo": 24,
-   "age_hi": 4,
+   "age_lo": 25,
+   "age_hi": 6,
    "flags": "OK"
   },
   {
@@ -644,8 +606,27 @@
    "limit": 2000,
    "sells_h": 255,
    "buys_h": 390,
-   "age_lo": 27,
-   "age_hi": 2,
+   "age_lo": 29,
+   "age_hi": 4,
+   "flags": "OK"
+  },
+  {
+   "expected": 45514,
+   "name": "Green dragon leather",
+   "id": 1745,
+   "buy": 1708,
+   "sell": 1765,
+   "tax": 35,
+   "net": 22,
+   "roi": 0.01288056206088993,
+   "qty": 13000,
+   "capital": 22204000,
+   "net_all": 286000,
+   "limit": 13000,
+   "sells_h": 5172,
+   "buys_h": 23507,
+   "age_lo": 2,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -664,7 +645,7 @@
    "sells_h": 209,
    "buys_h": 124,
    "age_lo": 2,
-   "age_hi": 0,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -682,8 +663,8 @@
    "limit": 70,
    "sells_h": 17,
    "buys_h": 18,
-   "age_lo": 4,
-   "age_hi": 2,
+   "age_lo": 6,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -701,8 +682,8 @@
    "limit": null,
    "sells_h": 53,
    "buys_h": 307,
-   "age_lo": 21,
-   "age_hi": 6,
+   "age_lo": 23,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -720,8 +701,8 @@
    "limit": null,
    "sells_h": 5,
    "buys_h": 9,
-   "age_lo": 1,
-   "age_hi": 1,
+   "age_lo": 2,
+   "age_hi": 3,
    "flags": "OK"
   },
   {
@@ -739,8 +720,8 @@
    "limit": 8,
    "sells_h": 36,
    "buys_h": 49,
-   "age_lo": 3,
-   "age_hi": 0,
+   "age_lo": 4,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -758,8 +739,8 @@
    "limit": 11000,
    "sells_h": 1697,
    "buys_h": 1300,
-   "age_lo": 10,
-   "age_hi": 10,
+   "age_lo": 12,
+   "age_hi": 12,
    "flags": "OK"
   },
   {
@@ -777,27 +758,8 @@
    "limit": 8,
    "sells_h": 11,
    "buys_h": 10,
-   "age_lo": 9,
-   "age_hi": 5,
-   "flags": "OK"
-  },
-  {
-   "expected": 39307,
-   "name": "Green dragon leather",
-   "id": 1745,
-   "buy": 1711,
-   "sell": 1765,
-   "tax": 35,
-   "net": 19,
-   "roi": 0.011104617182933957,
-   "qty": 13000,
-   "capital": 22243000,
-   "net_all": 247000,
-   "limit": 13000,
-   "sells_h": 5172,
-   "buys_h": 23507,
-   "age_lo": 1,
-   "age_hi": 2,
+   "age_lo": 11,
+   "age_hi": 7,
    "flags": "OK"
   },
   {
@@ -815,27 +777,8 @@
    "limit": 8,
    "sells_h": 59,
    "buys_h": 61,
-   "age_lo": 4,
-   "age_hi": 3,
-   "flags": "OK"
-  },
-  {
-   "expected": 36288,
-   "name": "Topaz bracelet",
-   "id": 21123,
-   "buy": 1290,
-   "sell": 1500,
-   "tax": 30,
-   "net": 180,
-   "roi": 0.13953488372093023,
-   "qty": 10000,
-   "capital": 12900000,
-   "net_all": 1800000,
-   "limit": 10000,
-   "sells_h": 504,
-   "buys_h": 620,
-   "age_lo": 13,
-   "age_hi": 30,
+   "age_lo": 6,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -853,8 +796,8 @@
    "limit": 15,
    "sells_h": 7,
    "buys_h": 6,
-   "age_lo": 14,
-   "age_hi": 10,
+   "age_lo": 16,
+   "age_hi": 12,
    "flags": "OK"
   },
   {
@@ -872,8 +815,8 @@
    "limit": 8,
    "sells_h": 7,
    "buys_h": 15,
-   "age_lo": 18,
-   "age_hi": 3,
+   "age_lo": 20,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -891,8 +834,8 @@
    "limit": 8,
    "sells_h": 6,
    "buys_h": 34,
-   "age_lo": 6,
-   "age_hi": 1,
+   "age_lo": 8,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -910,8 +853,8 @@
    "limit": 8,
    "sells_h": 9,
    "buys_h": 23,
-   "age_lo": 21,
-   "age_hi": 6,
+   "age_lo": 23,
+   "age_hi": 8,
    "flags": "OK"
   },
   {
@@ -929,8 +872,8 @@
    "limit": 10000,
    "sells_h": 624,
    "buys_h": 1347,
-   "age_lo": 4,
-   "age_hi": 0,
+   "age_lo": 1,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -948,8 +891,8 @@
    "limit": 8,
    "sells_h": 11,
    "buys_h": 12,
-   "age_lo": 7,
-   "age_hi": 7,
+   "age_lo": 9,
+   "age_hi": 1,
    "flags": "OK"
   },
   {
@@ -967,46 +910,27 @@
    "limit": 10000,
    "sells_h": 700,
    "buys_h": 436,
-   "age_lo": 3,
-   "age_hi": 0,
+   "age_lo": 4,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
-   "expected": 30904,
-   "name": "Tyrannical ring",
-   "id": 12603,
-   "buy": 106889,
-   "sell": 124837,
-   "tax": 2496,
-   "net": 15452,
-   "roi": 0.1445611802898334,
-   "qty": 8,
-   "capital": 855112,
-   "net_all": 123616,
-   "limit": 8,
-   "sells_h": 10,
-   "buys_h": 5,
-   "age_lo": 18,
-   "age_hi": 1,
-   "flags": "OK"
-  },
-  {
-   "expected": 29952,
-   "name": "Anti-venom+(2)",
-   "id": 12917,
-   "buy": 6000,
-   "sell": 12000,
-   "tax": 240,
-   "net": 5760,
-   "roi": 0.96,
-   "qty": 2000,
-   "capital": 12000000,
-   "net_all": 11520000,
-   "limit": 2000,
-   "sells_h": 51,
-   "buys_h": 13,
-   "age_lo": 8,
-   "age_hi": 27,
+   "expected": 28786,
+   "name": "Kraken tentacle",
+   "id": 12004,
+   "buy": 140480,
+   "sell": 147426,
+   "tax": 2948,
+   "net": 3998,
+   "roi": 0.028459567198177677,
+   "qty": 70,
+   "capital": 9833600,
+   "net_all": 279860,
+   "limit": 70,
+   "sells_h": 18,
+   "buys_h": 34,
+   "age_lo": 1,
+   "age_hi": 9,
    "flags": "OK"
   },
   {
@@ -1024,8 +948,8 @@
    "limit": null,
    "sells_h": 25,
    "buys_h": 21,
-   "age_lo": 10,
-   "age_hi": 3,
+   "age_lo": 12,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -1043,8 +967,8 @@
    "limit": 11000,
    "sells_h": 1639,
    "buys_h": 7001,
-   "age_lo": 27,
-   "age_hi": 14,
+   "age_lo": 28,
+   "age_hi": 16,
    "flags": "OK"
   },
   {
@@ -1062,8 +986,8 @@
    "limit": 100,
    "sells_h": 461,
    "buys_h": 329,
-   "age_lo": 7,
-   "age_hi": 2,
+   "age_lo": 9,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1081,8 +1005,8 @@
    "limit": 8,
    "sells_h": 20,
    "buys_h": 28,
-   "age_lo": 0,
-   "age_hi": 10,
+   "age_lo": 1,
+   "age_hi": 12,
    "flags": "OK"
   },
   {
@@ -1100,8 +1024,8 @@
    "limit": 13000,
    "sells_h": 1009,
    "buys_h": 6617,
-   "age_lo": 2,
-   "age_hi": 1,
+   "age_lo": 4,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1119,8 +1043,27 @@
    "limit": 200,
    "sells_h": 124,
    "buys_h": 180,
-   "age_lo": 3,
-   "age_hi": 1,
+   "age_lo": 5,
+   "age_hi": 3,
+   "flags": "OK"
+  },
+  {
+   "expected": 24566,
+   "name": "Tyrannical ring",
+   "id": 12603,
+   "buy": 110058,
+   "sell": 124837,
+   "tax": 2496,
+   "net": 12283,
+   "roi": 0.11160479020153011,
+   "qty": 8,
+   "capital": 880464,
+   "net_all": 98264,
+   "limit": 8,
+   "sells_h": 10,
+   "buys_h": 5,
+   "age_lo": 1,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1138,8 +1081,8 @@
    "limit": 100,
    "sells_h": 108,
    "buys_h": 86,
-   "age_lo": 11,
-   "age_hi": 1,
+   "age_lo": 13,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1157,8 +1100,8 @@
    "limit": 70,
    "sells_h": 180,
    "buys_h": 80,
-   "age_lo": 2,
-   "age_hi": 1,
+   "age_lo": 4,
+   "age_hi": 3,
    "flags": "OK"
   },
   {
@@ -1176,8 +1119,8 @@
    "limit": 10000,
    "sells_h": 3297,
    "buys_h": 2795,
-   "age_lo": 14,
-   "age_hi": 12,
+   "age_lo": 2,
+   "age_hi": 14,
    "flags": "OK"
   },
   {
@@ -1195,8 +1138,8 @@
    "limit": 13000,
    "sells_h": 2203,
    "buys_h": 3210,
-   "age_lo": 6,
-   "age_hi": 9,
+   "age_lo": 8,
+   "age_hi": 11,
    "flags": "OK"
   },
   {
@@ -1214,27 +1157,8 @@
    "limit": null,
    "sells_h": 7,
    "buys_h": 6,
-   "age_lo": 6,
-   "age_hi": 2,
-   "flags": "OK"
-  },
-  {
-   "expected": 22100,
-   "name": "West ardougne teleport (tablet)",
-   "id": 19623,
-   "buy": 4955,
-   "sell": 5951,
-   "tax": 119,
-   "net": 877,
-   "roi": 0.17699293642785066,
-   "qty": 10000,
-   "capital": 49550000,
-   "net_all": 8770000,
-   "limit": 10000,
-   "sells_h": 516,
-   "buys_h": 63,
-   "age_lo": 3,
-   "age_hi": 0,
+   "age_lo": 8,
+   "age_hi": 1,
    "flags": "OK"
   },
   {
@@ -1252,8 +1176,8 @@
    "limit": 8,
    "sells_h": 6,
    "buys_h": 7,
-   "age_lo": 7,
-   "age_hi": 6,
+   "age_lo": 9,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1271,27 +1195,8 @@
    "limit": 8,
    "sells_h": 8,
    "buys_h": 14,
-   "age_lo": 10,
-   "age_hi": 0,
-   "flags": "OK"
-  },
-  {
-   "expected": 21446,
-   "name": "Glacial temotli",
-   "id": 29889,
-   "buy": 48646,
-   "sell": 54197,
-   "tax": 1083,
-   "net": 4468,
-   "roi": 0.09184722279324097,
-   "qty": 15,
-   "capital": 729690,
-   "net_all": 67020,
-   "limit": 15,
-   "sells_h": 16,
-   "buys_h": 12,
-   "age_lo": 10,
-   "age_hi": 20,
+   "age_lo": 12,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1309,8 +1214,8 @@
    "limit": 8,
    "sells_h": 13,
    "buys_h": 12,
-   "age_lo": 4,
-   "age_hi": 3,
+   "age_lo": 6,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1328,8 +1233,8 @@
    "limit": 8,
    "sells_h": 9,
    "buys_h": 13,
-   "age_lo": 2,
-   "age_hi": 12,
+   "age_lo": 4,
+   "age_hi": 14,
    "flags": "OK"
   },
   {
@@ -1347,8 +1252,8 @@
    "limit": 15,
    "sells_h": 11,
    "buys_h": 12,
-   "age_lo": 2,
-   "age_hi": 0,
+   "age_lo": 4,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1366,8 +1271,8 @@
    "limit": 70,
    "sells_h": 388,
    "buys_h": 894,
-   "age_lo": 2,
-   "age_hi": 0,
+   "age_lo": 4,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1385,8 +1290,8 @@
    "limit": 11000,
    "sells_h": 316,
    "buys_h": 1120,
-   "age_lo": 8,
-   "age_hi": 2,
+   "age_lo": 10,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1404,8 +1309,8 @@
    "limit": 5,
    "sells_h": 9,
    "buys_h": 12,
-   "age_lo": 16,
-   "age_hi": 3,
+   "age_lo": 18,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -1423,27 +1328,8 @@
    "limit": 13000,
    "sells_h": 1041,
    "buys_h": 1531,
-   "age_lo": 11,
-   "age_hi": 0,
-   "flags": "OK"
-  },
-  {
-   "expected": 17352,
-   "name": "Kraken tentacle",
-   "id": 12004,
-   "buy": 142068,
-   "sell": 147426,
-   "tax": 2948,
-   "net": 2410,
-   "roi": 0.01696370752034237,
-   "qty": 70,
-   "capital": 9944760,
-   "net_all": 168700,
-   "limit": 70,
-   "sells_h": 18,
-   "buys_h": 34,
-   "age_lo": 6,
-   "age_hi": 7,
+   "age_lo": 13,
+   "age_hi": 1,
    "flags": "OK"
   },
   {
@@ -1461,8 +1347,8 @@
    "limit": null,
    "sells_h": 26,
    "buys_h": 26,
-   "age_lo": 11,
-   "age_hi": 15,
+   "age_lo": 13,
+   "age_hi": 17,
    "flags": "OK"
   },
   {
@@ -1480,8 +1366,8 @@
    "limit": 600,
    "sells_h": 200,
    "buys_h": 469,
-   "age_lo": 1,
-   "age_hi": 3,
+   "age_lo": 3,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1499,8 +1385,8 @@
    "limit": 15,
    "sells_h": 12,
    "buys_h": 29,
-   "age_lo": 6,
-   "age_hi": 1,
+   "age_lo": 8,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1518,8 +1404,8 @@
    "limit": 8,
    "sells_h": 6,
    "buys_h": 17,
-   "age_lo": 3,
-   "age_hi": 3,
+   "age_lo": 5,
+   "age_hi": 5,
    "flags": "OK"
   },
   {
@@ -1537,8 +1423,8 @@
    "limit": 70,
    "sells_h": 13,
    "buys_h": 7,
-   "age_lo": 6,
-   "age_hi": 6,
+   "age_lo": 8,
+   "age_hi": 8,
    "flags": "OK"
   },
   {
@@ -1556,8 +1442,8 @@
    "limit": 10000,
    "sells_h": 111,
    "buys_h": 149,
-   "age_lo": 13,
-   "age_hi": 8,
+   "age_lo": 15,
+   "age_hi": 10,
    "flags": "OK"
   },
   {
@@ -1575,8 +1461,8 @@
    "limit": 70,
    "sells_h": 67,
    "buys_h": 57,
-   "age_lo": 0,
-   "age_hi": 2,
+   "age_lo": 2,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1594,26 +1480,7 @@
    "limit": 100,
    "sells_h": 115,
    "buys_h": 183,
-   "age_lo": 7,
-   "age_hi": 0,
-   "flags": "OK"
-  },
-  {
-   "expected": 15127,
-   "name": "Dragon chainbody",
-   "id": 3140,
-   "buy": 166078,
-   "sell": 172435,
-   "tax": 3448,
-   "net": 2909,
-   "roi": 0.017515866038849217,
-   "qty": 70,
-   "capital": 11625460,
-   "net_all": 203630,
-   "limit": 70,
-   "sells_h": 13,
-   "buys_h": 19,
-   "age_lo": 4,
+   "age_lo": 2,
    "age_hi": 2,
    "flags": "OK"
   },
@@ -1632,46 +1499,27 @@
    "limit": 70,
    "sells_h": 12,
    "buys_h": 15,
-   "age_lo": 12,
-   "age_hi": 2,
-   "flags": "OK"
-  },
-  {
-   "expected": 14283,
-   "name": "Mystic boots (dark)",
-   "id": 4107,
-   "buy": 18463,
-   "sell": 24044,
-   "tax": 480,
-   "net": 5101,
-   "roi": 0.2762822943183665,
-   "qty": 70,
-   "capital": 1292410,
-   "net_all": 357070,
-   "limit": 70,
-   "sells_h": 12,
-   "buys_h": 7,
    "age_lo": 2,
-   "age_hi": 16,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
-   "expected": 13987,
-   "name": "Babydragon bones",
-   "id": 534,
-   "buy": 1046,
-   "sell": 1141,
-   "tax": 22,
-   "net": 73,
-   "roi": 0.06978967495219886,
-   "qty": 3000,
-   "capital": 3138000,
-   "net_all": 219000,
-   "limit": 3000,
-   "sells_h": 480,
-   "buys_h": 479,
-   "age_lo": 6,
-   "age_hi": 25,
+   "expected": 14182,
+   "name": "Amulet of power",
+   "id": 1731,
+   "buy": 2126,
+   "sell": 2300,
+   "tax": 46,
+   "net": 128,
+   "roi": 0.060206961429915336,
+   "qty": 125,
+   "capital": 265750,
+   "net_all": 16000,
+   "limit": 125,
+   "sells_h": 277,
+   "buys_h": 1162,
+   "age_lo": 1,
+   "age_hi": 1,
    "flags": "OK"
   },
   {
@@ -1689,8 +1537,8 @@
    "limit": 100,
    "sells_h": 53,
    "buys_h": 175,
-   "age_lo": 1,
-   "age_hi": 2,
+   "age_lo": 2,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1708,7 +1556,7 @@
    "limit": 10000,
    "sells_h": 2443,
    "buys_h": 5047,
-   "age_lo": 6,
+   "age_lo": 7,
    "age_hi": 2,
    "flags": "OK"
   },
@@ -1727,8 +1575,27 @@
    "limit": 8,
    "sells_h": 8,
    "buys_h": 24,
-   "age_lo": 9,
-   "age_hi": 20,
+   "age_lo": 11,
+   "age_hi": 22,
+   "flags": "OK"
+  },
+  {
+   "expected": 13604,
+   "name": "Babydragon bones",
+   "id": 534,
+   "buy": 1048,
+   "sell": 1141,
+   "tax": 22,
+   "net": 71,
+   "roi": 0.06774809160305344,
+   "qty": 3000,
+   "capital": 3144000,
+   "net_all": 213000,
+   "limit": 3000,
+   "sells_h": 480,
+   "buys_h": 479,
+   "age_lo": 1,
+   "age_hi": 26,
    "flags": "OK"
   },
   {
@@ -1746,8 +1613,8 @@
    "limit": 70,
    "sells_h": 11,
    "buys_h": 7,
-   "age_lo": 12,
-   "age_hi": 2,
+   "age_lo": 2,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1765,7 +1632,26 @@
    "limit": 70,
    "sells_h": 181,
    "buys_h": 111,
-   "age_lo": 1,
+   "age_lo": 3,
+   "age_hi": 3,
+   "flags": "OK"
+  },
+  {
+   "expected": 12948,
+   "name": "Brine sabre",
+   "id": 11037,
+   "buy": 451135,
+   "sell": 465846,
+   "tax": 9316,
+   "net": 5395,
+   "roi": 0.011958726323606016,
+   "qty": 8,
+   "capital": 3609080,
+   "net_all": 43160,
+   "limit": 8,
+   "sells_h": 6,
+   "buys_h": 9,
+   "age_lo": 8,
    "age_hi": 1,
    "flags": "OK"
   },
@@ -1784,8 +1670,8 @@
    "limit": 11000,
    "sells_h": 1598,
    "buys_h": 3235,
-   "age_lo": 5,
-   "age_hi": 11,
+   "age_lo": 7,
+   "age_hi": 13,
    "flags": "OK"
   },
   {
@@ -1803,8 +1689,8 @@
    "limit": 125,
    "sells_h": 80,
    "buys_h": 149,
-   "age_lo": 3,
-   "age_hi": 7,
+   "age_lo": 4,
+   "age_hi": 9,
    "flags": "OK"
   },
   {
@@ -1822,8 +1708,8 @@
    "limit": 100,
    "sells_h": 105,
    "buys_h": 74,
-   "age_lo": 3,
-   "age_hi": 7,
+   "age_lo": 4,
+   "age_hi": 9,
    "flags": "OK"
   },
   {
@@ -1841,8 +1727,8 @@
    "limit": 2000,
    "sells_h": 224,
    "buys_h": 32,
-   "age_lo": 11,
-   "age_hi": 10,
+   "age_lo": 13,
+   "age_hi": 12,
    "flags": "OK"
   },
   {
@@ -1860,8 +1746,8 @@
    "limit": 100,
    "sells_h": 67,
    "buys_h": 40,
-   "age_lo": 3,
-   "age_hi": 2,
+   "age_lo": 5,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1879,27 +1765,8 @@
    "limit": 8,
    "sells_h": 5,
    "buys_h": 5,
-   "age_lo": 18,
-   "age_hi": 18,
-   "flags": "OK"
-  },
-  {
-   "expected": 11648,
-   "name": "Xerician robe",
-   "id": 13389,
-   "buy": 5908,
-   "sell": 9000,
-   "tax": 180,
-   "net": 2912,
-   "roi": 0.4928909952606635,
-   "qty": 125,
-   "capital": 738500,
-   "net_all": 364000,
-   "limit": 125,
-   "sells_h": 77,
-   "buys_h": 10,
-   "age_lo": 10,
-   "age_hi": 1,
+   "age_lo": 20,
+   "age_hi": 20,
    "flags": "OK"
   },
   {
@@ -1917,8 +1784,8 @@
    "limit": 2000,
    "sells_h": 356,
    "buys_h": 1900,
-   "age_lo": 1,
-   "age_hi": 1,
+   "age_lo": 2,
+   "age_hi": 2,
    "flags": "OK"
   },
   {
@@ -1936,8 +1803,27 @@
    "limit": 250,
    "sells_h": 166,
    "buys_h": 305,
-   "age_lo": 19,
-   "age_hi": 6,
+   "age_lo": 21,
+   "age_hi": 8,
+   "flags": "OK"
+  },
+  {
+   "expected": 10764,
+   "name": "Dragon chainbody",
+   "id": 3140,
+   "buy": 166917,
+   "sell": 172435,
+   "tax": 3448,
+   "net": 2070,
+   "roi": 0.012401373137547404,
+   "qty": 70,
+   "capital": 11684190,
+   "net_all": 144900,
+   "limit": 70,
+   "sells_h": 13,
+   "buys_h": 19,
+   "age_lo": 1,
+   "age_hi": 4,
    "flags": "OK"
   },
   {
@@ -1955,27 +1841,8 @@
    "limit": 50,
    "sells_h": 773,
    "buys_h": 590,
-   "age_lo": 15,
-   "age_hi": 5,
-   "flags": "OK"
-  },
-  {
-   "expected": 10380,
-   "name": "Mort'ton teleport",
-   "id": 12406,
-   "buy": 8589,
-   "sell": 9108,
-   "tax": 182,
-   "net": 337,
-   "roi": 0.03923623239026662,
-   "qty": 10000,
-   "capital": 85890000,
-   "net_all": 3370000,
-   "limit": 10000,
-   "sells_h": 77,
-   "buys_h": 245,
-   "age_lo": 5,
-   "age_hi": 1,
+   "age_lo": 17,
+   "age_hi": 7,
    "flags": "OK"
   },
   {
@@ -1993,8 +1860,141 @@
    "limit": 13000,
    "sells_h": 11412,
    "buys_h": 1599,
-   "age_lo": 0,
-   "age_hi": 11,
+   "age_lo": 2,
+   "age_hi": 13,
+   "flags": "OK"
+  },
+  {
+   "expected": 9590,
+   "name": "Necklace of Fangs",
+   "id": 34401,
+   "buy": 33150,
+   "sell": 35865,
+   "tax": 717,
+   "net": 1998,
+   "roi": 0.06027149321266968,
+   "qty": 48,
+   "capital": 1591200,
+   "net_all": 95904,
+   "limit": null,
+   "sells_h": 12,
+   "buys_h": 17,
+   "age_lo": 5,
+   "age_hi": 3,
+   "flags": "OK"
+  },
+  {
+   "expected": 9195,
+   "name": "Bracelet of slaughter",
+   "id": 21183,
+   "buy": 1655,
+   "sell": 1717,
+   "tax": 34,
+   "net": 28,
+   "roi": 0.016918429003021148,
+   "qty": 15000,
+   "capital": 24825000,
+   "net_all": 420000,
+   "limit": 15000,
+   "sells_h": 821,
+   "buys_h": 2071,
+   "age_lo": 2,
+   "age_hi": 2,
+   "flags": "OK"
+  },
+  {
+   "expected": 8878,
+   "name": "Mystic hat",
+   "id": 4089,
+   "buy": 9149,
+   "sell": 10066,
+   "tax": 201,
+   "net": 716,
+   "roi": 0.07825991911684337,
+   "qty": 125,
+   "capital": 1143625,
+   "net_all": 89500,
+   "limit": 125,
+   "sells_h": 31,
+   "buys_h": 56,
+   "age_lo": 4,
+   "age_hi": 2,
+   "flags": "OK"
+  },
+  {
+   "expected": 8862,
+   "name": "Diamond bracelet",
+   "id": 11092,
+   "buy": 1838,
+   "sell": 1905,
+   "tax": 38,
+   "net": 29,
+   "roi": 0.015778019586507073,
+   "qty": 10000,
+   "capital": 18380000,
+   "net_all": 290000,
+   "limit": 10000,
+   "sells_h": 3578,
+   "buys_h": 764,
+   "age_lo": 1,
+   "age_hi": 3,
+   "flags": "OK"
+  },
+  {
+   "expected": 8702,
+   "name": "Glacial temotli",
+   "id": 29889,
+   "buy": 48646,
+   "sell": 51488,
+   "tax": 1029,
+   "net": 1813,
+   "roi": 0.03726925132590552,
+   "qty": 15,
+   "capital": 729690,
+   "net_all": 27195,
+   "limit": 15,
+   "sells_h": 16,
+   "buys_h": 12,
+   "age_lo": 12,
+   "age_hi": 2,
+   "flags": "OK"
+  },
+  {
+   "expected": 8196,
+   "name": "Bandos d'hide body",
+   "id": 12500,
+   "buy": 53943,
+   "sell": 59225,
+   "tax": 1184,
+   "net": 4098,
+   "roi": 0.07596907847172014,
+   "qty": 8,
+   "capital": 431544,
+   "net_all": 32784,
+   "limit": 8,
+   "sells_h": 10,
+   "buys_h": 5,
+   "age_lo": 5,
+   "age_hi": 27,
+   "flags": "OK"
+  },
+  {
+   "expected": 8030,
+   "name": "Armadyl d'hide body",
+   "id": 12508,
+   "buy": 62500,
+   "sell": 67872,
+   "tax": 1357,
+   "net": 4015,
+   "roi": 0.06424,
+   "qty": 8,
+   "capital": 500000,
+   "net_all": 32120,
+   "limit": 8,
+   "sells_h": 5,
+   "buys_h": 9,
+   "age_lo": 10,
+   "age_hi": 1,
    "flags": "OK"
   }
  ]
