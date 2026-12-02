@@ -8,6 +8,7 @@
   "maxMoveVs1h": 0.08,
   "maxCapitalPerItem": 4800000,
   "phi": 0.10,
+  "watch": [11920, 22557, 12002, 25416, 30810, 4675],
   "topN": 40,
   "historyRowsMax": 10000,
   "staleLatestMin": 15,

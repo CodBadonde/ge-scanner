@@ -196,6 +196,20 @@ def write_outputs(rows, passed, cfg, meta=None, error=None):
         ]
         for w in meta.get("warnings", []):
             lines.append(f"\n**⚠️ {w}**")
+        if meta.get("watch"):
+            lines += [
+                "",
+                "## Your positions (live)",
+                "",
+                "| Item | Instabuy (age) | Instasell (age) | 1h avg buy / sell | Trades/h buy / sell |",
+                "|---|---|---|---|---|",
+            ]
+            for w in meta["watch"]:
+                lines.append(
+                    f"| {w['name']} | {gp(w['high'])} ({w['age_hi']}m) | {gp(w['low'])} ({w['age_lo']}m) | "
+                    f"{gp(w['avg_hi'])} / {gp(w['avg_lo'])} | {w['buys_h']} / {w['sells_h']} |"
+                )
+            lines += ["", "## New candidates"]
         lines += [
             "",
             "Screening only. Prices must be confirmed live before any offer.",
@@ -258,8 +272,21 @@ def main():
             warnings.append(f"STALE VOLUME WINDOW: ends {round((now - window_end) / 60)} min ago")
 
         rows = scan(cfg, mapping, latest, hour, now)
+
+        # items we hold or have offers on: always report, whether or not they pass filters
+        watch = []
+        for item_id in cfg.get("watch", []):
+            L, v = latest.get(str(item_id), {}), hour.get(str(item_id), {})
+            age = lambda t: round((now - t) / 60) if t else None
+            watch.append({
+                "id": item_id, "name": mapping.get(item_id, {}).get("name", str(item_id)),
+                "high": L.get("high") or 0, "age_hi": age(L.get("highTime")),
+                "low": L.get("low") or 0, "age_lo": age(L.get("lowTime")),
+                "avg_hi": round(v.get("avgHighPrice") or 0), "avg_lo": round(v.get("avgLowPrice") or 0),
+                "buys_h": v.get("highPriceVolume") or 0, "sells_h": v.get("lowPriceVolume") or 0,
+            })
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
-                "warnings": warnings}
+                "warnings": warnings, "watch": watch}
         write_outputs(rows, len(rows), cfg, meta)
         print(f"OK: {len(rows)} passed; window {src} ends {uk(window_end)}; "
               f"warnings={warnings}; top: {[r['name'] for r in rows[:5]]}")
