@@ -170,7 +170,93 @@ def scan(cfg, mapping, latest, hour, now_s):
 
 
 def gp(n):
-    return f"{n:,}"
+    return f"{n:,}" if isinstance(n, (int, float)) and n else "–"
+
+
+def position_hint(p, high, low):
+    """Plain-English status of one of our offers against the live market."""
+    side, price, cost = p.get("side", "HOLD").upper(), p.get("price") or 0, p.get("cost") or 0
+    if side == "BUY" and price and low:
+        if low <= price:
+            return "Filling: sellers at/below your price"
+        return f"Waiting: sellers {100 * (low - price) / price:.1f}% above your buy"
+    if side == "SELL" and price and high:
+        be = round(cost / 0.98) if cost else 0
+        note = f" · break-even {be:,}" if be else ""
+        if be and price < be:
+            note += " · ⚠️ BELOW break-even (deliberate exit?)"
+        if high >= price:
+            return "Filling: buyers at/above your price" + note
+        return f"Above market: buyers {100 * (price - high) / price:.1f}% below your sell" + note
+    return "Holding"
+
+
+def positions_report(cfg, mapping, latest, hour, now):
+    """Live status of every item we hold or have an offer on (config 'positions')."""
+    out = []
+    for p in cfg.get("positions", []):
+        item_id = int(p["id"])
+        L, v = latest.get(str(item_id), {}), hour.get(str(item_id), {})
+        age = lambda t: round((now - t) / 60) if t else None
+        high, low = L.get("high") or 0, L.get("low") or 0
+        out.append({
+            "id": item_id, "name": mapping.get(item_id, {}).get("name", str(item_id)),
+            "side": p.get("side", "HOLD").upper(), "price": p.get("price") or 0,
+            "qty": p.get("qty") or 0, "cost": p.get("cost") or 0,
+            "high": high, "age_hi": age(L.get("highTime")),
+            "low": low, "age_lo": age(L.get("lowTime")),
+            "avg_hi": round(v.get("avgHighPrice") or 0), "avg_lo": round(v.get("avgLowPrice") or 0),
+            "buys_h": v.get("highPriceVolume") or 0, "sells_h": v.get("lowPriceVolume") or 0,
+            "hint": position_hint(p, high, low),
+        })
+    return out
+
+
+def save_positions_history(watch):
+    """Append our positions' live prices every run (capped), to see how they moved."""
+    if not watch:
+        return
+    path = os.path.join(DATA, "positions_history.csv")
+    fields = ["time_utc", "id", "name", "side", "price", "high", "low", "avg_hi", "avg_lo",
+              "buys_h", "sells_h"]
+    old = []
+    if os.path.exists(path):
+        with open(path) as f:
+            old = list(csv.DictReader(f))
+    t = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    new = [{"time_utc": t, **{k: w[k] for k in fields[1:]}} for w in watch]
+    with open(path, "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        w.writeheader()
+        w.writerows((old + new)[-20000:])
+
+
+def save_hourly_snapshot(cfg, mapping, latest, hour):
+    """Once per UTC hour, save every item's prices to data/snapshots/YYYY-MM-DD/HH.csv.gz."""
+    import gzip
+    import shutil
+    now = datetime.now(timezone.utc)
+    day_dir = os.path.join(DATA, "snapshots", now.strftime("%Y-%m-%d"))
+    path = os.path.join(day_dir, now.strftime("%H") + ".csv.gz")
+    if os.path.exists(path):
+        return
+    os.makedirs(day_dir, exist_ok=True)
+    with gzip.open(path, "wt", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["id", "name", "limit", "high", "highTime", "low", "lowTime",
+                    "avg_hi_1h", "avg_lo_1h", "buys_1h", "sells_1h"])
+        for id_str, L in latest.items():
+            m, v = mapping.get(int(id_str), {}), hour.get(id_str, {})
+            w.writerow([id_str, m.get("name", ""), m.get("limit", ""),
+                        L.get("high"), L.get("highTime"), L.get("low"), L.get("lowTime"),
+                        round(v["avgHighPrice"]) if v.get("avgHighPrice") else "",
+                        round(v["avgLowPrice"]) if v.get("avgLowPrice") else "",
+                        v.get("highPriceVolume", ""), v.get("lowPriceVolume", "")])
+    # keep the last N days
+    root = os.path.join(DATA, "snapshots")
+    days = sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+    for d in days[: -cfg.get("snapshotDays", 14)]:
+        shutil.rmtree(os.path.join(root, d), ignore_errors=True)
 
 
 def uk(ts):
@@ -201,13 +287,14 @@ def write_outputs(rows, passed, cfg, meta=None, error=None):
                 "",
                 "## Your positions (live)",
                 "",
-                "| Item | Instabuy (age) | Instasell (age) | 1h avg buy / sell | Trades/h buy / sell |",
-                "|---|---|---|---|---|",
+                "| Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |",
+                "|---|---|---|---|---|---|",
             ]
             for w in meta["watch"]:
+                offer = f"{w['side']} {w['qty']} @ {gp(w['price'])}" if w["price"] else w["side"]
                 lines.append(
-                    f"| {w['name']} | {gp(w['high'])} ({w['age_hi']}m) | {gp(w['low'])} ({w['age_lo']}m) | "
-                    f"{gp(w['avg_hi'])} / {gp(w['avg_lo'])} | {w['buys_h']} / {w['sells_h']} |"
+                    f"| {w['name']} | {offer} | {gp(w['high'])} ({w['age_hi']}m) | {gp(w['low'])} ({w['age_lo']}m) | "
+                    f"{gp(w['avg_hi'])} / {gp(w['avg_lo'])} | {w['hint']} |"
                 )
             lines += ["", "## New candidates"]
         lines += [
@@ -273,18 +360,9 @@ def main():
 
         rows = scan(cfg, mapping, latest, hour, now)
 
-        # items we hold or have offers on: always report, whether or not they pass filters
-        watch = []
-        for item_id in cfg.get("watch", []):
-            L, v = latest.get(str(item_id), {}), hour.get(str(item_id), {})
-            age = lambda t: round((now - t) / 60) if t else None
-            watch.append({
-                "id": item_id, "name": mapping.get(item_id, {}).get("name", str(item_id)),
-                "high": L.get("high") or 0, "age_hi": age(L.get("highTime")),
-                "low": L.get("low") or 0, "age_lo": age(L.get("lowTime")),
-                "avg_hi": round(v.get("avgHighPrice") or 0), "avg_lo": round(v.get("avgLowPrice") or 0),
-                "buys_h": v.get("highPriceVolume") or 0, "sells_h": v.get("lowPriceVolume") or 0,
-            })
+        watch = positions_report(cfg, mapping, latest, hour, now)
+        save_positions_history(watch)
+        save_hourly_snapshot(cfg, mapping, latest, hour)
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
                 "warnings": warnings, "watch": watch}
         write_outputs(rows, len(rows), cfg, meta)

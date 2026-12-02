@@ -8,7 +8,15 @@
   "maxMoveVs1h": 0.08,
   "maxCapitalPerItem": 4800000,
   "phi": 0.10,
-  "watch": [11920, 22557, 12002, 25416, 30810, 4675],
+  "snapshotDays": 14,
+  "positions": [
+    {"id": 11920, "side": "SELL", "price": 662000, "qty": 7,  "cost": 634000, "note": "Dragon pickaxe"},
+    {"id": 22557, "side": "SELL", "price": 300000, "qty": 8,  "cost": 286000, "note": "Amulet of avarice"},
+    {"id": 12002, "side": "SELL", "price": 268000, "qty": 8,  "cost": 275000, "note": "Occult necklace - stop-loss exit"},
+    {"id": 25416, "side": "BUY",  "price": 166500, "qty": 28, "note": "Bloodbark legs - then sell 173,500"},
+    {"id": 30810, "side": "BUY",  "price": 63000,  "qty": 30, "note": "Glyphic contract - then sell 71,000"},
+    {"id": 4675,  "side": "BUY",  "price": 60000,  "qty": 70, "note": "Ancient staff - sell TBD"}
+  ],
   "topN": 40,
   "historyRowsMax": 10000,
   "staleLatestMin": 15,
