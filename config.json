@@ -59,17 +59,6 @@
       "updated": "2026-12-02T20:21:43.166Z"
     },
     {
-      "id": 21298,
-      "name": "Obsidian helmet",
-      "side": "BUY",
-      "qty": 19,
-      "price": 546000,
-      "target": 574000,
-      "stop": 524160,
-      "opened": "2026-12-02T19:20:00Z",
-      "note": "Obsidian helmet - COM pick 19:20"
-    },
-    {
       "id": 31081,
       "name": "Antler guard",
       "side": "BUY",
