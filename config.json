@@ -19,14 +19,6 @@
       "note": "Dragon pickaxe"
     },
     {
-      "id": 22557,
-      "side": "SELL",
-      "price": 300000,
-      "qty": 8,
-      "cost": 286000,
-      "note": "Amulet of avarice"
-    },
-    {
       "id": 12002,
       "side": "SELL",
       "price": 268000,
@@ -55,6 +47,13 @@
       "price": 60000,
       "qty": 70,
       "note": "Ancient staff - sell TBD"
+    },
+    {
+      "id": 31585,
+      "side": "BUY",
+      "price": 1040000,
+      "qty": 4,
+      "note": "Rosewood blowpipe (empty) - then sell 1,115,000"
     }
   ],
   "topN": 40,
