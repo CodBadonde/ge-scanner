@@ -8,11 +8,11 @@
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
 | Dragon pickaxe | SELL 7 @ 662,000 | 659,898 (2m) | 636,981 (4m) | 658,880 / 638,981 | Above market: buyers 0.3% below your sell · break-even 646,939 |
-| Occult necklace | SELL 8 @ 268,000 | 262,791 (4m) | 254,815 (1m) | 262,017 / 256,103 | Above market: buyers 1.9% below your sell · break-even 280,612 · ⚠️ BELOW break-even (deliberate exit?) |
+| Occult necklace | SELL 8 @ 268,000 | 262,791 (4m) | 254,815 (2m) | 262,017 / 256,103 | Above market: buyers 1.9% below your sell · break-even 280,612 · ⚠️ BELOW break-even (deliberate exit?) |
 | Bloodbark legs | SELL 18 @ 173,500 | 174,189 (2m) | 171,454 (3m) | 173,262 / 168,991 | Filling: buyers at/above your price · break-even 169,898 |
-| Ancient staff | SELL 70 @ 62,500 | 61,980 (4m) | 60,001 (2m) | 61,918 / 59,304 | Above market: buyers 0.8% below your sell · break-even 61,224 |
-| Magic stone | BUY 16 @ 982,000 | 1,000,568 (5m) | 1,000,568 (13m) | 1,032,146 / 987,677 | Waiting: sellers 1.9% above your buy |
-| Divine bastion potion(4) | BUY 450 @ 19,100 | 20,170 (4m) | 19,119 (21m) | 20,170 / 19,500 | Waiting: sellers 0.1% above your buy |
+| Ancient staff | SELL 70 @ 62,500 | 61,980 (5m) | 60,001 (2m) | 61,918 / 59,304 | Above market: buyers 0.8% below your sell · break-even 61,224 |
+| Magic stone | BUY 16 @ 982,000 | 1,000,568 (5m) | 1,000,568 (14m) | 1,032,146 / 987,677 | Waiting: sellers 1.9% above your buy |
+| Divine bastion potion(4) | BUY 450 @ 19,100 | 20,170 (5m) | 19,119 (21m) | 20,170 / 19,500 | Waiting: sellers 0.1% above your buy |
 
 ## New candidates
 
