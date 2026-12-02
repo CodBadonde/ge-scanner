@@ -48,13 +48,15 @@
     {
       "id": 28939,
       "name": "Sunfire fanatic chausses",
-      "side": "BUY",
-      "qty": 8,
-      "price": 2050000,
+      "side": "SELL",
+      "qty": 7,
+      "price": 2125000,
       "target": 2135000,
       "stop": 1968000,
       "opened": "2026-12-02T19:20:00Z",
-      "note": "Sunfire fanatic chausses - COM pick 19:20"
+      "note": "Sunfire fanatic chausses - sell set from phone",
+      "cost": 2050000,
+      "updated": "2026-12-02T20:21:43.166Z"
     },
     {
       "id": 21298,
