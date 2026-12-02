@@ -18,7 +18,7 @@
     {
       "id": 11920,
       "side": "SELL",
-      "price": 662000,
+      "price": 659000,
       "qty": 7,
       "cost": 634000,
       "note": "Dragon pickaxe"
@@ -32,14 +32,6 @@
       "note": "Occult necklace - stop-loss exit"
     },
     {
-      "id": 25416,
-      "side": "SELL",
-      "price": 173500,
-      "qty": 18,
-      "note": "Bloodbark legs: 28 bought, 10 sold by 15:10, 18 left @173,500",
-      "cost": 166500
-    },
-    {
       "id": 4675,
       "side": "SELL",
       "price": 62500,
@@ -50,14 +42,14 @@
     {
       "id": 8788,
       "side": "BUY",
-      "price": 982000,
+      "price": 988000,
       "qty": 16,
       "note": "CORE: Magic stone - then sell 1,030,000 (fallback 1,020,000); stop 943,000"
     },
     {
       "id": 24635,
       "side": "BUY",
-      "price": 19100,
+      "price": 19250,
       "qty": 450,
       "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300"
     }
