@@ -197,6 +197,72 @@ def core_scan(cfg, mapping, latest, hour, now):
     return out[:10]
 
 
+def quick_scan(cfg, mapping, latest, hour, now):
+    """High-volume 'quick flips': cheap, heavily traded items whose margin held every recent hour.
+
+    Uses the stored hourly snapshots (up to quickHours) plus the live hour. Scored by realistic
+    GP per 4h buy-limit window: qty = min(limit, quickShare x thinner side per hour x 4).
+    """
+    import glob
+    import gzip
+    import statistics as st
+    q = cfg.get("quick", {})
+    n_hours, min_vol, min_roi = q.get("hours", 8), q.get("minVolH", 500), q.get("minRoi", 0.008)
+    min_good, share, min_price = q.get("minGoodShare", 0.85), q.get("share", 0.1), q.get("minPrice", 5)
+    excluded = {int(k) for k in cfg.get("exclude", {})}
+    files = sorted(glob.glob(os.path.join(DATA, "snapshots", "*", "*.csv.gz")))[-n_hours:]
+    hist = {}
+    for f in files:
+        try:
+            with gzip.open(f, "rt") as fh:
+                for r in csv.DictReader(fh):
+                    try:
+                        hist.setdefault(int(r["id"]), []).append(
+                            (float(r["avg_hi_1h"]), float(r["avg_lo_1h"]), int(r["buys_1h"]), int(r["sells_1h"])))
+                    except (ValueError, TypeError):
+                        pass
+        except OSError:
+            pass
+    out = []
+    for id_str, v in hour.items():
+        item_id = int(id_str)
+        m = mapping.get(item_id)
+        if not m or item_id in excluded or not m.get("limit"):
+            continue
+        hi, lo = v.get("avgHighPrice"), v.get("avgLowPrice")
+        b, s = v.get("highPriceVolume") or 0, v.get("lowPriceVolume") or 0
+        if not hi or not lo or lo < min_price or min(b, s) < min_vol:
+            continue
+        h = hist.get(item_id, []) + [(hi, lo, b, s)]
+        if len(h) < max(4, len(files) // 2):
+            continue  # not enough history to call it consistent
+        rois = [(x[0] - tax(x[0], item_id) - x[1]) / x[1] for x in h]
+        vols = [min(x[2], x[3]) for x in h]
+        good = sum(r >= min_roi for r in rois) / len(rois)
+        med = st.median(rois)
+        buy, sell = round(lo), round(hi)
+        net = sell - tax(sell, item_id) - buy
+        if med < min_roi or good < min_good or net < 1 or min(vols) < min_vol * 0.5:
+            continue
+        qty = int(min(m["limit"], share * st.median(vols) * 4))
+        if qty < 1:
+            continue
+        drift = (h[-1][1] - h[0][1]) / h[0][1]
+        flags = []
+        if net == 1:
+            flags.append("ONE_GP")
+        if abs(drift) > 0.05:
+            flags.append("DRIFT")
+        L = latest.get(id_str, {})
+        out.append({"id": item_id, "name": m["name"], "buy": buy, "sell": sell, "net": net,
+                    "roi": round(net / buy, 4), "med_roi": round(med, 4), "good": round(good, 2),
+                    "hours": len(h), "qty": qty, "limit": m["limit"], "capital": qty * buy,
+                    "expected": qty * net, "vol_h": int(st.median(vols)), "drift": round(drift, 4),
+                    "high": L.get("high"), "low": L.get("low"), "flags": " ".join(flags) or "OK"})
+    out.sort(key=lambda r: (r["flags"] == "OK", r["expected"]), reverse=True)
+    return out[: q.get("topN", 20)]
+
+
 def gp(n):
     return f"{n:,}" if isinstance(n, (int, float)) and n else "–"
 
@@ -494,7 +560,8 @@ def main():
         save_sparks(rows[: cfg["topN"]], watch, latest, now)
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
                 "warnings": warnings, "watch": watch,
-                "core": core_scan(cfg, mapping, latest, hour, now) if cfg.get("coreCapital") else []}
+                "core": core_scan(cfg, mapping, latest, hour, now) if cfg.get("coreCapital") else [],
+                "quick": quick_scan(cfg, mapping, latest, hour, now)}
         write_outputs(rows, len(rows), cfg, meta)
         print(f"OK: {len(rows)} passed; window {src} ends {uk(window_end)}; "
               f"warnings={warnings}; top: {[r['name'] for r in rows[:5]]}")

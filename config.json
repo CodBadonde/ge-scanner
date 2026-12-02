@@ -109,5 +109,14 @@
   "exclude": {
     "13190": "Old school bond: becomes untradeable after a GE purchase; 10% fee to re-sell"
   },
-  "fillShare": 0.2
+  "fillShare": 0.2,
+  "quick": {
+    "hours": 8,
+    "minVolH": 500,
+    "minRoi": 0.008,
+    "minGoodShare": 0.85,
+    "share": 0.1,
+    "minPrice": 5,
+    "topN": 20
+  }
 }

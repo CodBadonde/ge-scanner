@@ -130,6 +130,10 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
   <h2>🔥 Top picks <span class="n">by expected GP per 4h</span></h2>
   <div class="list" id="top"></div>
 
+  <h2>⚡ Quick flips <span class="n">high volume · fills in minutes</span></h2>
+  <div class="meta" style="margin:-4px 2px 8px;opacity:.8">For spare slots while you're online. Small profit per slot, low risk. Buy limits reset every 4h.</div>
+  <div class="list" id="quick"></div>
+
   <h2>🎯 Profit vs. how much trades</h2>
   <div class="card chartcard">
     <div class="legend"><span><i style="background:var(--green)"></i>clean</span><span><i style="background:var(--orange)"></i>flagged</span><span>bubble = expected GP/4h</span></div>
@@ -247,6 +251,24 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     return c;
   }
 
+  function quickCard(r) {
+    const c = el('div', 'card item ' + (r.flags === 'OK' ? 'c-green' : 'c-orange'));
+    c.dataset.pick = JSON.stringify({ id: r.id, name: r.name, buy: r.buy, sell: r.sell, qty: r.qty });
+    const name = el('div', 'name', r.name);
+    const m1 = el('div', 'meta'); m1.append('Buy ', el('b', null, full(r.buy)), ' → Sell ', el('b', null, full(r.sell)), ' · ', el('span', 'up', '+' + full(r.net) + ' each'));
+    const m2 = el('div', 'meta'); m2.append('Per 4h: ', el('b', null, full(r.qty)), ' (' + short(r.capital) + ') · limit ' + full(r.limit));
+    const m3 = el('div', 'meta'); m3.append('Trades ', el('b', null, short(r.vol_h) + '/h'), ' · margin held ', el('b', null, Math.round(r.good * r.hours) + '/' + r.hours + 'h'));
+    const right = el('div', 'right');
+    right.append(el('div', 'big', '+' + short(r.expected)), el('span', 'pill g', pct(r.roi)), spark(r.id));
+    c.append(name, right, m1, m2, m3);
+    if (r.flags !== 'OK') {
+      const box = el('div', 'flags');
+      r.flags.split(' ').forEach((f) => box.append(el('span', 'pill a', '⚠ ' + ({ ONE_GP: '1 gp margin – easily undercut', DRIFT: 'Price drifting ' + (r.drift > 0 ? 'up' : 'down') }[f] || f))));
+      c.append(box);
+    }
+    return c;
+  }
+
   function posCard(w) {
     const bad = /Above market|BELOW/.test(w.hint);
     const ok = /Filling/.test(w.hint);
@@ -352,6 +374,10 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 
     const top = $('top'); top.replaceChildren();
     clean.slice(0, 10).forEach((r, i) => top.append(pickCard(r, i)));
+    const qk = $('quick'); qk.replaceChildren();
+    const ql = meta.quick || [];
+    if (!ql.length) qk.append(el('div', 'empty', 'No quick flips pass the checks this scan.'));
+    ql.slice(0, 10).forEach((r) => qk.append(quickCard(r)));
     scatter();
     renderAll();
   }
