@@ -240,10 +240,18 @@ def quick_scan(cfg, mapping, latest, hour, now):
         vols = [min(x[2], x[3]) for x in h]
         good = sum(r >= min_roi for r in rois) / len(rois)
         med = st.median(rois)
-        buy, sell = round(lo), round(hi)
-        net = sell - tax(sell, item_id) - buy
-        if med < min_roi or good < min_good or net < 1 or min(vols) < min_vol * 0.5:
+        if med < min_roi or good < min_good or min(vols) < min_vol * 0.5:
             continue
+        # price off LIVE prices so offers sit at the front of the queue and fill fast:
+        # buy 1 gp above the latest instasell, sell 1 gp below the latest instabuy
+        L = latest.get(id_str, {})
+        lhi, llo = L.get("high"), L.get("low")
+        if not lhi or not llo:
+            continue
+        buy, sell = llo + 1, lhi - 1
+        net = sell - tax(sell, item_id) - buy
+        if net < 1:
+            continue  # margin has closed right now, even if it was there this hour
         qty = int(min(m["limit"], share * st.median(vols) * 4))
         if qty < 1:
             continue
@@ -253,7 +261,6 @@ def quick_scan(cfg, mapping, latest, hour, now):
             flags.append("ONE_GP")
         if abs(drift) > 0.05:
             flags.append("DRIFT")
-        L = latest.get(id_str, {})
         out.append({"id": item_id, "name": m["name"], "buy": buy, "sell": sell, "net": net,
                     "roi": round(net / buy, 4), "med_roi": round(med, 4), "good": round(good, 2),
                     "hours": len(h), "qty": qty, "limit": m["limit"], "capital": qty * buy,
