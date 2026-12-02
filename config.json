@@ -59,6 +59,17 @@
       "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300",
       "name": "Divine bastion potion(4)",
       "target": 20100
+    },
+    {
+      "id": 11808,
+      "name": "Zamorak godsword",
+      "side": "BUY",
+      "qty": 5,
+      "price": 13937000,
+      "target": 14429576,
+      "updated": "2026-12-02T17:52:57.260Z",
+      "note": "Zamorak godsword - buy set from phone",
+      "opened": "2026-12-02T17:52:57.260Z"
     }
   ],
   "topN": 100,
