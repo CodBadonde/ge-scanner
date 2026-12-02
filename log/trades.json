@@ -8,6 +8,15 @@
       "qty": 5,
       "price": 13937000,
       "cost": null
+    },
+    {
+      "ts": "2026-12-02T18:06:55.049Z",
+      "status": "SELL",
+      "id": 24635,
+      "name": "Divine bastion potion(4)",
+      "qty": 268,
+      "price": 19680,
+      "cost": 19250
     }
   ],
   "closed": [
