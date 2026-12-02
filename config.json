@@ -36,7 +36,7 @@
       "side": "BUY",
       "price": 166500,
       "qty": 28,
-      "note": "Bloodbark legs - then sell 173,500"
+      "note": "Bloodbark legs - ABORT buy (14:52); sell any bought @173,500"
     },
     {
       "id": 30810,
@@ -51,14 +51,21 @@
       "side": "BUY",
       "price": 60000,
       "qty": 70,
-      "note": "Ancient staff - sell TBD"
+      "note": "Ancient staff - ABORT buy (14:52); sell any bought @62,500"
     },
     {
-      "id": 31585,
+      "id": 8788,
       "side": "BUY",
-      "price": 1040000,
-      "qty": 4,
-      "note": "Rosewood blowpipe (empty) - then sell 1,115,000"
+      "price": 982000,
+      "qty": 16,
+      "note": "CORE: Magic stone - then sell 1,025,000; stop 943,000"
+    },
+    {
+      "id": 13190,
+      "side": "BUY",
+      "price": 11300000,
+      "qty": 1,
+      "note": "CORE: Old school bond (tax-free) - then sell 11,650,000; stop 10,700,000"
     }
   ],
   "topN": 40,
