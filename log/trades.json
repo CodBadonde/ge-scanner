@@ -35,6 +35,15 @@
       "qty": 7,
       "price": 653000,
       "cost": 634000
+    },
+    {
+      "ts": "2026-12-02T18:10:04.118Z",
+      "status": "CANCELLED",
+      "id": 11808,
+      "name": "Zamorak godsword",
+      "qty": 5,
+      "price": 14450000,
+      "cost": 13937000
     }
   ],
   "closed": [
