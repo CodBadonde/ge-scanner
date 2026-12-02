@@ -26,15 +26,6 @@
       "updated": "2026-12-02T18:09:38.462Z"
     },
     {
-      "id": 12002,
-      "side": "SELL",
-      "price": 268000,
-      "qty": 8,
-      "cost": 275000,
-      "note": "Occult necklace - stop-loss exit",
-      "name": "Occult necklace"
-    },
-    {
       "id": 4675,
       "side": "SELL",
       "price": 62500,
