@@ -79,17 +79,6 @@
       "stop": 264960,
       "opened": "2026-12-02T19:20:00Z",
       "note": "Antler guard - COM pick 19:20"
-    },
-    {
-      "id": 3144,
-      "name": "Cooked karambwan",
-      "side": "BUY",
-      "qty": 10000,
-      "price": 317,
-      "target": 330,
-      "updated": "2026-12-02T20:19:20.397Z",
-      "note": "Cooked karambwan - buy set from phone",
-      "opened": "2026-12-02T20:19:20.397Z"
     }
   ],
   "topN": 100,
