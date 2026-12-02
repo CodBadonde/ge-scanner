@@ -18,11 +18,12 @@
     {
       "id": 11920,
       "side": "SELL",
-      "price": 659000,
+      "price": 653000,
       "qty": 7,
       "cost": 634000,
-      "note": "Dragon pickaxe",
-      "name": "Dragon pickaxe"
+      "note": "Dragon pickaxe - sell set from phone",
+      "name": "Dragon pickaxe",
+      "updated": "2026-12-02T18:09:38.462Z"
     },
     {
       "id": 12002,
