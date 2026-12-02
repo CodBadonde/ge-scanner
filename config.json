@@ -33,17 +33,6 @@
       "note": "Ancient staff 70 bought 15:04; fallback 62,000",
       "cost": 60000,
       "name": "Ancient staff"
-    },
-    {
-      "id": 24635,
-      "side": "SELL",
-      "price": 19680,
-      "qty": 268,
-      "note": "Divine bastion potion(4) - sell set from phone",
-      "name": "Divine bastion potion(4)",
-      "target": 20100,
-      "cost": 19250,
-      "updated": "2026-12-02T18:06:55.049Z"
     }
   ],
   "topN": 100,
