@@ -126,8 +126,9 @@ def scan(cfg, mapping, latest, hour, now_s):
         if buys_h < cfg["minVol1h"] or sells_h < cfg["minVol1h"]:
             continue
 
-        # conservative prices (lesson L1): lower of live / 1h average on each side
-        buy = round(min(lo, avg_lo))
+        # conservative profit estimate: assume we pay the HIGHER of live / 1h-average
+        # instasell, and sell at the LOWER of live / 1h-average instabuy
+        buy = round(max(lo, avg_lo))
         sell = round(min(hi, avg_hi))
         if not (cfg["minPrice"] <= buy <= cfg["maxPrice"]):
             continue
