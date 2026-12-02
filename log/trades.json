@@ -62,6 +62,15 @@
       "qty": 268,
       "price": 19680,
       "cost": 19250
+    },
+    {
+      "ts": "2026-12-02T20:18:23.717Z",
+      "status": "CANCELLED",
+      "id": 22294,
+      "name": "Uncharged toxic trident (e)",
+      "qty": 4,
+      "price": 4010000,
+      "cost": 3850000
     }
   ],
   "closed": [
