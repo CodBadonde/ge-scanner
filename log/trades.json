@@ -1,0 +1,41 @@
+{
+  "events": [],
+  "closed": [
+    {
+      "id": 22557,
+      "name": "Amulet of avarice",
+      "qty": 8,
+      "buy": 286000,
+      "sell": 300000,
+      "tax": 48000,
+      "net": 64000,
+      "roi": 0.028,
+      "closed": "2026-12-02T14:06:00Z",
+      "opened": "2026-12-02T10:45:00Z"
+    },
+    {
+      "id": 30810,
+      "name": "Contract of Glyphic Attenuation",
+      "qty": 29,
+      "buy": 63000,
+      "sell": 71000,
+      "tax": 41180,
+      "net": 190820,
+      "roi": 0.1044,
+      "closed": "2026-12-02T15:04:00Z",
+      "opened": "2026-12-02T10:45:00Z"
+    },
+    {
+      "id": 25416,
+      "name": "Bloodbark legs",
+      "qty": 28,
+      "buy": 166500,
+      "sell": 173500,
+      "tax": 97160,
+      "net": 98840,
+      "roi": 0.0212,
+      "closed": "2026-12-02T15:54:00Z",
+      "opened": "2026-12-02T10:45:00Z"
+    }
+  ]
+}

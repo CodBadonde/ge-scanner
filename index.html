@@ -73,6 +73,28 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .foot a{color:var(--muted)}
 .empty{color:var(--muted);font-size:14px;padding:6px 2px}
 .tip{position:fixed;z-index:5;background:#0b0f17;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;pointer-events:none;max-width:240px}
+.gear{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;width:40px;height:40px;font-size:18px;flex:none}
+.gear.on{border-color:var(--green)}
+.card[data-pick],.card[data-pos]{cursor:pointer}
+.card[data-pick]:active,.card[data-pos]:active{filter:brightness(1.15)}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#151b27;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;max-height:88vh;overflow:auto}
+.sheet h3{margin:0 0 2px;font-size:18px}
+.sheet .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.seg button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 4px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.fields input{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font-size:16px;width:100%}
+.calc{background:var(--card);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc b{color:var(--fg)} .calc .up{color:var(--green);font-weight:700} .calc .dn{color:var(--red);font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.btn{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px}
+.btn.pri{background:var(--gold);color:#1a1300} .btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;background:#0b0f17;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;max-width:90vw}
+.toast.ok{border-color:var(--green)} .toast.bad{border-color:var(--red)}
 </style>
 </head>
 <body>
@@ -84,6 +106,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       <div class="sub" id="updated">Loading…</div>
     </div>
     <span class="pill m" id="age">–</span>
+    <button class="gear" id="gear" aria-label="Settings">⚙</button>
   </div>
   <div class="ticker" aria-hidden="true"><span id="ticker">Loading market…</span></div>
   <div id="warnings"></div>
@@ -134,6 +157,30 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
   <div class="foot">Prices: OSRS Wiki real-time API (RuneLite sample). Screening only — confirm with Claude before placing offers.<br>Auto-refreshes every minute · <a href="https://github.com/CodBadonde/ge-scanner">source</a></div>
 </div>
 <div class="tip" id="tip" hidden></div>
+<div class="sheetbg" id="sheetbg" hidden></div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="sh-title">
+  <h3 id="sh-title">Item</h3>
+  <p class="hint" id="sh-sub"></p>
+  <div class="seg" id="sh-status">
+    <button data-s="BUY">Buy</button><button data-s="SELL">Sell</button><button data-s="SOLD">Sold</button><button data-s="CANCELLED">Cancel</button>
+  </div>
+  <div class="fields">
+    <label><span id="sh-qty-l">Quantity</span><input id="sh-qty" inputmode="numeric"></label>
+    <label><span id="sh-price-l">Price each</span><input id="sh-price" inputmode="numeric"></label>
+    <label id="sh-cost-w" style="grid-column:1 / -1">Bought at (each)<input id="sh-cost" inputmode="numeric"></label>
+  </div>
+  <div class="calc" id="sh-calc"></div>
+  <div class="btns"><button class="btn sec" id="sh-close">Close</button><button class="btn pri" id="sh-save">Save</button></div>
+</div>
+<div class="sheet" id="set" hidden role="dialog" aria-modal="true" aria-labelledby="set-title">
+  <h3 id="set-title">Settings</h3>
+  <p class="hint">To edit your offers from this page, paste your <b>ge-scanner phone</b> GitHub token. It is stored only in this browser on this device, never in the repository.</p>
+  <div class="fields"><label style="grid-column:1 / -1">GitHub token<input id="set-token" type="password" autocomplete="off" placeholder="github_pat_…"></label></div>
+  <div class="calc" id="set-status">Editing is off.</div>
+  <div class="btns"><button class="btn sec" id="set-remove">Remove token</button><button class="btn pri" id="set-save">Save &amp; test</button></div>
+  <div class="btns" style="margin-top:8px;grid-template-columns:1fr"><button class="btn sec" id="set-close">Close</button></div>
+</div>
+<div class="toast" id="toast" hidden></div>
 
 <script>
 (function(){
@@ -182,6 +229,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 
   function pickCard(r, rank) {
     const c = el('div', 'card item ' + (r.flags === 'OK' ? (rank != null && rank < 3 ? 'c-gold' : 'c-green') : 'c-orange'));
+    c.dataset.pick = JSON.stringify({ id: r.id, name: r.name, buy: r.buy, sell: r.sell, qty: r.qty });
     const name = el('div', 'name', r.name);
     if (rank != null) name.append(el('span', 'tag', '#' + (rank + 1)));
     const m1 = el('div', 'meta'); m1.append('Buy ', el('b', null, full(r.buy)), ' → Sell ', el('b', null, full(r.sell)));
@@ -198,9 +246,10 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const bad = /Above market|BELOW/.test(w.hint);
     const ok = /Filling/.test(w.hint);
     const c = el('div', 'card item ' + (ok && !bad ? 'c-green' : bad ? 'c-red' : 'c-orange'));
+    c.dataset.pos = JSON.stringify({ id: w.id, name: w.name, side: w.side, qty: w.qty, price: w.price, cost: w.cost || 0, high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0 });
     const name = el('div', 'name', w.name); name.append(el('span', 'tag', w.side));
     const m1 = el('div', 'meta'); m1.append('Your offer: ', el('b', null, full(w.qty) + ' @ ' + full(w.price)));
-    const m2 = el('div', 'meta'); m2.append('Buyers ', el('b', null, full(w.high)), ' · Sellers ', el('b', null, full(w.low)));
+    const m2 = el('div', 'meta'); if (w.high || w.low) m2.append('Buyers ', el('b', null, full(w.high)), ' · Sellers ', el('b', null, full(w.low)));
     const m3 = el('div', 'meta', w.hint.replace(/ · /g, ' · '));
     const right = el('div', 'right');
     let gap = 0;
@@ -286,7 +335,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const tops = clean.slice(0, 8);
     $('ticker').replaceChildren(...tops.flatMap((r, i) => { const b = el('b', null, r.name); return [b, ` ${pct(r.roi)} · +${short(r.expected)}/4h` + (i < tops.length - 1 ? '   ◆   ' : '')]; }));
 
-    const pos = meta.watch || [];
+    const pos = window.GES_POS ? window.GES_POS(meta.watch || []) : (meta.watch || []);
     $('pos-n').textContent = pos.length ? pos.length + ' open' : '';
     const okN = pos.filter((p) => /Filling/.test(p.hint) && !/BELOW/.test(p.hint)).length;
     $('pressure').hidden = !pos.length;
@@ -307,6 +356,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       const [a, b] = await Promise.all([fetch('data/candidates.json' + bust), fetch('data/spark.json' + bust).catch(() => null)]);
       DATA = await a.json();
       SPARK = b && b.ok ? ((await b.json()).series || {}) : {};
+      if (window.GES_CFG_LOAD) await window.GES_CFG_LOAD();
       render();
     } catch (e) {
       $('updated').textContent = 'Could not load data — retrying…';
@@ -319,10 +369,204 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     state[k] = !state[k]; e.currentTarget.setAttribute('aria-pressed', state[k]); shown = 30; renderAll(); }));
   $('more').addEventListener('click', () => { shown += 30; renderAll(); });
   document.addEventListener('scroll', () => ($('tip').hidden = true), { passive: true });
+  window.GES_RENDER = () => DATA && render();
   load();
   setInterval(load, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();
 </script>
+<script>
+(function(){
+  const REPO = 'CodBadonde/ge-scanner';
+  const $ = (id) => document.getElementById(id);
+  const full = (n) => Math.round(+n || 0).toLocaleString('en-GB');
+  const num = (s) => { s = String(s || '').trim().toLowerCase().replace(/,/g, ''); const m = s.match(/^([\d.]+)\s*([kmb])?$/); if (!m) return 0; return Math.round(parseFloat(m[1]) * ({ k: 1e3, m: 1e6, b: 1e9 }[m[2]] || 1)); };
+  const tax = (p) => (p < 50 ? 0 : Math.min(Math.floor(p * 0.02), 5000000));
+  const be = (c) => (c ? Math.ceil(c / 0.98) : 0);
+  let token = localStorage.getItem('ges_token') || '';
+  let CFG = null;   // fresh config.json (positions = source of truth for "Your offers")
+
+  function toast(msg, ok) { const t = $('toast'); t.textContent = msg; t.className = 'toast ' + (ok ? 'ok' : 'bad'); t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => (t.hidden = true), 3500); }
+  function setGear() { $('gear').classList.toggle('on', !!token); }
+
+  const b64d = (s) => decodeURIComponent(escape(atob(s.replace(/\n/g, ''))));
+  const b64e = (s) => btoa(unescape(encodeURIComponent(s)));
+  async function gh(path, opts) {
+    const r = await fetch('https://api.github.com/repos/' + REPO + '/contents/' + path + (opts && opts.method ? '' : '?ref=main&t=' + Date.now()), Object.assign({
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' } }, opts || {}));
+    return r;
+  }
+  async function getJSON(path, fallback) {
+    const r = await gh(path);
+    if (r.status === 404) return { json: fallback, sha: null };
+    if (!r.ok) throw new Error(path + ': HTTP ' + r.status);
+    const j = await r.json();
+    return { json: JSON.parse(b64d(j.content)), sha: j.sha };
+  }
+  async function putJSON(path, obj, sha, msg) {
+    const body = { message: msg, content: b64e(JSON.stringify(obj, null, 2) + '\n'), branch: 'main' };
+    if (sha) body.sha = sha;
+    const r = await gh(path, { method: 'PUT', body: JSON.stringify(body) });
+    if (r.status === 409 || r.status === 422) { const e = new Error('conflict'); e.conflict = true; throw e; }
+    if (!r.ok) throw new Error(path + ': HTTP ' + r.status);
+  }
+
+  window.GES_CFG_LOAD = async function () {
+    try {
+      if (token) { CFG = (await getJSON('config.json', null)).json; }
+      else { const r = await fetch('config.json?t=' + Date.now()); if (r.ok) CFG = await r.json(); }
+    } catch (e) { /* keep previous CFG */ }
+  };
+
+  function hint(side, price, cost, high, low) {
+    if (!high && !low) return 'Live prices on the next scan (≤10 min)';
+    if (side === 'BUY') return low && low <= price ? 'Filling: sellers at/below your price' : 'Waiting: sellers ' + (100 * (low - price) / price).toFixed(1) + '% above your buy';
+    if (side === 'SELL') {
+      let n = cost ? ' · break-even ' + full(be(cost)) : '';
+      if (cost && price < be(cost)) n += ' · ⚠️ BELOW break-even (deliberate exit?)';
+      return (high >= price ? 'Filling: buyers at/above your price' : 'Above market: buyers ' + (100 * (price - high) / price).toFixed(1) + '% below your sell') + n;
+    }
+    return 'Holding';
+  }
+  window.GES_POS = function (watch) {
+    if (!CFG || !Array.isArray(CFG.positions)) return watch;
+    const byId = {}; watch.forEach((w) => (byId[w.id] = w));
+    return CFG.positions.map((p) => {
+      const w = byId[p.id] || {};
+      const side = (p.side || 'HOLD').toUpperCase();
+      return { id: p.id, name: p.name || w.name || (p.note || '').split(' - ')[0] || String(p.id), side, qty: p.qty || 0, price: p.price || 0, cost: p.cost || 0,
+        high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0, avg_lo: w.avg_lo || 0, buys_h: w.buys_h || 0, sells_h: w.sells_h || 0,
+        hint: hint(side, p.price || 0, p.cost || 0, w.high || 0, w.low || 0) };
+    });
+  };
+
+  // ---------- sheet ----------
+  let cur = null;
+  function seg(s) { cur.status = s; $('sh-status').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.s === s)); layout(); }
+  function layout() {
+    const s = cur.status;
+    $('sh-qty-l').textContent = s === 'SOLD' ? 'Quantity sold' : s === 'CANCELLED' ? 'Quantity' : 'Quantity';
+    $('sh-price-l').textContent = s === 'BUY' ? 'Buy price each' : s === 'SOLD' ? 'Sold at (each)' : s === 'SELL' ? 'Sell price each' : 'Price';
+    $('sh-cost-w').hidden = !(s === 'SELL' || s === 'SOLD');
+    $('sh-price').disabled = $('sh-qty').disabled = s === 'CANCELLED';
+    calc();
+  }
+  function calc() {
+    const q = num($('sh-qty').value), p = num($('sh-price').value), c = num($('sh-cost').value), s = cur.status, box = $('sh-calc');
+    box.replaceChildren();
+    const line = (...parts) => { const d = document.createElement('div'); parts.forEach((x) => d.append(x)); box.append(d); };
+    const b = (t, cls) => { const e = document.createElement(cls ? 'span' : 'b'); if (cls) e.className = cls; e.textContent = t; return e; };
+    if (s === 'BUY') {
+      line('Cost: ', b(full(q * p)));
+      const sug = cur.sell || cur.avg_hi;
+      if (sug && p) { const n = sug - p - tax(sug); line('Suggested sell: ', b(full(sug)), ' → ', b((n >= 0 ? '+' : '') + full(n) + ' each', n >= 0 ? 'up' : 'dn'), ' after tax'); }
+      if (p) line('Break-even sell: ', b(full(be(p))));
+    } else if (s === 'SELL' || s === 'SOLD') {
+      if (p && c) { const n = p - c - tax(p); line(s === 'SOLD' ? 'Profit: ' : 'Profit if sold: ', b((n * q >= 0 ? '+' : '') + full(n * q), n >= 0 ? 'up' : 'dn'), ' (', b(full(n) + ' each'), ', tax ' + full(tax(p) * q) + ')'); }
+      if (c) line('Break-even: ', b(full(be(c))));
+      if (s === 'SOLD' && cur.side === 'SELL' && q && q < cur.qty) line('Remaining ', b(full(cur.qty - q)), ' stay listed at ', b(full(cur.price)));
+      if (!c) line('Enter what you paid each so profit can be worked out.');
+    } else line('Removes this offer from your list (logged).');
+  }
+  function open(o) {
+    cur = o;
+    $('sh-title').textContent = o.name;
+    $('sh-sub').textContent = o.existing ? 'Update your offer' : 'Add to your offers';
+    $('sh-qty').value = o.qty ? full(o.qty) : '';
+    $('sh-price').value = o.price ? full(o.price) : '';
+    $('sh-cost').value = o.cost ? full(o.cost) : '';
+    seg(o.status);
+    $('sheet').hidden = $('sheetbg').hidden = false;
+  }
+  function close() { $('sheet').hidden = $('set').hidden = $('sheetbg').hidden = true; }
+
+  document.addEventListener('click', (ev) => {
+    const card = ev.target.closest('.card[data-pick], .card[data-pos]');
+    if (!card) return;
+    if (card.dataset.pos) {
+      const p = JSON.parse(card.dataset.pos);
+      // a filled BUY usually becomes a SELL: pre-fill sensible values
+      const next = p.side === 'BUY' ? 'SELL' : p.side === 'SELL' ? 'SOLD' : p.side;
+      open({ id: p.id, name: p.name, existing: true, side: p.side, qty: p.qty, avg_hi: p.avg_hi,
+        price: next === 'SELL' ? (p.avg_hi || p.high || p.price) : p.price, cost: p.side === 'BUY' ? p.price : p.cost, status: next });
+    } else {
+      const r = JSON.parse(card.dataset.pick);
+      open({ id: r.id, name: r.name, existing: false, qty: r.qty, price: r.buy, sell: r.sell, status: 'BUY' });
+    }
+  });
+  $('sh-status').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) seg(b.dataset.s); });
+  ['sh-qty', 'sh-price', 'sh-cost'].forEach((id) => $(id).addEventListener('input', calc));
+  $('sh-close').addEventListener('click', close);
+  $('sheetbg').addEventListener('click', close);
+
+  async function save() {
+    if (!token) { close(); openSettings(); toast('Add your token first to save edits.'); return; }
+    const s = cur.status, q = num($('sh-qty').value), p = num($('sh-price').value), c = num($('sh-cost').value);
+    if (s !== 'CANCELLED' && (!q || !p)) { toast('Enter quantity and price.'); return; }
+    if (s === 'SOLD' && !c) { toast('Enter what you paid each.'); return; }
+    $('sh-save').disabled = true; $('sh-save').textContent = 'Saving…';
+    const now = new Date().toISOString();
+    try {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          const cf = await getJSON('config.json', null);
+          const lg = await getJSON('log/trades.json', { events: [], closed: [] });
+          const cfg = cf.json, log = lg.json;
+          cfg.positions = cfg.positions || [];
+          const i = cfg.positions.findIndex((x) => +x.id === +cur.id);
+          const old = i >= 0 ? cfg.positions[i] : null;
+          let note = '';
+          if (s === 'BUY' || s === 'SELL') {
+            const rec = Object.assign({}, old || {}, { id: +cur.id, name: cur.name, side: s, qty: q, price: p });
+            if (s === 'SELL') rec.cost = c || (old && old.cost) || 0; else delete rec.cost;
+            rec.updated = now; rec.note = cur.name + ' - ' + s.toLowerCase() + ' set from phone';
+            if (i >= 0) cfg.positions[i] = rec; else cfg.positions.push(rec);
+          } else if (s === 'SOLD') {
+            const t = tax(p), net = (p - c - t) * q;
+            log.closed.push({ id: +cur.id, name: cur.name, qty: q, buy: c, sell: p, tax: t * q, net: net, roi: c ? (p - c - t) / c : 0, closed: now, opened: (old && (old.opened || old.updated)) || null });
+            note = ' (' + (net >= 0 ? '+' : '') + full(net) + ')';
+            if (old && old.side === 'SELL' && old.qty > q) { old.qty = old.qty - q; old.updated = now; }
+            else if (i >= 0) cfg.positions.splice(i, 1);
+          } else if (s === 'CANCELLED') {
+            if (i >= 0) cfg.positions.splice(i, 1);
+          }
+          if (s === 'BUY' && !(old && old.opened)) { const k = cfg.positions.findIndex((x) => +x.id === +cur.id); if (k >= 0) cfg.positions[k].opened = now; }
+          log.events.push({ ts: now, status: s, id: +cur.id, name: cur.name, qty: q, price: p, cost: c || null });
+          await putJSON('config.json', cfg, cf.sha, `phone: ${s} ${cur.name}`);
+          await putJSON('log/trades.json', log, lg.sha, `log: ${s} ${cur.name}`);
+          CFG = cfg;
+          close(); if (window.GES_RENDER) window.GES_RENDER();
+          toast('Saved: ' + s + ' ' + cur.name + note, true);
+          return;
+        } catch (e) { if (!e.conflict || attempt === 2) throw e; await new Promise((r) => setTimeout(r, 800)); }
+      }
+    } catch (e) {
+      toast('Not saved — ' + (String(e.message).includes('401') || String(e.message).includes('403') ? 'token rejected, check Settings' : e.message));
+    } finally { $('sh-save').disabled = false; $('sh-save').textContent = 'Save'; }
+  }
+  $('sh-save').addEventListener('click', save);
+
+  // ---------- settings ----------
+  function openSettings() { $('set-token').value = token ? '••••••••' : ''; $('set-status').textContent = token ? 'Editing is on for this device.' : 'Editing is off.'; $('set').hidden = $('sheetbg').hidden = false; }
+  $('gear').addEventListener('click', openSettings);
+  $('set-close').addEventListener('click', close);
+  $('set-remove').addEventListener('click', () => { token = ''; localStorage.removeItem('ges_token'); setGear(); openSettings(); toast('Token removed from this device.', true); });
+  $('set-save').addEventListener('click', async () => {
+    const v = $('set-token').value.trim();
+    if (!v || v.startsWith('•')) { toast('Paste the token first.'); return; }
+    const prev = token; token = v;
+    try {
+      const r = await gh('config.json');
+      if (!r.ok) throw new Error(r.status);
+      localStorage.setItem('ges_token', token); setGear();
+      $('set-status').textContent = 'Editing is on for this device.';
+      toast('Token works — editing on.', true);
+      await window.GES_CFG_LOAD(); if (window.GES_RENDER) window.GES_RENDER(); close();
+    } catch (e) { token = prev; toast('Token rejected (' + e.message + '). Check it has Contents: Read and write on ge-scanner.'); }
+  });
+  setGear();
+})();
+</script>
 </body>
+
 </html>

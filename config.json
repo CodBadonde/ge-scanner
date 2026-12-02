@@ -21,7 +21,8 @@
       "price": 659000,
       "qty": 7,
       "cost": 634000,
-      "note": "Dragon pickaxe"
+      "note": "Dragon pickaxe",
+      "name": "Dragon pickaxe"
     },
     {
       "id": 12002,
@@ -29,7 +30,8 @@
       "price": 268000,
       "qty": 8,
       "cost": 275000,
-      "note": "Occult necklace - stop-loss exit"
+      "note": "Occult necklace - stop-loss exit",
+      "name": "Occult necklace"
     },
     {
       "id": 4675,
@@ -37,21 +39,24 @@
       "price": 62500,
       "qty": 70,
       "note": "Ancient staff 70 bought 15:04; fallback 62,000",
-      "cost": 60000
+      "cost": 60000,
+      "name": "Ancient staff"
     },
     {
       "id": 8788,
       "side": "BUY",
       "price": 988000,
       "qty": 16,
-      "note": "CORE: Magic stone - then sell 1,030,000 (fallback 1,020,000); stop 943,000"
+      "note": "CORE: Magic stone - then sell 1,030,000 (fallback 1,020,000); stop 943,000",
+      "name": "Magic stone"
     },
     {
       "id": 24635,
       "side": "BUY",
       "price": 19250,
       "qty": 450,
-      "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300"
+      "note": "CORE: Divine bastion potion(4) - then sell 20,100; stop 18,300",
+      "name": "Divine bastion potion(4)"
     }
   ],
   "topN": 100,
