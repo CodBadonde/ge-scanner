@@ -18,21 +18,22 @@
     {
       "id": 11920,
       "side": "SELL",
-      "price": 653000,
+      "price": 644000,
       "qty": 7,
       "cost": 634000,
-      "note": "Dragon pickaxe - sell set from phone",
+      "note": "bedtime: priced to fill (1h avg buyers 644k); est -20k",
       "name": "Dragon pickaxe",
-      "updated": "2026-12-02T18:09:38.462Z"
+      "updated": "2026-12-02T20:40:00Z"
     },
     {
       "id": 4675,
       "side": "SELL",
-      "price": 62500,
+      "price": 61300,
       "qty": 70,
-      "note": "Ancient staff 70 bought 15:04; fallback 62,000",
+      "note": "bedtime: 1h avg buyers 61.3k; est +5k",
       "cost": 60000,
-      "name": "Ancient staff"
+      "name": "Ancient staff",
+      "updated": "2026-12-02T20:40:00Z"
     },
     {
       "id": 21301,
@@ -40,7 +41,7 @@
       "side": "BUY",
       "qty": 20,
       "price": 887000,
-      "target": 928000,
+      "target": 925000,
       "stop": 851520,
       "opened": "2026-12-02T19:20:00Z",
       "note": "Obsidian platebody - COM pick 19:20"
@@ -50,13 +51,13 @@
       "name": "Sunfire fanatic chausses",
       "side": "SELL",
       "qty": 7,
-      "price": 2125000,
+      "price": 2115000,
       "target": 2135000,
       "stop": 1968000,
       "opened": "2026-12-02T19:20:00Z",
-      "note": "Sunfire fanatic chausses - sell set from phone",
+      "note": "bedtime: 1h avg buyers 2.115M; est +159k",
       "cost": 2050000,
-      "updated": "2026-12-02T20:21:43.166Z"
+      "updated": "2026-12-02T20:40:00Z"
     },
     {
       "id": 31081,
@@ -68,6 +69,39 @@
       "stop": 264960,
       "opened": "2026-12-02T19:20:00Z",
       "note": "Antler guard - COM pick 19:20"
+    },
+    {
+      "id": 11926,
+      "name": "Odium ward",
+      "side": "BUY",
+      "qty": 8,
+      "price": 1633000,
+      "target": 1703000,
+      "stop": 1567680,
+      "opened": "2026-12-02T20:40:00Z",
+      "note": "Odium ward - COM overnight pick 20:40"
+    },
+    {
+      "id": 12000,
+      "name": "Mystic smoke staff",
+      "side": "BUY",
+      "qty": 16,
+      "price": 1447000,
+      "target": 1503000,
+      "stop": 1389120,
+      "opened": "2026-12-02T20:40:00Z",
+      "note": "Mystic smoke staff - COM overnight pick 20:40"
+    },
+    {
+      "id": 23389,
+      "name": "Spiked manacles",
+      "side": "BUY",
+      "qty": 16,
+      "price": 371000,
+      "target": 391000,
+      "stop": 356160,
+      "opened": "2026-12-02T20:40:00Z",
+      "note": "Spiked manacles - COM overnight pick 20:40"
     }
   ],
   "topN": 100,
