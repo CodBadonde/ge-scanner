@@ -1,10 +1,13 @@
 name: scan
-# schedule re-registered 2026-12-02 12:40
+# Triggers:
+#  - workflow_dispatch every 10 min from an external cron (cron-job.org) = primary, punctual
+#  - GitHub's own schedule = backup only; skipped if a scan already ran in the last 7 min
+#  - manual "Run workflow" button
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # :00, :10, :20, :30, :40, :50 (UTC = UK time in winter)
-  workflow_dispatch: {}       # "Run workflow" button for a manual scan
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
 
 permissions:
   contents: write
@@ -19,10 +22,29 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
+
+      - name: Skip backup run if a recent scan exists
+        id: gate
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, datetime as dt
+          skip = "false"
+          if os.environ.get("GITHUB_EVENT_NAME") == "schedule":
+              try:
+                  t = json.load(open("data/candidates.json"))["updated_utc"]
+                  age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(t)).total_seconds()
+                  skip = "true" if age < 7 * 60 else "false"
+              except Exception:
+                  pass
+          print(f"skip={skip}")
+          EOF
+
       - name: Run scanner
+        if: steps.gate.outputs.skip != 'true'
         run: python3 scanner/scan.py
+
       - name: Commit results (also on failure, so the error is visible)
-        if: always()
+        if: always() && steps.gate.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
