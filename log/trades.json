@@ -71,6 +71,15 @@
       "qty": 4,
       "price": 4010000,
       "cost": 3850000
+    },
+    {
+      "ts": "2026-12-02T20:18:36.626Z",
+      "status": "BUY",
+      "id": 811,
+      "name": "Rune dart",
+      "qty": 11000,
+      "price": 213,
+      "cost": null
     }
   ],
   "closed": [
