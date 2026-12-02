@@ -151,6 +151,8 @@ def scan(cfg, mapping, latest, hour, now_s):
             flags.append("MOVING")
         if hi < lo:
             flags.append("INVERTED")
+        if roi > cfg.get("suspectRoi", 0.15):
+            flags.append("SUSPECT")  # margins this big are usually thin markets or stale one-off prints
 
         limit = m["limit"]
         cap_qty = int(cfg["maxCapitalPerItem"] // buy)
