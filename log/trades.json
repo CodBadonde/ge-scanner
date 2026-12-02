@@ -80,6 +80,15 @@
       "qty": 11000,
       "price": 213,
       "cost": null
+    },
+    {
+      "ts": "2026-12-02T20:19:20.397Z",
+      "status": "BUY",
+      "id": 3144,
+      "name": "Cooked karambwan",
+      "qty": 10000,
+      "price": 317,
+      "cost": null
     }
   ],
   "closed": [
