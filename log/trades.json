@@ -26,6 +26,15 @@
       "qty": 8,
       "price": 1002772,
       "cost": 988000
+    },
+    {
+      "ts": "2026-12-02T18:09:38.462Z",
+      "status": "SELL",
+      "id": 11920,
+      "name": "Dragon pickaxe",
+      "qty": 7,
+      "price": 653000,
+      "cost": 634000
     }
   ],
   "closed": [
