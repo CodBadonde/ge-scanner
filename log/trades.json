@@ -170,6 +170,15 @@
       "qty": 8,
       "price": 987000,
       "cost": null
+    },
+    {
+      "ts": "2026-12-03T10:46:55.050Z",
+      "status": "BUY",
+      "id": 28991,
+      "name": "Atlatl dart",
+      "qty": 11000,
+      "price": 169,
+      "cost": null
     }
   ],
   "closed": [
