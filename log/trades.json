@@ -179,6 +179,15 @@
       "qty": 11000,
       "price": 169,
       "cost": null
+    },
+    {
+      "ts": "2026-12-03T11:41:00Z",
+      "status": "SOLD",
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 3,
+      "price": 975000,
+      "cost": 887000
     }
   ],
   "closed": [
@@ -289,6 +298,18 @@
       "roi": -0.0045,
       "closed": "2026-12-03T07:00:00Z",
       "opened": null
+    },
+    {
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 3,
+      "buy": 887000,
+      "sell": 975000,
+      "tax": 58500,
+      "net": 205500,
+      "roi": 0.0772,
+      "closed": "2026-12-03T11:41:00Z",
+      "opened": "2026-12-02T19:20:00Z"
     }
   ]
 }
