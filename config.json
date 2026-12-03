@@ -81,13 +81,15 @@
     {
       "id": 31081,
       "name": "Antler guard",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 40,
-      "price": 277300,
-      "target": 289000,
-      "stop": 266208,
+      "price": 292000,
+      "target": 292000,
+      "stop": 277000,
       "opened": "2026-12-03T18:10:00Z",
-      "note": "Antler guard - COM pick 3 Dec 18:10"
+      "note": "Antler guard - 40 bought at 289k (CHO, typed sell price as buy); patient sell 292k",
+      "cost": 289000,
+      "updated": "2026-12-03T19:16:00Z"
     },
     {
       "id": 12831,

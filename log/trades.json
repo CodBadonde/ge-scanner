@@ -224,6 +224,16 @@
       "qty": 16,
       "price": 394000,
       "cost": 371000
+    },
+    {
+      "ts": "2026-12-03T19:16:00Z",
+      "status": "BUY",
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 40,
+      "price": 289000,
+      "cost": null,
+      "note": "filled at 289k (planned 277,300)"
     }
   ],
   "closed": [
