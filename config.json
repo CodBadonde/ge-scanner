@@ -20,11 +20,11 @@
       "name": "Obsidian platebody",
       "side": "SELL",
       "qty": 20,
-      "price": 975000,
-      "target": 975000,
+      "price": 935000,
+      "target": 935000,
       "stop": 851520,
       "opened": "2026-12-02T19:20:00Z",
-      "note": "Obsidian platebody - COM morning sell 3 Dec",
+      "note": "Platebody - repriced 11:40 to 1h avg buyers (975k was a spike)",
       "cost": 887000,
       "updated": "2026-12-03T09:25:00Z"
     },
@@ -46,11 +46,11 @@
       "name": "Odium ward",
       "side": "SELL",
       "qty": 8,
-      "price": 1705000,
-      "target": 1705000,
+      "price": 1690000,
+      "target": 1690000,
       "stop": 1567680,
       "opened": "2026-12-02T20:40:00Z",
-      "note": "Odium ward - COM morning sell 3 Dec",
+      "note": "Odium - repriced 11:40",
       "cost": 1633000,
       "updated": "2026-12-03T09:25:00Z"
     },
@@ -97,10 +97,11 @@
       "side": "BUY",
       "qty": 8,
       "price": 987000,
-      "target": 1019838,
+      "target": 1020000,
       "updated": "2026-12-03T10:45:56.299Z",
       "note": "Abyssal dagger (p++) - buy set from phone",
-      "opened": "2026-12-03T10:45:56.299Z"
+      "opened": "2026-12-03T10:45:56.299Z",
+      "stop": 947520
     },
     {
       "id": 28991,
@@ -108,10 +109,11 @@
       "side": "BUY",
       "qty": 11000,
       "price": 169,
-      "target": 177,
+      "target": 178,
       "updated": "2026-12-03T10:46:55.050Z",
       "note": "Atlatl dart - buy set from phone",
-      "opened": "2026-12-03T10:46:55.050Z"
+      "opened": "2026-12-03T10:46:55.050Z",
+      "stop": 162
     }
   ],
   "topN": 100,
