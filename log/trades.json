@@ -161,6 +161,15 @@
       "qty": 7,
       "price": 644000,
       "cost": 634000
+    },
+    {
+      "ts": "2026-12-03T10:45:56.299Z",
+      "status": "BUY",
+      "id": 13271,
+      "name": "Abyssal dagger (p++)",
+      "qty": 8,
+      "price": 987000,
+      "cost": null
     }
   ],
   "closed": [
