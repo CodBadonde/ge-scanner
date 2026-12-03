@@ -88,6 +88,17 @@
       "stop": 847680,
       "opened": "2026-12-03T18:10:00Z",
       "note": "Blessed spirit shield - COM pick 3 Dec 18:10"
+    },
+    {
+      "id": 9143,
+      "name": "Adamant bolts",
+      "side": "BUY",
+      "qty": 9000,
+      "price": 95,
+      "target": 104,
+      "stop": 90,
+      "opened": "2026-12-03T19:22:00Z",
+      "note": "Adamant bolts - quick flip 19:22"
     }
   ],
   "topN": 100,
