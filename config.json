@@ -90,6 +90,17 @@
       "stop": 955200,
       "opened": "2026-12-03T09:25:00Z",
       "note": "Tome of fire (empty) - COM pick 3 Dec 09:25"
+    },
+    {
+      "id": 13271,
+      "name": "Abyssal dagger (p++)",
+      "side": "BUY",
+      "qty": 8,
+      "price": 987000,
+      "target": 1019838,
+      "updated": "2026-12-03T10:45:56.299Z",
+      "note": "Abyssal dagger (p++) - buy set from phone",
+      "opened": "2026-12-03T10:45:56.299Z"
     }
   ],
   "topN": 100,
