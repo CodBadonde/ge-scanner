@@ -243,6 +243,26 @@
       "qty": 15,
       "price": 1035000,
       "cost": 995000
+    },
+    {
+      "ts": "2026-12-03T21:55:00Z",
+      "status": "CLEARED",
+      "id": 28991,
+      "name": "Atlatl dart",
+      "qty": 11000,
+      "price": 173,
+      "cost": 169,
+      "note": "slot empty at 21:48 screenshot; outcome TBC with CHO"
+    },
+    {
+      "ts": "2026-12-03T21:55:00Z",
+      "status": "CLEARED",
+      "id": 9143,
+      "name": "Adamant bolts",
+      "qty": 9000,
+      "price": 95,
+      "cost": null,
+      "note": "slot empty at 21:48 screenshot; outcome TBC with CHO"
     }
   ],
   "closed": [
