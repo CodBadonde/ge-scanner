@@ -101,6 +101,17 @@
       "updated": "2026-12-03T10:45:56.299Z",
       "note": "Abyssal dagger (p++) - buy set from phone",
       "opened": "2026-12-03T10:45:56.299Z"
+    },
+    {
+      "id": 28991,
+      "name": "Atlatl dart",
+      "side": "BUY",
+      "qty": 11000,
+      "price": 169,
+      "target": 177,
+      "updated": "2026-12-03T10:46:55.050Z",
+      "note": "Atlatl dart - buy set from phone",
+      "opened": "2026-12-03T10:46:55.050Z"
     }
   ],
   "topN": 100,
