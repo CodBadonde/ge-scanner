@@ -29,19 +29,6 @@
       "updated": "2026-12-03T18:10:00Z"
     },
     {
-      "id": 20716,
-      "name": "Tome of fire (empty)",
-      "side": "SELL",
-      "qty": 15,
-      "price": 1035000,
-      "target": 1035000,
-      "stop": 955200,
-      "opened": "2026-12-03T09:25:00Z",
-      "note": "Tome of fire (empty) - COM sell 3 Dec 18:10",
-      "cost": 995000,
-      "updated": "2026-12-03T18:10:00Z"
-    },
-    {
       "id": 13271,
       "name": "Abyssal dagger (p++)",
       "side": "SELL",
@@ -83,13 +70,13 @@
       "name": "Antler guard",
       "side": "SELL",
       "qty": 40,
-      "price": 292000,
-      "target": 292000,
+      "price": 290000,
+      "target": 290000,
       "stop": 277000,
       "opened": "2026-12-03T18:10:00Z",
-      "note": "Antler guard - 40 bought at 289k (CHO, typed sell price as buy); patient sell 292k",
+      "note": "Antler guard - 40 @289k cost, listed 290k (CHO)",
       "cost": 289000,
-      "updated": "2026-12-03T19:16:00Z"
+      "updated": "2026-12-03T19:18:00Z"
     },
     {
       "id": 12831,

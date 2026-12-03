@@ -234,6 +234,15 @@
       "price": 289000,
       "cost": null,
       "note": "filled at 289k (planned 277,300)"
+    },
+    {
+      "ts": "2026-12-03T19:18:00Z",
+      "status": "SOLD",
+      "id": 20716,
+      "name": "Tome of Fire (empty)",
+      "qty": 15,
+      "price": 1035000,
+      "cost": 995000
     }
   ],
   "closed": [
@@ -404,6 +413,18 @@
       "roi": 0.0408,
       "closed": "2026-12-03T18:10:00Z",
       "opened": null
+    },
+    {
+      "id": 20716,
+      "name": "Tome of Fire (empty)",
+      "qty": 15,
+      "buy": 995000,
+      "sell": 1035000,
+      "tax": 310500,
+      "net": 289500,
+      "roi": 0.0194,
+      "closed": "2026-12-03T19:18:00Z",
+      "opened": "2026-12-03T09:25:00Z"
     }
   ]
 }
