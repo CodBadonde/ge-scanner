@@ -202,17 +202,18 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       if (!seed || !herb) return null;
       const per = y * keep * (herb - tax(herb)) - seed - cc;
       return { h, seed, herb, y, per, run: per * n, roi: per / (seed + cc), vol: Math.min(h.herb.buys_h, h.herb.sells_h) };
-    }).filter(Boolean).sort((a, b) => b.run - a.run);
+    }).filter(Boolean).map((r) => Object.assign(r, { thin: r.vol < 50 })).sort((a, b) => (a.thin - b.thin) || (b.run - a.run));
   }
   function card(r, i) {
-    const c = el('div', 'card item ' + (i === 0 ? 'c-gold best' : r.per > 0 ? 'c-green' : 'c-red'));
-    const nm = el('div', 'name', r.h.name); if (i === 0) nm.append(el('span', 'tag', 'BEST'));
+    const c = el('div', 'card item ' + (r.thin ? 'c-orange' : i === 0 ? 'c-gold best' : r.per > 0 ? 'c-green' : 'c-red'));
+    const nm = el('div', 'name', r.h.name); if (i === 0 && !r.thin) nm.append(el('span', 'tag', 'BEST'));
     const m1 = el('div', 'meta'); m1.append('Seed ', el('b', null, full(r.seed)), ' + compost ', el('b', null, full(compostCost())));
     const m2 = el('div', 'meta'); m2.append('Herb ', el('b', null, full(r.herb)), ' × ', el('b', null, r.y.toFixed(2)), ' per patch');
     const m3 = el('div', 'meta'); m3.append('Per patch ', el('span', r.per > 0 ? 'up' : '', (r.per > 0 ? '+' : '') + full(r.per)), ' · herb trades ', el('b', null, short(r.vol) + '/h'));
     const right = el('div', 'right');
     right.append(el('div', 'big' + (r.run < 0 ? ' neg' : ''), (r.run > 0 ? '+' : '') + short(r.run)), el('span', 'pill ' + (r.roi > 0.5 ? 'g' : r.roi > 0 ? 'a' : 'r'), (r.roi * 100).toFixed(0) + '% ROI'));
     c.append(nm, right, m1, m2, m3);
+    if (r.thin) { const f = el('div', 'flags'); f.append(el('span', 'pill a', '⚠ Thin herb market – price may not hold')); c.append(f); }
     return c;
   }
   function render() {
