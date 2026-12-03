@@ -188,6 +188,42 @@
       "qty": 3,
       "price": 975000,
       "cost": 887000
+    },
+    {
+      "ts": "2026-12-03T18:10:00Z",
+      "status": "SOLD",
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 6,
+      "price": 288000,
+      "cost": 276000
+    },
+    {
+      "ts": "2026-12-03T18:10:00Z",
+      "status": "SOLD",
+      "id": 11926,
+      "name": "Odium ward",
+      "qty": 8,
+      "price": 1690000,
+      "cost": 1633000
+    },
+    {
+      "ts": "2026-12-03T18:10:00Z",
+      "status": "SOLD",
+      "id": 12000,
+      "name": "Mystic smoke staff",
+      "qty": 7,
+      "price": 1535000,
+      "cost": 1447000
+    },
+    {
+      "ts": "2026-12-03T18:10:00Z",
+      "status": "SOLD",
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 16,
+      "price": 394000,
+      "cost": 371000
     }
   ],
   "closed": [
@@ -310,6 +346,54 @@
       "roi": 0.0772,
       "closed": "2026-12-03T11:41:00Z",
       "opened": "2026-12-02T19:20:00Z"
+    },
+    {
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 6,
+      "buy": 276000,
+      "sell": 288000,
+      "tax": 34560,
+      "net": 37440,
+      "roi": 0.0226,
+      "closed": "2026-12-03T18:10:00Z",
+      "opened": null
+    },
+    {
+      "id": 11926,
+      "name": "Odium ward",
+      "qty": 8,
+      "buy": 1633000,
+      "sell": 1690000,
+      "tax": 270400,
+      "net": 185600,
+      "roi": 0.0142,
+      "closed": "2026-12-03T18:10:00Z",
+      "opened": null
+    },
+    {
+      "id": 12000,
+      "name": "Mystic smoke staff",
+      "qty": 7,
+      "buy": 1447000,
+      "sell": 1535000,
+      "tax": 214900,
+      "net": 401100,
+      "roi": 0.0396,
+      "closed": "2026-12-03T18:10:00Z",
+      "opened": null
+    },
+    {
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 16,
+      "buy": 371000,
+      "sell": 394000,
+      "tax": 126080,
+      "net": 241920,
+      "roi": 0.0408,
+      "closed": "2026-12-03T18:10:00Z",
+      "opened": null
     }
   ]
 }
