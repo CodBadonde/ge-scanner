@@ -134,6 +134,24 @@
       "qty": 19,
       "price": 574000,
       "cost": 546000
+    },
+    {
+      "ts": "2026-12-03T09:25:00Z",
+      "status": "SOLD",
+      "id": 4675,
+      "name": "Ancient staff",
+      "qty": 70,
+      "price": 61300,
+      "cost": 60000
+    },
+    {
+      "ts": "2026-12-03T09:25:00Z",
+      "status": "SOLD",
+      "id": 28939,
+      "name": "Sunfire fanatic chausses",
+      "qty": 7,
+      "price": 2115000,
+      "cost": 2050000
     }
   ],
   "closed": [
@@ -208,6 +226,30 @@
       "roi": 0.0019220779220779222,
       "closed": "2026-12-02T19:12:09.022Z",
       "opened": "2026-12-02T18:06:55.049Z"
+    },
+    {
+      "id": 4675,
+      "name": "Ancient staff",
+      "qty": 70,
+      "buy": 60000,
+      "sell": 61300,
+      "tax": 85820,
+      "net": 5180,
+      "roi": 0.0012,
+      "closed": "2026-12-03T09:25:00Z",
+      "opened": null
+    },
+    {
+      "id": 28939,
+      "name": "Sunfire fanatic chausses",
+      "qty": 7,
+      "buy": 2050000,
+      "sell": 2115000,
+      "tax": 296100,
+      "net": 158900,
+      "roi": 0.0111,
+      "closed": "2026-12-03T09:25:00Z",
+      "opened": null
     }
   ]
 }
