@@ -152,6 +152,15 @@
       "qty": 7,
       "price": 2115000,
       "cost": 2050000
+    },
+    {
+      "ts": "2026-12-03T09:30:00Z",
+      "status": "SOLD",
+      "id": 11920,
+      "name": "Dragon pickaxe",
+      "qty": 7,
+      "price": 644000,
+      "cost": 634000
     }
   ],
   "closed": [
@@ -249,6 +258,18 @@
       "net": 158900,
       "roi": 0.0111,
       "closed": "2026-12-03T09:25:00Z",
+      "opened": null
+    },
+    {
+      "id": 11920,
+      "name": "Dragon pickaxe",
+      "qty": 7,
+      "buy": 634000,
+      "sell": 644000,
+      "tax": 90160,
+      "net": -20160,
+      "roi": -0.0045,
+      "closed": "2026-12-03T07:00:00Z",
       "opened": null
     }
   ]

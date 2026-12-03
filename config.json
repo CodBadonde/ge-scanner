@@ -16,16 +16,6 @@
   "coreStopPct": 0.04,
   "positions": [
     {
-      "id": 11920,
-      "side": "SELL",
-      "price": 644000,
-      "qty": 7,
-      "cost": 634000,
-      "note": "bedtime: priced to fill (1h avg buyers 644k); est -20k",
-      "name": "Dragon pickaxe",
-      "updated": "2026-12-02T20:40:00Z"
-    },
-    {
       "id": 21301,
       "name": "Obsidian platebody",
       "side": "SELL",
@@ -42,12 +32,12 @@
       "id": 31081,
       "name": "Antler guard",
       "side": "SELL",
-      "qty": 5,
+      "qty": 6,
       "price": 288000,
       "target": 288000,
       "stop": 264960,
       "opened": "2026-12-02T19:20:00Z",
-      "note": "Antler guard - COM morning sell 3 Dec (partial qty est, confirm)",
+      "note": "Antler guard - 6 bought, selling",
       "cost": 276000,
       "updated": "2026-12-03T09:25:00Z"
     },
@@ -73,7 +63,7 @@
       "target": 1535000,
       "stop": 1389120,
       "opened": "2026-12-02T20:40:00Z",
-      "note": "Mystic smoke staff - COM morning sell 3 Dec (partial qty est, confirm)",
+      "note": "Mystic smoke staff - 7 bought, selling",
       "cost": 1447000,
       "updated": "2026-12-03T09:25:00Z"
     },
