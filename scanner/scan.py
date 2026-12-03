@@ -270,6 +270,32 @@ def quick_scan(cfg, mapping, latest, hour, now):
     return out[: q.get("topN", 20)]
 
 
+HERBS = [  # (name, seed id, grimy herb id, farming level)
+    ("Guam", 5291, 199, 9), ("Marrentill", 5292, 201, 14), ("Tarromin", 5293, 203, 19),
+    ("Harralander", 5294, 205, 26), ("Ranarr", 5295, 207, 32), ("Toadflax", 5296, 3049, 38),
+    ("Irit", 5297, 209, 44), ("Avantoe", 5298, 211, 50), ("Kwuarm", 5299, 213, 56),
+    ("Snapdragon", 5300, 3051, 62), ("Huasca", 30088, 30094, 65), ("Cadantine", 5301, 215, 67),
+    ("Lantadyme", 5302, 2485, 73), ("Dwarf weed", 5303, 217, 79), ("Torstol", 5304, 219, 85),
+]
+COMPOSTS = {"ultra": 21483, "super": 6034, "compost": 6032}
+
+
+def herbs_report(latest, hour, now):
+    """Seed vs grimy-herb prices for herb runs. Yield maths is done on the page (settings live there)."""
+    def px(i):
+        L, h = latest.get(str(i), {}), hour.get(str(i), {})
+        return {"high": L.get("high"), "low": L.get("low"),
+                "avg_hi": round(h["avgHighPrice"]) if h.get("avgHighPrice") else None,
+                "avg_lo": round(h["avgLowPrice"]) if h.get("avgLowPrice") else None,
+                "buys_h": h.get("highPriceVolume") or 0, "sells_h": h.get("lowPriceVolume") or 0}
+    out = {"updated_utc": datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="seconds"),
+           "herbs": [{"name": n, "seed_id": s, "herb_id": h, "level": lv, "seed": px(s), "herb": px(h)}
+                     for n, s, h, lv in HERBS],
+           "compost": {k: px(v) for k, v in COMPOSTS.items()}}
+    with open(os.path.join(DATA, "herbs.json"), "w") as f:
+        json.dump(out, f, separators=(",", ":"))
+
+
 def gp(n):
     return f"{n:,}" if isinstance(n, (int, float)) and n else "–"
 
@@ -564,6 +590,10 @@ def main():
             w["fill_h"] = round(w["qty"] / max(0.05, side_vol * cfg.get("fillShare", 0.2)), 1) if w["qty"] else None
         save_positions_history(watch)
         save_hourly_snapshot(cfg, mapping, latest, hour)
+        try:
+            herbs_report(latest, hour, now)
+        except Exception as e:  # never let the herb page break the main scan
+            print(f"herbs report failed: {e}", file=sys.stderr)
         save_sparks(rows[: cfg["topN"]], watch, latest, now)
         meta = {"latest_ts": latest_ts, "window_end": window_end, "window_src": src,
                 "warnings": warnings, "watch": watch,

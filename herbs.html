@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Herb runs">
+<title>Herb runs · GE Scanner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151f'/%3E%3Cpath d='M12 44 L26 30 L36 38 L52 18' stroke='%23f5b82e' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2310151f'/%3E%3Cpath d='M34 124 L74 84 L102 106 L146 50' stroke='%23f5b82e' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#10151f; --card:#1a2130; --card2:#202939; --line:#2a3446;
+  --fg:#e8ecf3; --muted:#8b95a8; --gold:#f5b82e; --green:#22c55e; --red:#ef4444;
+  --blue:#3b82f6; --orange:#f59e0b; --purple:#a78bfa;
+  --greenbg:rgba(34,197,94,.14); --redbg:rgba(239,68,68,.14); --amberbg:rgba(245,158,11,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
+.top .sub{color:var(--muted);font-size:12.5px}
+.pill{display:inline-block;padding:3px 9px;border-radius:8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.g{background:var(--greenbg);color:var(--green)} .pill.r{background:var(--redbg);color:var(--red)} .pill.a{background:var(--amberbg);color:var(--orange)} .pill.m{background:var(--card2);color:var(--muted)}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -14px 6px;padding:7px 0;font-size:13.5px;color:var(--fg)}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 45s linear infinite}
+.ticker b{color:var(--gold)}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:14px}}
+h2{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:16.5px;margin:20px 0 10px;font-weight:700}
+h2 .n{color:var(--muted);font-weight:500;font-size:13px}
+.warn{background:var(--redbg);color:var(--red);border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;border-left:4px solid var(--line);position:relative;min-width:0}
+.c-gold{border-left-color:var(--gold)} .c-blue{border-left-color:var(--blue)} .c-green{border-left-color:var(--green)} .c-orange{border-left-color:var(--orange)} .c-red{border-left-color:var(--red)} .c-purple{border-left-color:var(--purple)}
+.stat .lbl{color:var(--muted);font-size:12.5px}
+.stat .val{font-size:21px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .val small{font-size:13px;color:var(--muted);font-weight:500}
+.pressure{padding:14px}
+.pressure .row{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:5px;background:var(--red);overflow:hidden;margin:10px 0 8px}
+.bar>i{display:block;height:100%;background:var(--green)}
+.pressure .foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.item .name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tag{font-size:11.5px;color:var(--muted);background:var(--card2);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;font-weight:600}
+.item .meta{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.item .meta b{color:var(--fg);font-weight:600}
+.item .meta .up{color:var(--green);font-weight:700}
+.item .right{text-align:right;grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item .big{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.item .big.neg{color:var(--red)}
+.spark{width:96px;height:30px;display:block}
+.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.filters label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.filters input,.filters select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.more{display:block;width:100%;margin-top:10px;background:var(--card);color:var(--gold);border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:700;font-size:14px}
+.chartcard{padding:10px}
+.chartcard svg{display:block;width:100%;height:auto}
+.chartcard text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:12px;color:var(--muted);font-size:12px;margin:2px 4px 6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+.foot a{color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 2px}
+.tip{position:fixed;z-index:5;background:#0b0f17;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;pointer-events:none;max-width:240px}
+.gear{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;width:40px;height:40px;font-size:18px;flex:none}
+.gear.on{border-color:var(--green)}
+.card[data-pick],.card[data-pos]{cursor:pointer}
+.card[data-pick]:active,.card[data-pos]:active{filter:brightness(1.15)}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#151b27;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;max-height:88vh;overflow:auto}
+.sheet h3{margin:0 0 2px;font-size:18px}
+.sheet .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.seg button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 4px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.fields input{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font-size:16px;width:100%}
+.calc{background:var(--card);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc b{color:var(--fg)} .calc .up{color:var(--green);font-weight:700} .calc .dn{color:var(--red);font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.btn{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px}
+.btn.pri{background:var(--gold);color:#1a1300} .btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;background:#0b0f17;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;max-width:90vw}
+.toast.ok{border-color:var(--green)} .toast.bad{border-color:var(--red)}
+</style>
+<style>
+.set{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.set label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.set select,.set input{background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
+.ticks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.navbtn{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;height:40px;padding:0 12px;font-size:14px;font-weight:700;display:grid;place-items:center;text-decoration:none;flex:none}
+.note{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.4}
+.best .name{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo" aria-hidden="true" style="font-size:22px">🌿</div>
+    <div style="flex:1;min-width:0">
+      <h1>Herb runs</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <span class="pill m" id="age">–</span>
+    <a class="navbtn" href="./">← GE</a>
+  </div>
+  <div id="warnings"></div>
+
+  <h2>🏆 Best seed right now</h2>
+  <div class="grid2">
+    <div class="card c-gold stat"><div class="lbl">Plant</div><div class="val" id="b-name">–</div></div>
+    <div class="card c-green stat"><div class="lbl">Profit per run</div><div class="val" id="b-run">–</div></div>
+    <div class="card c-blue stat"><div class="lbl">Herbs per patch</div><div class="val" id="b-yield">–</div></div>
+    <div class="card c-purple stat"><div class="lbl">Profit per patch</div><div class="val" id="b-patch">–</div></div>
+  </div>
+
+  <h2>⚙ Your setup <span class="n">saved on this phone</span></h2>
+  <div class="card">
+    <div class="set">
+      <label>Patches per run<input id="o-patches" type="number" min="1" max="12" inputmode="numeric"></label>
+      <label>Compost<select id="o-compost">
+        <option value="ultra-buy">Ultracompost (bought)</option>
+        <option value="ultra-free">Ultracompost (own / bucket)</option>
+        <option value="super-buy">Supercompost (bought)</option>
+        <option value="none">None</option></select></label>
+      <label>Catherby diary (Kandarin)<select id="o-cath">
+        <option value="0">None / not using</option><option value="10">Medium</option><option value="17">Hard</option><option value="25">Elite</option></select></label>
+      <label>Kourend hard diary<select id="o-kour">
+        <option value="0">No</option><option value="2">Yes – Hosidius + Guild</option></select></label>
+      <label>Patches lost to disease (%)<input id="o-loss" type="number" min="0" max="50" step="0.5" inputmode="decimal"></label>
+      <label>Prices<select id="o-price">
+        <option value="instant">Instant (buy seeds now, sell herbs now)</option>
+        <option value="patient">Patient (offers at the other side)</option></select></label>
+    </div>
+    <div class="ticks">
+      <button class="chip" id="o-attas" aria-pressed="false">Attas in anima patch</button>
+    </div>
+    <div class="note">Fixed for you: 99 Farming, magic secateurs + Farming cape (+15% item boost). Yield uses the wiki formula: chance to save a life = (1 + boosted CTS) / 256, with CTS 80 for every herb at 99; harvests = lives ÷ (1 − chance). Herbs are valued grimy, after the 2% GE tax.</div>
+  </div>
+
+  <h2>🌱 All herbs <span class="n">profit per run, best first</span></h2>
+  <div class="list" id="list"></div>
+
+  <div class="foot">Prices: OSRS Wiki real-time API, refreshed every 10 minutes. Herb-run maths only — not part of the flipping book.</div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const full = (n) => Math.round(n).toLocaleString('en-GB');
+  const short = (n) => { const a = Math.abs(n), s = n < 0 ? '-' : ''; return a >= 1e6 ? s + (a / 1e6).toFixed(2) + 'M' : a >= 1e3 ? s + (a / 1e3).toFixed(1) + 'K' : s + Math.round(a); };
+  const tax = (p) => (p < 50 ? 0 : Math.min(Math.floor(p * 0.02), 5e6));
+  const DEF = { patches: 9, compost: 'ultra-buy', cath: '0', kour: '0', loss: 2, price: 'instant', attas: false };
+  let O = Object.assign({}, DEF);
+  try { O = Object.assign(O, JSON.parse(localStorage.getItem('ges_herb_opts') || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem('ges_herb_opts', JSON.stringify(O)); } catch (e) {} };
+  let D = null;
+
+  function yieldFor(diary) {
+    let c = Math.floor(80 * 1.15);           // secateurs + cape
+    c += diary;                               // diary bonus on that patch
+    if (O.attas) c = Math.floor(c * 1.05);    // attas
+    const p = (1 + c) / 256;
+    const lives = { 'ultra-buy': 6, 'ultra-free': 6, 'super-buy': 5, none: 3 }[O.compost];
+    return lives / (1 - p);
+  }
+  function avgYield() {
+    const n = Math.max(1, +O.patches || 1);
+    const cath = +O.cath ? 1 : 0, kour = Math.min(+O.kour, n - cath);
+    const plain = Math.max(0, n - cath - kour);
+    const tot = plain * yieldFor(0) + cath * yieldFor(+O.cath) + kour * yieldFor(10);
+    return tot / n;
+  }
+  const pick = (o, side) => {   // side 'buy' (seed) / 'sell' (herb)
+    if (!o) return null;
+    if (O.price === 'instant') return side === 'buy' ? (o.avg_hi || o.high) : (o.avg_lo || o.low);
+    return side === 'buy' ? (o.avg_lo || o.low) : (o.avg_hi || o.high);
+  };
+  function compostCost() {
+    if (!D) return 0;
+    if (O.compost === 'ultra-buy') return pick(D.compost.ultra, 'buy') || 0;
+    if (O.compost === 'super-buy') return pick(D.compost.super, 'buy') || 0;
+    return 0;
+  }
+  function rows() {
+    const y = avgYield(), keep = 1 - (+O.loss || 0) / 100, cc = compostCost(), n = +O.patches || 1;
+    return D.herbs.map((h) => {
+      const seed = pick(h.seed, 'buy'), herb = pick(h.herb, 'sell');
+      if (!seed || !herb) return null;
+      const per = y * keep * (herb - tax(herb)) - seed - cc;
+      return { h, seed, herb, y, per, run: per * n, roi: per / (seed + cc), vol: Math.min(h.herb.buys_h, h.herb.sells_h) };
+    }).filter(Boolean).sort((a, b) => b.run - a.run);
+  }
+  function card(r, i) {
+    const c = el('div', 'card item ' + (i === 0 ? 'c-gold best' : r.per > 0 ? 'c-green' : 'c-red'));
+    const nm = el('div', 'name', r.h.name); if (i === 0) nm.append(el('span', 'tag', 'BEST'));
+    const m1 = el('div', 'meta'); m1.append('Seed ', el('b', null, full(r.seed)), ' + compost ', el('b', null, full(compostCost())));
+    const m2 = el('div', 'meta'); m2.append('Herb ', el('b', null, full(r.herb)), ' × ', el('b', null, r.y.toFixed(2)), ' per patch');
+    const m3 = el('div', 'meta'); m3.append('Per patch ', el('span', r.per > 0 ? 'up' : '', (r.per > 0 ? '+' : '') + full(r.per)), ' · herb trades ', el('b', null, short(r.vol) + '/h'));
+    const right = el('div', 'right');
+    right.append(el('div', 'big' + (r.run < 0 ? ' neg' : ''), (r.run > 0 ? '+' : '') + short(r.run)), el('span', 'pill ' + (r.roi > 0.5 ? 'g' : r.roi > 0 ? 'a' : 'r'), (r.roi * 100).toFixed(0) + '% ROI'));
+    c.append(nm, right, m1, m2, m3);
+    return c;
+  }
+  function render() {
+    if (!D) return;
+    const upd = new Date(D.updated_utc), mins = Math.round((Date.now() - upd) / 60000);
+    $('updated').textContent = 'Updated ' + upd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK · every 10 min';
+    $('age').textContent = mins <= 0 ? 'now' : mins + 'm ago';
+    $('age').className = 'pill ' + (mins <= 15 ? 'g' : mins <= 30 ? 'a' : 'r');
+    $('warnings').replaceChildren(...(mins > 30 ? [el('div', 'warn', '⚠ Prices are ' + mins + ' minutes old.')] : []));
+    const R = rows();
+    if (R.length) {
+      const b = R[0];
+      $('b-name').textContent = b.h.name; $('b-run').textContent = '+' + short(b.run);
+      $('b-yield').textContent = b.y.toFixed(2); $('b-patch').textContent = '+' + short(b.per);
+    }
+    $('list').replaceChildren(...R.map(card));
+  }
+  function bind() {
+    $('o-patches').value = O.patches; $('o-compost').value = O.compost; $('o-cath').value = O.cath;
+    $('o-kour').value = O.kour; $('o-loss').value = O.loss; $('o-price').value = O.price;
+    $('o-attas').setAttribute('aria-pressed', !!O.attas);
+    [['o-patches', 'patches'], ['o-compost', 'compost'], ['o-cath', 'cath'], ['o-kour', 'kour'], ['o-loss', 'loss'], ['o-price', 'price']].forEach(([id, k]) =>
+      $(id).addEventListener('input', () => { O[k] = $(id).value; save(); render(); }));
+    $('o-attas').addEventListener('click', () => { O.attas = !O.attas; $('o-attas').setAttribute('aria-pressed', O.attas); save(); render(); });
+  }
+  async function load() {
+    try {
+      const r = await fetch('data/herbs.json?t=' + Date.now(), { cache: 'no-store' });
+      D = await r.json(); render();
+    } catch (e) { $('warnings').replaceChildren(el('div', 'warn', '⚠ Could not load herb prices.')); }
+  }
+  bind(); load(); setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>
