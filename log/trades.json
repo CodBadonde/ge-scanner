@@ -263,6 +263,45 @@
       "price": 95,
       "cost": null,
       "note": "slot empty at 21:48 screenshot; outcome TBC with CHO"
+    },
+    {
+      "ts": "2026-12-04T07:40:00Z",
+      "status": "CLEARED",
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 11,
+      "price": 914000,
+      "cost": 887000,
+      "note": "slot empty 07:34; outcome TBC (GE History)"
+    },
+    {
+      "ts": "2026-12-04T07:40:00Z",
+      "status": "CLEARED",
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 8,
+      "price": 399000,
+      "cost": 394000,
+      "note": "slot empty 07:34; outcome TBC (GE History)"
+    },
+    {
+      "ts": "2026-12-04T07:40:00Z",
+      "status": "SOLD",
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 40,
+      "price": 290000,
+      "cost": 289000
+    },
+    {
+      "ts": "2026-12-04T07:40:00Z",
+      "status": "CANCEL",
+      "id": 11037,
+      "name": "Brine sabre",
+      "qty": 16,
+      "price": 429000,
+      "cost": null,
+      "note": "price ran away +8.6%"
     }
   ],
   "closed": [
@@ -445,6 +484,19 @@
       "roi": 0.0194,
       "closed": "2026-12-03T19:18:00Z",
       "opened": "2026-12-03T09:25:00Z"
+    },
+    {
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 40,
+      "buy": 289000,
+      "sell": 290000,
+      "tax": 232000,
+      "net": -192000,
+      "roi": -0.0166,
+      "closed": "2026-12-04T07:40:00Z",
+      "opened": "2026-12-03T19:16:00Z",
+      "note": "mistyped buy at sell price"
     }
   ]
 }

@@ -16,19 +16,6 @@
   "coreStopPct": 0.04,
   "positions": [
     {
-      "id": 21301,
-      "name": "Obsidian platebody",
-      "side": "SELL",
-      "qty": 11,
-      "price": 914000,
-      "target": 914000,
-      "stop": 851520,
-      "opened": "2026-12-02T19:20:00Z",
-      "note": "Platebody - 11 left, bedtime 914k",
-      "cost": 887000,
-      "updated": "2026-12-03T21:55:00Z"
-    },
-    {
       "id": 13271,
       "name": "Abyssal dagger (p++)",
       "side": "SELL",
@@ -42,75 +29,43 @@
       "cost": 987000
     },
     {
-      "id": 23389,
-      "name": "Spiked manacles",
-      "side": "SELL",
-      "qty": 8,
-      "price": 399000,
-      "target": 399000,
-      "stop": 376000,
-      "opened": "2026-12-03T18:10:00Z",
-      "note": "Manacles - buy went in at 394k (planned 374.5k); cancel rest, sell the ~8 bought at 399k (qty est)",
-      "cost": 394000,
-      "updated": "2026-12-03T21:55:00Z"
-    },
-    {
-      "id": 31081,
-      "name": "Antler guard",
-      "side": "SELL",
-      "qty": 40,
-      "price": 290000,
-      "target": 290000,
-      "stop": 277000,
-      "opened": "2026-12-03T18:10:00Z",
-      "note": "Antler guard - 40 @289k cost, listed 290k (CHO)",
-      "cost": 289000,
-      "updated": "2026-12-03T19:18:00Z"
-    },
-    {
       "id": 12831,
       "name": "Blessed spirit shield",
-      "side": "BUY",
-      "qty": 40,
-      "price": 883000,
-      "target": 918000,
-      "stop": 847680,
+      "side": "SELL",
+      "qty": 24,
+      "price": 912000,
+      "target": 912000,
+      "stop": 850000,
       "opened": "2026-12-03T18:10:00Z",
-      "note": "Blessed spirit shield - 40 @883k (CHO sized overnight, 5 limits)",
-      "updated": "2026-12-03T21:55:00Z"
+      "note": "BSS - cancel rest; sell ~24 bought (qty est)",
+      "updated": "2026-12-04T07:40:00Z",
+      "cost": 883000
     },
     {
       "id": 6523,
       "name": "Toktz-xil-ak",
-      "side": "BUY",
-      "qty": 24,
-      "price": 423000,
-      "target": 448000,
+      "side": "SELL",
+      "qty": 1,
+      "price": 433000,
+      "target": 433000,
       "stop": 406080,
       "opened": "2026-12-03T21:55:00Z",
-      "note": "Toktz-xil-ak - bedtime pick 3 Dec"
+      "note": "Toktz - margin closed; cancel rest, sell any bought (qty est)",
+      "cost": 423000,
+      "updated": "2026-12-04T07:40:00Z"
     },
     {
       "id": 30321,
       "name": "Zombie helmet",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 20,
-      "price": 225500,
-      "target": 242000,
-      "stop": 216480,
+      "price": 260000,
+      "target": 260000,
+      "stop": 232000,
       "opened": "2026-12-03T21:55:00Z",
-      "note": "Zombie helmet - bedtime pick 3 Dec"
-    },
-    {
-      "id": 11037,
-      "name": "Brine sabre",
-      "side": "BUY",
-      "qty": 16,
-      "price": 429000,
-      "target": 452000,
-      "stop": 411840,
-      "opened": "2026-12-03T21:55:00Z",
-      "note": "Brine sabre - bedtime pick 3 Dec"
+      "note": "Zombie helmet - jumped +15% overnight; sell mid band/peak (L12)",
+      "cost": 225500,
+      "updated": "2026-12-04T07:40:00Z"
     }
   ],
   "topN": 100,
