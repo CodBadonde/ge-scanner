@@ -8,13 +8,13 @@
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
 | Obsidian platebody | SELL 11 @ 914,000 | 902,450 (5m) | 861,007 (3m) | 894,110 / 864,216 | Above market: buyers 1.3% below your sell · break-even 905,102 |
-| Abyssal dagger (p++) | SELL 8 @ 1,010,000 | 992,299 (1m) | 953,357 (4m) | 995,305 / 965,080 | Above market: buyers 1.8% below your sell · break-even 1,007,143 |
-| Spiked manacles | SELL 8 @ 399,000 | 373,335 (5m) | 361,272 (2m) | 373,194 / 362,012 | Above market: buyers 6.4% below your sell · break-even 402,041 · ⚠️ BELOW break-even (deliberate exit?) |
-| Antler guard | SELL 40 @ 290,000 | 295,750 (6m) | 276,000 (5m) | 291,600 / 276,365 | Filling: buyers at/above your price · break-even 294,898 · ⚠️ BELOW break-even (deliberate exit?) |
+| Abyssal dagger (p++) | SELL 8 @ 1,010,000 | 992,299 (1m) | 953,357 (5m) | 995,305 / 965,080 | Above market: buyers 1.8% below your sell · break-even 1,007,143 |
+| Spiked manacles | SELL 8 @ 399,000 | 373,335 (5m) | 361,272 (3m) | 373,194 / 362,012 | Above market: buyers 6.4% below your sell · break-even 402,041 · ⚠️ BELOW break-even (deliberate exit?) |
+| Antler guard | SELL 40 @ 290,000 | 295,750 (6m) | 276,000 (6m) | 291,600 / 276,365 | Filling: buyers at/above your price · break-even 294,898 · ⚠️ BELOW break-even (deliberate exit?) |
 | Blessed spirit shield | BUY 40 @ 883,000 | 915,568 (22m) | 883,000 (6m) | 918,695 / 884,377 | Filling: sellers at/below your price |
 | Toktz-xil-ak | BUY 24 @ 423,000 | 450,000 (14m) | 426,250 (3m) | 446,417 / 426,879 | Waiting: sellers 0.8% above your buy |
-| Zombie helmet | BUY 20 @ 225,500 | 274,000 (14m) | 244,123 (27m) | 270,980 / 265,522 | Waiting: sellers 8.3% above your buy |
-| Brine sabre | BUY 16 @ 429,000 | 482,821 (5m) | 442,660 (1m) | 481,966 / 443,657 | Waiting: sellers 3.2% above your buy |
+| Zombie helmet | BUY 20 @ 225,500 | 274,000 (15m) | 244,123 (28m) | 270,980 / 265,522 | Waiting: sellers 8.3% above your buy |
+| Brine sabre | BUY 16 @ 429,000 | 482,821 (6m) | 442,660 (1m) | 481,966 / 443,657 | Waiting: sellers 3.2% above your buy |
 
 ## New candidates
 
