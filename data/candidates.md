@@ -1,17 +1,17 @@
 # GE Scanner – top candidates
 
 **Updated:** 2026-12-04 12:30 UK time
-**Data:** newest trade 12:29 · volume window ends 12:30 (5m×12) · **158** items passed filters
+**Data:** newest trade 12:29 · volume window ends 12:30 (5m×12) · **156** items passed filters
 
 ## Your positions (live)
 
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
-| Blessed spirit shield | SELL 24 @ 912,000 | 907,594 (18m) | 871,456 (21m) | 909,198 / 871,456 | Above market: buyers 0.5% below your sell · break-even 901,020 |
-| Toktz-xil-ak | SELL 6 @ 433,000 | 439,955 (15m) | 422,049 (29m) | 434,794 / 422,049 | Filling: buyers at/above your price · break-even 431,633 |
-| Zombie helmet | SELL 20 @ 260,000 | 248,000 (16m) | 245,312 (36m) | 257,000 / 245,312 | Above market: buyers 4.6% below your sell · break-even 230,102 |
-| Toktz-ket-xil | BUY 50 @ 263,000 | 272,382 (4m) | 263,000 (13m) | 273,937 / 263,529 | Filling: sellers at/below your price |
-| Black mask | BUY 14 @ 1,043,000 | 1,059,989 (2m) | 1,044,357 (3m) | 1,060,426 / 1,044,500 | Waiting: sellers 0.1% above your buy |
+| Blessed spirit shield | SELL 24 @ 912,000 | 907,594 (18m) | 871,456 (22m) | 909,198 / 871,456 | Above market: buyers 0.5% below your sell · break-even 901,020 |
+| Toktz-xil-ak | SELL 6 @ 433,000 | 439,955 (16m) | 422,049 (29m) | 434,794 / 422,049 | Filling: buyers at/above your price · break-even 431,633 |
+| Zombie helmet | SELL 20 @ 260,000 | 248,000 (17m) | 245,312 (36m) | 257,000 / 245,312 | Above market: buyers 4.6% below your sell · break-even 230,102 |
+| Toktz-ket-xil | BUY 50 @ 263,000 | 272,382 (5m) | 263,000 (14m) | 273,937 / 263,529 | Filling: sellers at/below your price |
+| Black mask | BUY 14 @ 1,043,000 | 1,059,989 (3m) | 1,044,357 (3m) | 1,060,426 / 1,044,500 | Waiting: sellers 0.1% above your buy |
 
 ## New candidates
 
@@ -102,22 +102,22 @@ Screening only. Prices must be confirmed live before any offer.
 | 81 | Onyx dragon bolts (e) | 9,185 | 9,650 | 272 | 3.0% | 11000 | 101,035,000 | 2,992,000 | 5,440 | 459,250 | 50/248 | OK |
 | 82 | Strength amulet (t) | 19,739 | 21,500 | 1,331 | 6.7% | 5 | 98,695 | 6,655 | 5,324 | 197,390 | 14/10 | OK |
 | 83 | Bracelet of slaughter | 1,687 | 1,800 | 77 | 4.6% | 15000 | 25,305,000 | 1,155,000 | 4,866 | 266,546 | 1392/158 | OK |
-| 84 | Ensouled abyssal head | 3,000 | 3,263 | 198 | 6.6% | 3000 | 9,000,000 | 594,000 | 4,831 | 183,000 | 61/125 | OK |
-| 85 | Amulet of glory(4) | 11,151 | 11,716 | 331 | 3.0% | 10000 | 111,510,000 | 3,310,000 | 4,766 | 401,436 | 68/36 | OK |
-| 86 | Barrows teleport (tablet) | 4,860 | 5,138 | 176 | 3.6% | 10000 | 48,600,000 | 1,760,000 | 4,506 | 311,040 | 208/64 | OK |
-| 87 | Sunlight moth mix (2) | 6,300 | 6,563 | 132 | 2.1% | 125 | 787,500 | 16,500 | 4,066 | 485,100 | 850/77 | OK |
-| 88 | Tai bwo wannai teleport | 8,164 | 8,432 | 100 | 1.2% | 10000 | 81,640,000 | 1,000,000 | 4,040 | 824,564 | 231/101 | OK |
-| 89 | Divine super combat potion(1) | 4,113 | 4,293 | 95 | 2.3% | 2000 | 8,226,000 | 190,000 | 4,028 | 435,978 | 181/106 | OK |
-| 90 | Pillar coral | 2,028 | 2,126 | 56 | 2.8% | 13000 | 26,364,000 | 728,000 | 3,987 | 360,984 | 500/178 | OK |
-| 91 | Menaphite remedy(4) | 1,738 | 1,855 | 80 | 4.6% | 2000 | 3,476,000 | 160,000 | 3,712 | 201,608 | 3458/116 | OK |
-| 92 | Splitbark body | 25,788 | 27,487 | 1,150 | 4.5% | 70 | 1,805,160 | 80,500 | 3,680 | 206,304 | 8/15 | OK |
-| 93 | Papaya sapling | 1,802 | 1,950 | 109 | 6.0% | 200 | 360,400 | 21,800 | 3,532 | 145,962 | 474/81 | OK |
-| 94 | Necklace of Fangs | 30,811 | 32,126 | 673 | 2.2% | 52 (no limit data) | 1,602,172 | 34,996 | 3,500 | 400,543 | 15/13 | OK |
-| 95 | Quetzal feed | 1,791 | 1,896 | 68 | 3.8% | 100 | 179,100 | 6,800 | 3,454 | 227,457 | 140/127 | OK |
-| 96 | Expeditious bracelet | 1,103 | 1,181 | 55 | 5.0% | 15000 | 16,545,000 | 825,000 | 3,344 | 167,656 | 346/152 | OK |
-| 97 | Ring of forging | 1,017 | 1,100 | 61 | 6.0% | 10000 | 10,170,000 | 610,000 | 3,343 | 139,329 | 275/137 | OK |
-| 98 | Anti-venom+(2) | 7,876 | 9,000 | 944 | 12.0% | 2000 | 15,752,000 | 1,888,000 | 3,021 | 63,008 | 50/8 | OK |
-| 99 | Ghorrock teleport (tablet) | 1,601 | 1,832 | 195 | 12.2% | 10000 | 16,010,000 | 1,950,000 | 2,496 | 51,232 | 32/498 | OK |
-| 100 | Diamond amulet | 1,922 | 2,022 | 60 | 3.1% | 10000 | 19,220,000 | 600,000 | 2,424 | 194,122 | 1397/101 | OK |
+| 84 | Amulet of glory(4) | 11,151 | 11,716 | 331 | 3.0% | 10000 | 111,510,000 | 3,310,000 | 4,766 | 401,436 | 68/36 | OK |
+| 85 | Barrows teleport (tablet) | 4,860 | 5,138 | 176 | 3.6% | 10000 | 48,600,000 | 1,760,000 | 4,506 | 311,040 | 208/64 | OK |
+| 86 | Sunlight moth mix (2) | 6,300 | 6,563 | 132 | 2.1% | 125 | 787,500 | 16,500 | 4,066 | 485,100 | 850/77 | OK |
+| 87 | Tai bwo wannai teleport | 8,164 | 8,432 | 100 | 1.2% | 10000 | 81,640,000 | 1,000,000 | 4,040 | 824,564 | 231/101 | OK |
+| 88 | Divine super combat potion(1) | 4,113 | 4,293 | 95 | 2.3% | 2000 | 8,226,000 | 190,000 | 4,028 | 435,978 | 181/106 | OK |
+| 89 | Pillar coral | 2,028 | 2,126 | 56 | 2.8% | 13000 | 26,364,000 | 728,000 | 3,987 | 360,984 | 500/178 | OK |
+| 90 | Menaphite remedy(4) | 1,738 | 1,855 | 80 | 4.6% | 2000 | 3,476,000 | 160,000 | 3,712 | 201,608 | 3458/116 | OK |
+| 91 | Splitbark body | 25,788 | 27,487 | 1,150 | 4.5% | 70 | 1,805,160 | 80,500 | 3,680 | 206,304 | 8/15 | OK |
+| 92 | Papaya sapling | 1,802 | 1,950 | 109 | 6.0% | 200 | 360,400 | 21,800 | 3,532 | 145,962 | 474/81 | OK |
+| 93 | Necklace of Fangs | 30,811 | 32,126 | 673 | 2.2% | 52 (no limit data) | 1,602,172 | 34,996 | 3,500 | 400,543 | 15/13 | OK |
+| 94 | Quetzal feed | 1,791 | 1,896 | 68 | 3.8% | 100 | 179,100 | 6,800 | 3,454 | 227,457 | 140/127 | OK |
+| 95 | Expeditious bracelet | 1,103 | 1,181 | 55 | 5.0% | 15000 | 16,545,000 | 825,000 | 3,344 | 167,656 | 346/152 | OK |
+| 96 | Ring of forging | 1,017 | 1,100 | 61 | 6.0% | 10000 | 10,170,000 | 610,000 | 3,343 | 139,329 | 275/137 | OK |
+| 97 | Anti-venom+(2) | 7,876 | 9,000 | 944 | 12.0% | 2000 | 15,752,000 | 1,888,000 | 3,021 | 63,008 | 50/8 | OK |
+| 98 | Ghorrock teleport (tablet) | 1,601 | 1,832 | 195 | 12.2% | 10000 | 16,010,000 | 1,950,000 | 2,496 | 51,232 | 32/498 | OK |
+| 99 | Diamond amulet | 1,922 | 2,022 | 60 | 3.1% | 10000 | 19,220,000 | 600,000 | 2,424 | 194,122 | 1397/101 | OK |
+| 100 | Lava battlestaff | 9,395 | 10,535 | 930 | 9.9% | 8 | 75,160 | 7,440 | 2,232 | 56,370 | 6/88 | OK |
 
 Max qty = full 4h buy limit (sizing is decided at check-in, not here). Exp. net = net at max × likely fill share (10% of thin-side volume over 4h). Flags: MOVING = price >8% from the 1h average (dump/spike); WIDE_SPREAD = spread >3× normal; INVERTED = instabuy below instasell.
