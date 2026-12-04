@@ -7,13 +7,13 @@
 
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
-| Obsidian platebody | SELL 11 @ 914,000 | 905,183 (9m) | 861,007 (6m) | 892,355 / 862,469 | Above market: buyers 1.0% below your sell · break-even 905,102 |
-| Abyssal dagger (p++) | SELL 8 @ 1,010,000 | 973,952 (2m) | 957,118 (2m) | 987,464 / 955,857 | Above market: buyers 3.6% below your sell · break-even 1,007,143 |
+| Obsidian platebody | SELL 11 @ 914,000 | 905,183 (9m) | 861,007 (7m) | 892,355 / 862,469 | Above market: buyers 1.0% below your sell · break-even 905,102 |
+| Abyssal dagger (p++) | SELL 8 @ 1,010,000 | 973,952 (3m) | 957,118 (3m) | 987,464 / 955,857 | Above market: buyers 3.6% below your sell · break-even 1,007,143 |
 | Spiked manacles | SELL 8 @ 399,000 | 385,693 (1m) | 361,080 (5m) | 377,355 / 360,399 | Above market: buyers 3.3% below your sell · break-even 402,041 · ⚠️ BELOW break-even (deliberate exit?) |
 | Antler guard | SELL 40 @ 290,000 | 284,214 (1m) | 276,000 (3m) | 290,317 / 278,354 | Above market: buyers 2.0% below your sell · break-even 294,898 · ⚠️ BELOW break-even (deliberate exit?) |
 | Blessed spirit shield | BUY 40 @ 883,000 | 903,870 (2m) | 883,000 (3m) | 901,963 / 878,965 | Filling: sellers at/below your price |
 | Toktz-xil-ak | BUY 24 @ 423,000 | 433,784 (4m) | 424,376 (20m) | 436,244 / 424,376 | Waiting: sellers 0.3% above your buy |
-| Zombie helmet | BUY 20 @ 225,500 | 268,508 (42m) | 244,072 (4m) | 268,748 / 242,678 | Waiting: sellers 8.2% above your buy |
+| Zombie helmet | BUY 20 @ 225,500 | 268,508 (42m) | 244,072 (5m) | 268,748 / 242,678 | Waiting: sellers 8.2% above your buy |
 | Brine sabre | BUY 16 @ 429,000 | 477,676 (19m) | 443,805 (12m) | 475,775 / 443,405 | Waiting: sellers 3.5% above your buy |
 
 ## New candidates
