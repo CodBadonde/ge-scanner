@@ -29,19 +29,6 @@
       "cost": 883000
     },
     {
-      "id": 6523,
-      "name": "Toktz-xil-ak",
-      "side": "SELL",
-      "qty": 6,
-      "price": 433000,
-      "target": 433000,
-      "stop": 406080,
-      "opened": "2026-12-03T21:55:00Z",
-      "note": "Toktz-xil-ak - 6 bought @423k, selling 433k",
-      "cost": 423000,
-      "updated": "2026-12-04T07:40:00Z"
-    },
-    {
       "id": 30321,
       "name": "Zombie helmet",
       "side": "SELL",
@@ -75,6 +62,50 @@
       "stop": 1001280,
       "opened": "2026-12-04T08:05:00Z",
       "note": "Black mask - morning pick 4 Dec"
+    },
+    {
+      "id": 31081,
+      "name": "Antler guard",
+      "side": "BUY",
+      "qty": 48,
+      "price": 277000,
+      "target": 290000,
+      "stop": 265920,
+      "opened": "2026-12-04T17:55:00Z",
+      "note": "Antler guard - evening pick 4 Dec"
+    },
+    {
+      "id": 19481,
+      "name": "Heavy ballista",
+      "side": "BUY",
+      "qty": 16,
+      "price": 909000,
+      "target": 940000,
+      "stop": 872640,
+      "opened": "2026-12-04T17:55:00Z",
+      "note": "Heavy ballista - evening pick 4 Dec"
+    },
+    {
+      "id": 21733,
+      "name": "Guardian boots",
+      "side": "BUY",
+      "qty": 8,
+      "price": 1177000,
+      "target": 1225000,
+      "stop": 1129920,
+      "opened": "2026-12-04T17:55:00Z",
+      "note": "Guardian boots - evening pick 4 Dec"
+    },
+    {
+      "id": 28988,
+      "name": "Blue Moon spear",
+      "side": "BUY",
+      "qty": 30,
+      "price": 300500,
+      "target": 318000,
+      "stop": 288480,
+      "opened": "2026-12-04T17:55:00Z",
+      "note": "Blue Moon spear - evening pick 4 Dec"
     }
   ],
   "topN": 100,
