@@ -66,6 +66,28 @@
       "note": "Zombie helmet - jumped +15% overnight; sell mid band/peak (L12)",
       "cost": 225500,
       "updated": "2026-12-04T07:40:00Z"
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "side": "BUY",
+      "qty": 50,
+      "price": 263000,
+      "target": 275000,
+      "stop": 252480,
+      "opened": "2026-12-04T08:05:00Z",
+      "note": "Toktz-ket-xil - morning pick 4 Dec"
+    },
+    {
+      "id": 8921,
+      "name": "Black mask",
+      "side": "BUY",
+      "qty": 14,
+      "price": 1043000,
+      "target": 1080000,
+      "stop": 1001280,
+      "opened": "2026-12-04T08:05:00Z",
+      "note": "Black mask - morning pick 4 Dec"
     }
   ],
   "topN": 100,
