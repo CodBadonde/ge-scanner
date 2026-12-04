@@ -302,6 +302,15 @@
       "price": 429000,
       "cost": null,
       "note": "price ran away +8.6%"
+    },
+    {
+      "ts": "2026-12-04T08:38:00Z",
+      "status": "SOLD",
+      "id": 13271,
+      "name": "Abyssal dagger (p++)",
+      "qty": 8,
+      "price": 1010000,
+      "cost": 987000
     }
   ],
   "closed": [
@@ -497,6 +506,18 @@
       "closed": "2026-12-04T07:40:00Z",
       "opened": "2026-12-03T19:16:00Z",
       "note": "mistyped buy at sell price"
+    },
+    {
+      "id": 13271,
+      "name": "Abyssal dagger (p++)",
+      "qty": 8,
+      "buy": 987000,
+      "sell": 1010000,
+      "tax": 161600,
+      "net": 22400,
+      "roi": 0.0028,
+      "closed": "2026-12-04T08:38:00Z",
+      "opened": "2026-12-03T10:45:00Z"
     }
   ]
 }

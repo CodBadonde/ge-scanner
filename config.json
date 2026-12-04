@@ -16,19 +16,6 @@
   "coreStopPct": 0.04,
   "positions": [
     {
-      "id": 13271,
-      "name": "Abyssal dagger (p++)",
-      "side": "SELL",
-      "qty": 8,
-      "price": 1010000,
-      "target": 1010000,
-      "updated": "2026-12-03T18:10:00Z",
-      "note": "Abyssal dagger (p++) - COM sell 3 Dec 18:10",
-      "opened": "2026-12-03T10:45:56.299Z",
-      "stop": 947520,
-      "cost": 987000
-    },
-    {
       "id": 12831,
       "name": "Blessed spirit shield",
       "side": "SELL",
