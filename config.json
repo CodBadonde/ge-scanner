@@ -37,7 +37,7 @@
       "target": 912000,
       "stop": 850000,
       "opened": "2026-12-03T18:10:00Z",
-      "note": "BSS - cancel rest; sell ~24 bought (qty est)",
+      "note": "BSS - 24 bought @883k, selling 912k",
       "updated": "2026-12-04T07:40:00Z",
       "cost": 883000
     },
@@ -45,12 +45,12 @@
       "id": 6523,
       "name": "Toktz-xil-ak",
       "side": "SELL",
-      "qty": 1,
+      "qty": 6,
       "price": 433000,
       "target": 433000,
       "stop": 406080,
       "opened": "2026-12-03T21:55:00Z",
-      "note": "Toktz - margin closed; cancel rest, sell any bought (qty est)",
+      "note": "Toktz-xil-ak - 6 bought @423k, selling 433k",
       "cost": 423000,
       "updated": "2026-12-04T07:40:00Z"
     },
