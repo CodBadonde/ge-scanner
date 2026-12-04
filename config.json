@@ -16,41 +16,30 @@
   "coreStopPct": 0.04,
   "positions": [
     {
-      "id": 12831,
-      "name": "Blessed spirit shield",
-      "side": "SELL",
-      "qty": 24,
-      "price": 912000,
-      "target": 912000,
-      "stop": 850000,
-      "opened": "2026-12-03T18:10:00Z",
-      "note": "BSS - 24 bought @883k, selling 912k",
-      "updated": "2026-12-04T07:40:00Z",
-      "cost": 883000
-    },
-    {
       "id": 30321,
       "name": "Zombie helmet",
       "side": "SELL",
       "qty": 20,
-      "price": 260000,
-      "target": 260000,
+      "price": 248000,
+      "target": 248000,
       "stop": 232000,
       "opened": "2026-12-03T21:55:00Z",
-      "note": "Zombie helmet - jumped +15% overnight; sell mid band/peak (L12)",
+      "note": "Zombie helmet - ~16 sold @260k; rest repriced 248k",
       "cost": 225500,
-      "updated": "2026-12-04T07:40:00Z"
+      "updated": "2026-12-04T21:12:00Z"
     },
     {
       "id": 6524,
       "name": "Toktz-ket-xil",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 50,
-      "price": 263000,
-      "target": 275000,
+      "price": 272000,
+      "target": 272000,
       "stop": 252480,
       "opened": "2026-12-04T08:05:00Z",
-      "note": "Toktz-ket-xil - morning pick 4 Dec"
+      "note": "Toktz-ket-xil - 50 bought; buyers slipped to ~270-274k; sell 272k",
+      "cost": 263000,
+      "updated": "2026-12-04T21:12:00Z"
     },
     {
       "id": 8921,

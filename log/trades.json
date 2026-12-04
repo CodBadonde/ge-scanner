@@ -320,6 +320,15 @@
       "qty": 6,
       "price": 433000,
       "cost": 423000
+    },
+    {
+      "ts": "2026-12-04T21:12:00Z",
+      "status": "SOLD",
+      "id": 12831,
+      "name": "Blessed spirit shield",
+      "qty": 24,
+      "price": 912000,
+      "cost": 883000
     }
   ],
   "closed": [
@@ -538,6 +547,18 @@
       "net": 8040,
       "roi": 0.0032,
       "closed": "2026-12-04T17:55:00Z",
+      "opened": "2026-12-03T21:55:00Z"
+    },
+    {
+      "id": 12831,
+      "name": "Blessed spirit shield",
+      "qty": 24,
+      "buy": 883000,
+      "sell": 912000,
+      "tax": 437760,
+      "net": 258240,
+      "roi": 0.0122,
+      "closed": "2026-12-04T21:12:00Z",
       "opened": "2026-12-03T21:55:00Z"
     }
   ]
