@@ -44,13 +44,15 @@
     {
       "id": 6524,
       "name": "Toktz-ket-xil",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 50,
-      "price": 263000,
+      "price": 273000,
       "target": 273000,
       "stop": 252480,
       "opened": "2026-12-05T11:55:00Z",
-      "note": "Toktz-ket-xil - midday pick 5 Dec"
+      "note": "Toktz-ket-xil - sell set from phone",
+      "cost": 263000,
+      "updated": "2026-12-05T15:53:11.605Z"
     },
     {
       "id": 22975,
