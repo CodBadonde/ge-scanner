@@ -515,8 +515,12 @@ def sets_report(mapping, latest, hour, now, out):
                "unpack": min([slim or 10**9] + [sbv * 2] + [x[3] * 2 for x in P])}
         calc = {"pack": (ss - tax(ss, sid) - pieces_buy, sb - tax(sb, sid) - pieces_buy_pat, pieces_buy, pieces_buy_pat),
                 "unpack": (pieces_sell_net - sb, pieces_sell_pat - ss, sb, ss)}
+        if sbv + ssv < 2 or any(x[2] + x[3] < 2 for x in P):
+            continue  # no recent trades: prices are stale
         for mode, (inst, pat, cost, cost_pat) in calc.items():
-            n = max(1, int(cap[mode]))
+            n = int(cap[mode])
+            if n < 1:
+                continue
             if pat <= 0 or pat / cost_pat < 0.015 or pat / cost_pat > 0.15:
                 continue  # need >=1.5% even with patient offers; >15% is likely stale
             rows.append({"name": set_name, "mode": mode, "set_id": sid,
