@@ -176,7 +176,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       if (tab === 'decant') return card(r.name, r.gp_4h, 'per 4h',
         [line('Buy ', b('(' + r.buy_dose + ') @ ' + full(r.buy)), ' → sell ', b('(' + r.sell_dose + ') @ ' + full(r.sell))),
          line(el('span', 'up', '+' + r.per_dose + ' per dose'), ' · ', el('span', 'up', '+' + full(r.per_buy) + ' per potion bought')),
-         line('Buy ', b(full(r.limit)), ' → sell ', b(full(r.sells_4h)), ' · cost ', b(short(r.capital)))],
+         line('Buy ', b(full(r.limit)), ' → sell ', b(full(r.sells_4h)), ' · cost ', b(short(r.capital))),
+         (() => { const w = el('div', 'flags'); w.append(el('span', 'pill a', '⚠ Max ' + full(r.limit) + ' bought / ' + full(r.sells_4h) + ' sold per 4h – more than this pushes the price down as you sell')); return w; })()],
         r.sell_vol_h < r.sells_4h / 4 ? 'Selling ' + full(r.sells_4h) + ' could take a while (' + full(r.sell_vol_h) + ' trade/h)' : '');
       if (tab === 'clean') return card(r.name, r.gp_h, '/hour',
         [line('Buy ', b(full(r.buy)), ' → sell ', b(full(r.sell)), ' · ', el('span', 'up', '+' + full(r.each) + ' each')),
