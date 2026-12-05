@@ -321,13 +321,15 @@ def makers_report(mapping, latest, hour, now):
         L, h = latest.get(str(i), {}), hour.get(str(i), {})
         buy = h.get("avgHighPrice") or L.get("high")    # what you pay to buy now
         sell = h.get("avgLowPrice") or L.get("low")     # what you get selling now
-        vol = min(h.get("highPriceVolume") or 0, h.get("lowPriceVolume") or 0)
-        return (round(buy) if buy else None), (round(sell) if sell else None), vol
+        # instant buys are recorded as "high" trades, instant sells as "low" trades
+        return (round(buy) if buy else None), (round(sell) if sell else None), \
+            (h.get("highPriceVolume") or 0), (h.get("lowPriceVolume") or 0)
 
     def net(p, i):
         return p - tax(p, i)
 
     nat_buy = px(561)[0] or 0
+    SHARE = 0.5  # we can take at most ~half of the market's hourly volume
     out = {"updated_utc": datetime.fromtimestamp(now, timezone.utc).isoformat(timespec="seconds"),
            "rates": RATES, "nature_rune": nat_buy, "alch": [], "decant": [], "clean": [], "unf": []}
 
@@ -336,13 +338,14 @@ def makers_report(mapping, latest, hour, now):
         ha = m.get("highalch") or 0
         if ha < 1000 or not m.get("limit"):
             continue
-        b, _, vol = px(i)
-        if not b or vol < 5:
+        b, _, bv, _ = px(i)
+        if not b or bv < 10:
             continue
         each = ha - b - nat_buy
         if each <= 0:
             continue
-        per_h = min(RATES["alch"], m["limit"] / 4)
+        vol = bv
+        per_h = min(RATES["alch"], m["limit"] / 4, bv * SHARE)
         out["alch"].append({"id": i, "name": m["name"], "buy": b, "alch": ha, "each": each, "limit": m["limit"],
                             "vol_h": vol, "per_h": round(per_h), "gp_h": round(each * per_h)})
     out["alch"].sort(key=lambda r: -r["gp_h"])
@@ -361,21 +364,22 @@ def makers_report(mapping, latest, hour, now):
         best = None
         for db, ib in doses.items():
             bb = P[db][0]
-            if not bb or P[db][2] < 3:
+            if not bb or P[db][2] < 10:
                 continue
             for ds, isell in doses.items():
                 if ds == db:
                     continue
                 ss = P[ds][1]
-                if not ss or P[ds][2] < 3:
+                if not ss or P[ds][3] < 10:
                     continue
                 per_dose = net(ss, isell) / ds - bb / db
-                if per_dose <= 0:
-                    continue
+                if per_dose <= 0 or per_dose > 0.25 * (bb / db):
+                    continue  # no margin, or a gap so big it is almost certainly a stale/thin price
                 lim = mapping[ib].get("limit") or 0
-                doses_4h = lim * db
-                sold = doses_4h // ds
-                sell_vol = P[ds][2]
+                sell_vol = P[ds][3]
+                buy_n = int(min(lim, P[db][2] * SHARE * 4))          # what we can buy in 4h
+                sold = int(min(buy_n * db // ds, sell_vol * SHARE * 4))  # what the market will take
+                lim = buy_n
                 gp = per_dose * sold * ds
                 row = {"name": base.strip(), "buy_dose": db, "buy_id": ib, "buy": bb, "sell_dose": ds, "sell_id": isell,
                        "sell": ss, "per_dose": round(per_dose, 1), "per_buy": round(per_dose * db),
@@ -395,21 +399,21 @@ def makers_report(mapping, latest, hour, now):
         c, u = by_name.get(clean), by_name.get(unf)
         if not (g and c and u):
             continue
-        gb, _, gv = px(g)
-        cb, cs, cv = px(c)
-        _, us, uv = px(u)
-        if gb and cs:
+        gb, _, gv, _ = px(g)
+        cb, cs, cbv, cv = px(c)
+        _, us, _, uv = px(u)
+        if gb and cs and net(cs, c) - gb > 0:
             each = net(cs, c) - gb
-            per_h = min(RATES["clean"], (mapping[g].get("limit") or 0) / 4)
+            per_h = min(RATES["clean"], (mapping[g].get("limit") or 0) / 4, gv * SHARE, cv * SHARE)
             out["clean"].append({"name": "Grimy " + key + " → " + clean, "id": g, "out_id": c, "buy": gb, "sell": cs,
                                  "each": each, "limit": mapping[g].get("limit"), "per_h": round(per_h),
                                  "gp_h": round(each * per_h), "in_vol_h": gv, "out_vol_h": cv})
-        if cb and us:
+        if cb and us and net(us, u) - cb - vial > 0:
             each = net(us, u) - cb - vial
-            per_h = min(RATES["unf"], (mapping[c].get("limit") or 0) / 4)
+            per_h = min(RATES["unf"], (mapping[c].get("limit") or 0) / 4, cbv * SHARE, uv * SHARE)
             out["unf"].append({"name": clean + " + vial → " + unf, "id": c, "out_id": u, "buy": cb, "vial": vial,
                                "sell": us, "each": each, "limit": mapping[c].get("limit"), "per_h": round(per_h),
-                               "gp_h": round(each * per_h), "in_vol_h": cv, "out_vol_h": uv})
+                               "gp_h": round(each * per_h), "in_vol_h": cbv, "out_vol_h": uv})
     out["clean"].sort(key=lambda r: -r["gp_h"])
     out["unf"].sort(key=lambda r: -r["gp_h"])
     with open(os.path.join(DATA, "makers.json"), "w") as f:
