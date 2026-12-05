@@ -489,6 +489,26 @@
       "qty": 16,
       "price": 375282,
       "cost": 362500
+    },
+    {
+      "ts": "2026-12-05T22:00:00Z",
+      "status": "SOLD",
+      "id": 28988,
+      "name": "Blue Moon spear",
+      "qty": 30,
+      "price": 310000,
+      "cost": 300500,
+      "note": "complete in CHO screenshot 21:57"
+    },
+    {
+      "ts": "2026-12-05T22:00:00Z",
+      "status": "SOLD",
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 16,
+      "price": 375282,
+      "cost": 362500,
+      "note": "complete in CHO screenshot 21:57"
     }
   ],
   "closed": [
@@ -869,6 +889,30 @@
       "roi": 0.10721153846153846,
       "closed": "2026-12-05T15:47:23.572Z",
       "opened": "2026-12-05T11:55:00Z"
+    },
+    {
+      "id": 28988,
+      "name": "Blue Moon spear",
+      "qty": 30,
+      "buy": 300500,
+      "sell": 310000,
+      "tax": 186000,
+      "net": 99000,
+      "roi": 0.011,
+      "closed": "2026-12-05T22:00:00Z",
+      "opened": null
+    },
+    {
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 16,
+      "buy": 362500,
+      "sell": 375282,
+      "tax": 120080,
+      "net": 84432,
+      "roi": 0.0146,
+      "closed": "2026-12-05T22:00:00Z",
+      "opened": null
     }
   ]
 }
