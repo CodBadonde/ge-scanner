@@ -73,6 +73,17 @@
       "stop": 348000,
       "opened": "2026-12-05T11:55:00Z",
       "note": "Spiked manacles - midday pick 5 Dec"
+    },
+    {
+      "id": 22327,
+      "name": "Justiciar chestguard",
+      "side": "BUY",
+      "qty": 8,
+      "price": 8597000,
+      "target": 8955861,
+      "updated": "2026-12-05T15:49:13.057Z",
+      "note": "Justiciar chestguard - buy set from phone",
+      "opened": "2026-12-05T15:49:13.057Z"
     }
   ],
   "topN": 100,
