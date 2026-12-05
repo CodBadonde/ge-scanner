@@ -480,6 +480,15 @@
       "qty": 50,
       "price": 273000,
       "cost": 263000
+    },
+    {
+      "ts": "2026-12-05T16:23:05.073Z",
+      "status": "SELL",
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 16,
+      "price": 375282,
+      "cost": 362500
     }
   ],
   "closed": [
