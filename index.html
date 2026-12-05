@@ -55,6 +55,10 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .item .right{text-align:right;grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .item .big{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .item .big.neg{color:var(--red)}
+.px{grid-column:1 / -1;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0 1px}
+.px .l{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:6px;margin-right:7px;vertical-align:2px}
+.px .l.b{background:rgba(59,130,246,.18);color:var(--blue)} .px .l.s{background:rgba(245,184,46,.16);color:var(--gold)}
+.px .q{color:var(--muted);font-weight:600;font-size:14px}
 .spark{width:96px;height:30px;display:block}
 .flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -106,6 +110,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       <div class="sub" id="updated">Loading…</div>
     </div>
     <span class="pill m" id="age">–</span>
+    <a class="gear" href="perf.html" aria-label="Performance" style="display:grid;place-items:center;text-decoration:none">📊</a>
     <a class="gear" href="herbs.html" aria-label="Herb runs" style="display:grid;place-items:center;text-decoration:none">🌿</a>
     <button class="gear" id="gear" aria-label="Settings">⚙</button>
   </div>
@@ -234,13 +239,20 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     return box;
   }
 
+  const be = (c) => (c ? Math.ceil(c / 0.98) : 0);
+  function pxLine(side, price, qty) {
+    const d = el('div', 'px'); d.append(el('span', 'l ' + (side === 'BUY' ? 'b' : 's'), side), full(price));
+    if (qty) d.append(el('span', 'q', ' × ' + full(qty)));
+    return d;
+  }
+
   function pickCard(r, rank) {
     const c = el('div', 'card item ' + (r.flags === 'OK' ? (rank != null && rank < 3 ? 'c-gold' : 'c-green') : 'c-orange'));
     c.dataset.pick = JSON.stringify({ id: r.id, name: r.name, buy: r.buy, sell: r.sell, qty: r.qty });
     const name = el('div', 'name', r.name);
     if (rank != null) name.append(el('span', 'tag', '#' + (rank + 1)));
-    const m1 = el('div', 'meta'); m1.append('Buy ', el('b', null, full(r.buy)), ' → Sell ', el('b', null, full(r.sell)));
-    const m2 = el('div', 'meta'); m2.append('Profit each: ', el('span', 'up', '+' + full(r.net)), ' · ', el('b', null, pct(r.roi)));
+    const m1 = pxLine('BUY', r.buy);
+    const m2 = el('div', 'meta'); m2.append('Then sell at ', el('b', null, full(r.sell)), ' · profit each: ', el('span', 'up', '+' + full(r.net)), ' · ', el('b', null, pct(r.roi)));
     const m3 = el('div', 'meta'); m3.append('Max ', el('b', null, full(r.qty)), ' (' + short(r.capital) + ') · trades ', el('b', null, short(liq(r)) + '/h'));
     if (r.band_buy) { const m4 = el('div', 'meta'); m4.append('Usual (6h): ', el('b', null, full(r.band_buy)), ' → ', el('b', null, full(r.band_sell)), ' · ', el('b', null, pct(r.band_roi || 0))); c._m4 = m4; }
     const right = el('div', 'right');
@@ -256,8 +268,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     const c = el('div', 'card item ' + (r.flags === 'OK' ? 'c-green' : 'c-orange'));
     c.dataset.pick = JSON.stringify({ id: r.id, name: r.name, buy: r.buy, sell: r.sell, qty: r.qty });
     const name = el('div', 'name', r.name);
-    const m1 = el('div', 'meta'); m1.append('Buy ', el('b', null, full(r.buy)), ' → Sell ', el('b', null, full(r.sell)), ' · ', el('span', 'up', '+' + full(r.net) + ' each'));
-    const m2 = el('div', 'meta'); m2.append('Per 4h: ', el('b', null, full(r.qty)), ' (' + short(r.capital) + ') · limit ' + full(r.limit));
+    const m1 = pxLine('BUY', r.buy);
+    const m2 = el('div', 'meta'); m2.append('Then sell at ', el('b', null, full(r.sell)), ' · ', el('span', 'up', '+' + full(r.net) + ' each'), ' · per 4h: ', el('b', null, full(r.qty)), ' (' + short(r.capital) + ') · limit ' + full(r.limit));
     const m3 = el('div', 'meta'); m3.append('Trades ', el('b', null, short(r.vol_h) + '/h'), ' · margin held ', el('b', null, Math.round(r.good * r.hours) + '/' + r.hours + 'h'));
     const right = el('div', 'right');
     right.append(el('div', 'big', '+' + short(r.expected)), el('span', 'pill g', pct(r.roi)), spark(r.id));
@@ -271,12 +283,19 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
   }
 
   function posCard(w) {
-    const bad = /Above market|BELOW/.test(w.hint);
+    const bad = /Above market|BELOW/.test(w.hint) || (w.side === 'BUY' && w.low && w.low > w.price * 1.03);
     const ok = /Filling/.test(w.hint);
     const c = el('div', 'card item ' + (ok && !bad ? 'c-green' : bad ? 'c-red' : 'c-orange'));
     c.dataset.pos = JSON.stringify({ id: w.id, name: w.name, side: w.side, qty: w.qty, price: w.price, cost: w.cost || 0, target: w.target || 0, high: w.high || 0, low: w.low || 0, avg_hi: w.avg_hi || 0, trend: w.trend == null ? null : w.trend });
     const name = el('div', 'name', w.name); name.append(el('span', 'tag', w.side));
-    const m1 = el('div', 'meta'); m1.append('Your offer: ', el('b', null, full(w.qty) + ' @ ' + full(w.price)));
+    const m1 = pxLine(w.side, w.price, w.qty);
+    const sub = el('div', 'meta');
+    if (w.side === 'BUY' && w.target) sub.append('Then sell at ', el('b', null, full(w.target)), ' · break-even ', el('b', null, full(be(w.price))));
+    if (w.side === 'SELL' && w.cost) sub.append('Bought at ', el('b', null, full(w.cost)), ' · break-even ', el('b', null, full(be(w.cost))));
+    const warn = [];
+    if (w.side === 'BUY' && w.low && w.low > w.price * 1.03) warn.push('⚠ Sellers are ' + pct((w.low - w.price) / w.price, 1) + ' above your bid – cancel, don\'t chase');
+    if (w.side === 'BUY' && w.target && w.price >= w.target * 0.99) warn.push('⚠ Buy price is at your sell target – check you didn\'t type the sell price');
+    if (w.side === 'SELL' && w.cost && w.high && w.high < be(w.cost)) warn.push('⚠ Buyers (' + full(w.high) + ') are below your break-even');
     const m2 = el('div', 'meta'); if (w.high || w.low) m2.append('Buyers ', el('b', null, full(w.high)), ' · Sellers ', el('b', null, full(w.low)));
     const m3 = el('div', 'meta', w.hint.replace(/ · /g, ' · '));
     const right = el('div', 'right');
@@ -284,7 +303,10 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     if (w.side === 'SELL' && w.high) gap = (w.high - w.price) / w.price;
     if (w.side === 'BUY' && w.low) gap = (w.price - w.low) / w.price;
     right.append(el('span', 'pill ' + (ok && !bad ? 'g' : bad ? 'r' : 'a'), ok && !bad ? 'Filling' : (gap >= 0 ? '+' : '') + pct(gap, 1)), spark(w.id));
-    c.append(name, right, m1, m2, m3);
+    c.append(name, right, m1);
+    if (sub.childNodes.length) c.append(sub);
+    c.append(m2, m3);
+    if (warn.length) { const wb = el('div', 'flags'); warn.forEach((t) => wb.append(el('span', 'pill r', t))); c.append(wb); }
     const pr = el('div', 'flags'); [trendPill(w.trend), fillPill(w.fill_h)].forEach((x) => x && pr.append(x)); if (pr.childNodes.length) c.append(pr);
     return c;
   }
@@ -494,6 +516,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       const sug = cur.sell || cur.target || cur.avg_hi;
       if (sug && p) { const n = sug - p - tax(sug); line('Suggested sell: ', b(full(sug)), ' → ', b((n >= 0 ? '+' : '') + full(n) + ' each', n >= 0 ? 'up' : 'dn'), ' after tax'); }
       if (p) line('Break-even sell: ', b(full(be(p))));
+      if (p && sug && p >= sug * 0.99) line(b('⚠ This is the SELL price. In the GE buy box, type ' + full(cur.buy || cur.price || p) + ' or lower.', 'dn'));
+      if (p) line('In the GE, type BUY price ', b(full(p)), ' – not ', b(full(sug || 0)));
     } else if (s === 'SELL' || s === 'SOLD') {
       if (p && c) { const n = p - c - tax(p); line(s === 'SOLD' ? 'Profit: ' : 'Profit if sold: ', b((n * q >= 0 ? '+' : '') + full(n * q), n >= 0 ? 'up' : 'dn'), ' (', b(full(n) + ' each'), ', tax ' + full(tax(p) * q) + ')'); }
       if (c) line('Break-even: ', b(full(be(c))));
@@ -527,7 +551,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
         target: p.target, trend: p.trend, price: next === 'SELL' ? ((p.trend != null && p.trend < -0.01 && p.high) ? Math.min(p.target || Infinity, p.high) : (p.target || Math.max(p.avg_hi || 0, p.high || 0) || p.price)) : p.price, cost: p.side === 'BUY' ? p.price : p.cost, status: next });
     } else {
       const r = JSON.parse(card.dataset.pick);
-      open({ id: r.id, name: r.name, existing: false, qty: r.qty, price: r.buy, sell: r.sell, status: 'BUY' });
+      open({ id: r.id, name: r.name, existing: false, qty: r.qty, price: r.buy, buy: r.buy, sell: r.sell, status: 'BUY' });
     }
   });
   $('sh-status').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) seg(b.dataset.s); });
