@@ -8,11 +8,11 @@
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
 | Zombie helmet | SELL 20 @ 248,000 | 271,866 (3m) | 245,154 (26m) | 262,391 / 247,332 | Filling: buyers at/above your price · break-even 230,102 |
-| Toktz-ket-xil | SELL 50 @ 272,000 | 268,347 (7m) | 262,341 (5m) | 269,488 / 263,542 | Above market: buyers 1.3% below your sell · break-even 268,367 |
-| Black mask | BUY 14 @ 1,043,000 | 1,055,604 (2m) | 1,044,444 (12m) | 1,064,250 / 1,048,457 | Waiting: sellers 0.1% above your buy |
+| Toktz-ket-xil | SELL 50 @ 272,000 | 268,347 (8m) | 262,341 (5m) | 269,488 / 263,542 | Above market: buyers 1.3% below your sell · break-even 268,367 |
+| Black mask | BUY 14 @ 1,043,000 | 1,055,604 (3m) | 1,044,444 (12m) | 1,064,250 / 1,048,457 | Waiting: sellers 0.1% above your buy |
 | Antler guard | BUY 48 @ 277,000 | 296,777 (9m) | 276,999 (3m) | 290,425 / 279,124 | Filling: sellers at/below your price |
-| Heavy ballista | BUY 16 @ 909,000 | 948,200 (6m) | 905,309 (12m) | 945,813 / 910,044 | Filling: sellers at/below your price |
-| Guardian boots | BUY 8 @ 1,177,000 | 1,449,997 (23m) | 1,258,772 (12m) | 1,441,059 / 1,309,239 | Waiting: sellers 6.9% above your buy |
+| Heavy ballista | BUY 16 @ 909,000 | 948,200 (7m) | 905,309 (12m) | 945,813 / 910,044 | Filling: sellers at/below your price |
+| Guardian boots | BUY 8 @ 1,177,000 | 1,449,997 (24m) | 1,258,772 (12m) | 1,441,059 / 1,309,239 | Waiting: sellers 6.9% above your buy |
 | Blue Moon spear | BUY 30 @ 300,500 | 310,359 (19m) | 295,029 (1m) | 303,559 / 294,155 | Filling: sellers at/below your price |
 
 ## New candidates
