@@ -166,7 +166,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     $('tabs').replaceChildren(...Object.entries(TABS).map(([k, [t]]) => { const x = el('button', 'chip', t); x.setAttribute('aria-pressed', k === tab); x.onclick = () => { tab = k; try { localStorage.setItem('ges_maker_tab', k); } catch (e) {} render(); }; return x; }));
     $('tabnote').textContent = TABS[tab][1];
     let L = D[tab] || [];
-    if (tab === 'sets') L = L.slice().sort((a, b) => ((b.each > 0) - (a.each > 0)) || ((b.each > 0 ? b.gp_4h : b.gp_4h_patient) - (a.each > 0 ? a.gp_4h : a.gp_4h_patient)));
+    if (tab === 'sets') L = L.slice().sort((a, b) => ((b.each > 0) - (a.each > 0)) || ((b.each > 0 ? b.each : b.roi_patient * 1e6) - (a.each > 0 ? a.each : a.roi_patient * 1e6)));
     if (!L.length) { $('list').replaceChildren(el('div', 'empty', 'Nothing profitable right now.')); return; }
     $('list').replaceChildren(...L.slice(0, 30).map((r) => {
       if (tab === 'alch') return card(r.name, r.gp_h, '/hour',
@@ -185,11 +185,12 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       if (tab === 'sets') {
         const pk = r.mode === 'pack';
         const now = r.each > 0;
-        const c = card(r.name, now ? r.gp_4h : r.gp_4h_patient, now ? 'per 4h · now' : 'per 4h · patient', [
+        const c = card(r.name, now ? r.each : r.each_patient, now ? 'per set · now' : 'per set · patient', [
           line(b(pk ? 'PACK' : 'UNPACK'), pk ? ' · buy pieces → sell set' : ' · buy set → sell pieces'),
           line('Patient: ', el('span', 'up', '+' + full(r.each_patient) + ' each'), ' (' + (r.roi_patient * 100).toFixed(1) + '%) · Now: ',
             r.each > 0 ? el('span', 'up', '+' + full(r.each)) : el('span', 'dn', full(r.each))),
-          line('Set: buy ', b(full(r.set_buy)), ' / sell ', b(full(r.set_sell)), ' · up to ', b(full(r.n_4h)), ' per 4h'),
+          line('Needs ', b(short(now ? r.cost : r.cost_patient)), ' per set · market takes about ', b(full(r.n_4h)), ' per 4h'),
+          line('Set: buy ', b(full(r.set_buy)), ' / sell ', b(full(r.set_sell))),
           ...r.pieces.map((x) => line('• ' + x.name + ': buy ', b(full(x.buy)), ' / sell ', b(full(x.sell))))
         ], r.set_vol_h < 10 ? 'Set trades only ~' + r.set_vol_h + '/h – patience needed' : '');
         return c;
