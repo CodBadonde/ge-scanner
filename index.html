@@ -49,13 +49,13 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
 .item .name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .tag{font-size:11.5px;color:var(--muted);background:var(--card2);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;font-weight:600}
-.item .meta{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.item .meta{grid-column:1;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 .item .meta b{color:var(--fg);font-weight:600}
 .item .meta .up{color:var(--green);font-weight:700}
 .item .right{text-align:right;grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .item .big{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .item .big.neg{color:var(--red)}
-.px{grid-column:1 / -1;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0 1px}
+.px{grid-column:1;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0 1px}
 .px .l{font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 6px;border-radius:6px;margin-right:7px;vertical-align:2px}
 .px .l.b{background:rgba(59,130,246,.18);color:var(--blue)} .px .l.s{background:rgba(245,184,46,.16);color:var(--gold)}
 .px .q{color:var(--muted);font-weight:600;font-size:14px}
@@ -297,7 +297,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     if (w.side === 'BUY' && w.target && w.price >= w.target * 0.99) warn.push('⚠ Buy price is at your sell target – check you didn\'t type the sell price');
     if (w.side === 'SELL' && w.cost && w.high && w.high < be(w.cost)) warn.push('⚠ Buyers (' + full(w.high) + ') are below your break-even');
     const m2 = el('div', 'meta'); if (w.high || w.low) m2.append('Buyers ', el('b', null, full(w.high)), ' · Sellers ', el('b', null, full(w.low)));
-    const m3 = el('div', 'meta', w.hint.replace(/ · /g, ' · '));
+    const m3 = el('div', 'meta', w.hint.replace(/ · break-even [\d,]+/g, ''));
     const right = el('div', 'right');
     let gap = 0;
     if (w.side === 'SELL' && w.high) gap = (w.high - w.price) / w.price;
