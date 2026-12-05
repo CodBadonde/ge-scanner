@@ -73,19 +73,6 @@
       "stop": 348000,
       "opened": "2026-12-05T11:55:00Z",
       "note": "Spiked manacles - midday pick 5 Dec"
-    },
-    {
-      "id": 20520,
-      "name": "Elder chaos robe",
-      "side": "SELL",
-      "qty": 2,
-      "price": 235000,
-      "target": 235000,
-      "stop": 199680,
-      "opened": "2026-12-05T11:55:00Z",
-      "note": "Elder chaos robe - sellers 4% above bid; cancel rest, sell ~2 bought (qty est)",
-      "cost": 208000,
-      "updated": "2026-12-05T15:02:00Z"
     }
   ],
   "topN": 100,
