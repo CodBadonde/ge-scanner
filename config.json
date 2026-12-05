@@ -68,13 +68,15 @@
     {
       "id": 23389,
       "name": "Spiked manacles",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 16,
-      "price": 362500,
+      "price": 375282,
       "target": 384000,
       "stop": 348000,
       "opened": "2026-12-05T11:55:00Z",
-      "note": "Spiked manacles - midday pick 5 Dec"
+      "note": "Spiked manacles - sell set from phone",
+      "cost": 362500,
+      "updated": "2026-12-05T16:23:05.073Z"
     },
     {
       "id": 22327,
