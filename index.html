@@ -22,8 +22,9 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui
 .wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
-.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
-.top .sub{color:var(--muted);font-size:12.5px}
+.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.top .sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top>div{min-width:0}
 .pill{display:inline-block;padding:3px 9px;border-radius:8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{background:var(--greenbg);color:var(--green)} .pill.r{background:var(--redbg);color:var(--red)} .pill.a{background:var(--amberbg);color:var(--orange)} .pill.m{background:var(--card2);color:var(--muted)}
 .ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -14px 6px;padding:7px 0;font-size:13.5px;color:var(--fg)}
@@ -103,6 +104,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .btn:disabled{opacity:.5}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;background:#0b0f17;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;max-width:90vw}
 .toast.ok{border-color:var(--green)} .toast.bad{border-color:var(--red)}
+@media (max-width:400px){.top .logo{display:none}.top h1{overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -373,7 +375,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
   function render() {
     const d = DATA, meta = d.meta || {};
     const upd = new Date(d.updated_utc);
-    $('updated').textContent = 'Updated ' + upd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK · every 10 min';
+    $('updated').textContent = 'Updated ' + upd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK';
     const mins = Math.round((Date.now() - upd) / 60000);
     $('age').textContent = mins <= 0 ? 'now' : mins + 'm ago';
     $('age').className = 'pill ' + (mins <= 15 ? 'g' : mins <= 30 ? 'a' : 'r');

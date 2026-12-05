@@ -22,8 +22,9 @@ html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui
 .wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
 .top{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
 .logo{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
-.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px}
-.top .sub{color:var(--muted);font-size:12.5px}
+.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.top .sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top>div{min-width:0}
 .pill{display:inline-block;padding:3px 9px;border-radius:8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pill.g{background:var(--greenbg);color:var(--green)} .pill.r{background:var(--redbg);color:var(--red)} .pill.a{background:var(--amberbg);color:var(--orange)} .pill.m{background:var(--card2);color:var(--muted)}
 .ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -14px 6px;padding:7px 0;font-size:13.5px;color:var(--fg)}
@@ -46,13 +47,14 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .bar>i{display:block;height:100%;background:var(--green)}
 .pressure .foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
 .list{display:flex;flex-direction:column;gap:10px}
-.item{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
-.item .name{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;overflow:hidden}
+.item>*{min-width:0}
+.item .name{font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 .item .tag{font-size:11.5px;color:var(--muted);background:var(--card2);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;font-weight:600}
-.item .meta{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.item .meta{grid-column:1 / -1;overflow-wrap:anywhere;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
 .item .meta b{color:var(--fg);font-weight:600}
 .item .meta .up{color:var(--green);font-weight:700}
-.item .right{text-align:right;grid-row:1 / span 3;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item .right{text-align:right;grid-row:1 / span 2;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
 .item .big{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
 .item .big.neg{color:var(--red)}
 .px{grid-column:1 / -1;font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;margin:3px 0 1px}
@@ -60,7 +62,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .px .l.b{background:rgba(59,130,246,.18);color:var(--blue)} .px .l.s{background:rgba(245,184,46,.16);color:var(--gold)}
 .px .q{color:var(--muted);font-weight:600;font-size:14px}
 .spark{width:96px;height:30px;display:block}
-.flags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px}
+.flags{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;min-width:0}
+.flags .pill{white-space:normal;max-width:100%}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .filters label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
 .filters input,.filters select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
@@ -99,6 +102,7 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .btn:disabled{opacity:.5}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;background:#0b0f17;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;max-width:90vw}
 .toast.ok{border-color:var(--green)} .toast.bad{border-color:var(--red)}
+@media (max-width:400px){.top .logo{display:none}.top h1{overflow:hidden;text-overflow:ellipsis}}
 </style>
 <style>
 .navbtn{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;height:40px;min-width:40px;padding:0 10px;font-size:14px;font-weight:700;display:grid;place-items:center;text-decoration:none;flex:none}
