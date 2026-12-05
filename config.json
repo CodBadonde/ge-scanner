@@ -42,19 +42,6 @@
       "updated": "2026-12-05T08:05:00Z"
     },
     {
-      "id": 19481,
-      "name": "Heavy ballista",
-      "side": "SELL",
-      "qty": 16,
-      "price": 938000,
-      "target": 938000,
-      "stop": 872640,
-      "opened": "2026-12-04T17:55:00Z",
-      "note": "Heavy ballista - morning sell 5 Dec",
-      "cost": 909000,
-      "updated": "2026-12-05T08:05:00Z"
-    },
-    {
       "id": 28988,
       "name": "Blue Moon spear",
       "side": "SELL",
