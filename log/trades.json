@@ -462,6 +462,15 @@
       "qty": 2,
       "price": 235000,
       "cost": 208000
+    },
+    {
+      "ts": "2026-12-05T15:49:13.057Z",
+      "status": "BUY",
+      "id": 22327,
+      "name": "Justiciar chestguard",
+      "qty": 8,
+      "price": 8597000,
+      "cost": null
     }
   ],
   "closed": [
