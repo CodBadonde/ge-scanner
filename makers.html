@@ -143,7 +143,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
     alch: ['🔥 High alch', 'Buy the item, cast High Level Alchemy (1 nature rune each). Needs 55 Magic and a fire staff. No GE tax on alch coins.'],
     decant: ['🧪 Decant', 'Buy one dose size, decant at Bob Barter (GE) for free, sell the other size. Compared per dose.'],
     clean: ['🌿 Clean herbs', 'Buy grimy herbs, clean them, sell clean. Check your Herblore level for each herb.'],
-    unf: ['🫙 Unf potions', 'Buy clean herb + vial of water, make the unfinished potion, sell it. Check your Herblore level.']
+    unf: ['🫙 Unf potions', 'Buy clean herb + vial of water, make the unfinished potion, sell it. Check your Herblore level.'],
+    sets: ['📦 Sets', 'Pack: buy every piece, swap them for the set at the GE clerk (free), sell the set. Unpack: the reverse. "Now" = buying and selling instantly; "Patient" = bids at the sellers\' level and asks at the buyers\' level, which takes longer. Sets trade thinly, so sizes are small.']
   };
   let tab = 'alch'; try { tab = localStorage.getItem('ges_maker_tab') || 'alch'; } catch (e) {}
   let D = null;
@@ -180,6 +181,17 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
         [line('Buy ', b(full(r.buy)), ' → sell ', b(full(r.sell)), ' · ', el('span', 'up', '+' + full(r.each) + ' each')),
          line(b(full(r.per_h)), '/h (limit ', b(full(r.limit)), '/4h) · clean trades ', b(short(r.out_vol_h) + '/h'))],
         r.out_vol_h < 200 ? 'Thin market for clean herbs' : '');
+      if (tab === 'sets') {
+        const pk = r.mode === 'pack';
+        const c = card(r.name, r.gp_4h_patient, 'per 4h', [
+          line(b(pk ? 'PACK' : 'UNPACK'), pk ? ' · buy pieces → sell set' : ' · buy set → sell pieces'),
+          line('Patient: ', el('span', 'up', '+' + full(r.each_patient) + ' each'), ' (' + (r.roi_patient * 100).toFixed(1) + '%) · Now: ',
+            r.each > 0 ? el('span', 'up', '+' + full(r.each)) : el('span', 'dn', full(r.each))),
+          line('Set: buy ', b(full(r.set_buy)), ' / sell ', b(full(r.set_sell)), ' · up to ', b(full(r.n_4h)), ' per 4h'),
+          ...r.pieces.map((x) => line('• ' + x.name + ': buy ', b(full(x.buy)), ' / sell ', b(full(x.sell))))
+        ], r.set_vol_h < 10 ? 'Set trades only ~' + r.set_vol_h + '/h – patience needed' : '');
+        return c;
+      }
       return card(r.name, r.gp_h, '/hour',
         [line('Herb ', b(full(r.buy)), ' + vial ', b(full(r.vial)), ' → sell ', b(full(r.sell))),
          line(el('span', 'up', '+' + full(r.each) + ' each'), ' · ', b(full(r.per_h)), '/h · unf trades ', b(short(r.out_vol_h) + '/h'))],

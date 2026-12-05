@@ -416,8 +416,119 @@ def makers_report(mapping, latest, hour, now):
                                "gp_h": round(each * per_h), "in_vol_h": cbv, "out_vol_h": uv})
     out["clean"].sort(key=lambda r: -r["gp_h"])
     out["unf"].sort(key=lambda r: -r["gp_h"])
+    try:
+        sets_report(mapping, latest, hour, now, out)
+    except Exception as e:  # sets must never break the other tabs
+        print(f"sets report failed: {e}", file=sys.stderr)
+        out["sets"] = []
     with open(os.path.join(DATA, "makers.json"), "w") as f:
         json.dump(out, f, separators=(",", ":"))
+
+
+# ---- Item sets (GE clerk packs/unpacks for free) ----
+def build_sets():
+    S = {}
+    for metal in ["Bronze", "Iron", "Steel", "Black", "Mithril", "Adamant", "Rune"]:
+        for leg, legn in (("lg", "platelegs"), ("sk", "plateskirt")):
+            S[f"{metal} armour set ({leg})" if metal == "Rune" else f"{metal} set ({leg})"] = [f"{metal} full helm", f"{metal} platebody", f"{metal} {legn}", f"{metal} kiteshield"]
+            S[f"{metal} trimmed set ({leg})"] = [f"{metal} full helm (t)", f"{metal} platebody (t)", f"{metal} {legn} (t)", f"{metal} kiteshield (t)"]
+            S[f"{metal} gold-trimmed set ({leg})"] = [f"{metal} full helm (g)", f"{metal} platebody (g)", f"{metal} {legn} (g)", f"{metal} kiteshield (g)"]
+    for leg, legn in (("lg", "platelegs"), ("sk", "plateskirt")):
+        S[f"Dragon armour set ({leg})"] = ["Dragon full helm", "Dragon platebody", f"Dragon {legn}", "Dragon kiteshield"]
+        S[f"Gilded armour set ({leg})"] = ["Gilded full helm", "Gilded platebody", f"Gilded {legn}", "Gilded kiteshield"]
+        for g in ["Guthix", "Saradomin", "Zamorak"]:
+            S[f"{g} armour set ({leg})"] = [f"{g} full helm", f"{g} platebody", f"{g} {legn}", f"{g} kiteshield"]
+        for g in ["Ancient", "Armadyl", "Bandos"]:
+            S[f"{g} rune armour set ({leg})"] = [f"{g} full helm", f"{g} platebody", f"{g} {legn}", f"{g} kiteshield"]
+    for c in ["Green", "Blue", "Red", "Black"]:
+        S[f"{c} dragonhide set"] = [f"{c} d'hide vambraces", f"{c} d'hide chaps", f"{c} d'hide body"]
+    S["Gilded dragonhide set"] = ["Gilded d'hide vambraces", "Gilded d'hide chaps", "Gilded d'hide body"]
+    for g in ["Guthix", "Saradomin", "Zamorak", "Ancient", "Armadyl", "Bandos"]:
+        S[f"{g} dragonhide set"] = [f"{g} coif", f"{g} d'hide body", f"{g} chaps", f"{g} bracers"]
+    S["Ahrim's armour set"] = ["Ahrim's hood", "Ahrim's robetop", "Ahrim's robeskirt", "Ahrim's staff"]
+    S["Dharok's armour set"] = ["Dharok's helm", "Dharok's platebody", "Dharok's platelegs", "Dharok's greataxe"]
+    S["Guthan's armour set"] = ["Guthan's helm", "Guthan's platebody", "Guthan's chainskirt", "Guthan's warspear"]
+    S["Karil's armour set"] = ["Karil's coif", "Karil's leathertop", "Karil's leatherskirt", "Karil's crossbow"]
+    S["Torag's armour set"] = ["Torag's helm", "Torag's platebody", "Torag's platelegs", "Torag's hammers"]
+    S["Verac's armour set"] = ["Verac's helm", "Verac's brassard", "Verac's plateskirt", "Verac's flail"]
+    for c, suf in (("blue", ""), ("light", " (light)"), ("dark", " (dark)"), ("dusk", " (dusk)")):
+        S[f"Mystic set ({c})"] = [f"Mystic hat{suf}", f"Mystic robe top{suf}", f"Mystic robe bottom{suf}", f"Mystic gloves{suf}", f"Mystic boots{suf}"]
+    S["Spined armour set"] = ["Spined helm", "Spined body", "Spined chaps", "Spined gloves", "Spined boots"]
+    S["Rock-shell armour set"] = ["Rock-shell helm", "Rock-shell plate", "Rock-shell legs", "Rock-shell gloves", "Rock-shell boots"]
+    S["Skeletal armour set"] = ["Skeletal helm", "Skeletal top", "Skeletal bottoms", "Skeletal gloves", "Skeletal boots"]
+    for mo in ["Blood", "Blue", "Eclipse"]:
+        S[f"{mo} Moon armour set"] = [f"{mo} Moon helm", f"{mo} Moon chestplate", f"{mo} Moon tassets"]
+    S["Obsidian armour set"] = ["Obsidian helmet", "Obsidian platebody", "Obsidian platelegs"]
+    S["Justiciar armour set"] = ["Justiciar faceguard", "Justiciar chestguard", "Justiciar legguards"]
+    S["Torva armour set"] = ["Torva full helm", "Torva platebody", "Torva platelegs"]
+    S["Ancestral robes set"] = ["Ancestral hat", "Ancestral robe top", "Ancestral robe bottom"]
+    S["Inquisitor's armour set"] = ["Inquisitor's great helm", "Inquisitor's hauberk", "Inquisitor's plateskirt"]
+    S["Masori armour set (f)"] = ["Masori mask (f)", "Masori body (f)", "Masori chaps (f)"]
+    S["Virtus armour set"] = ["Virtus mask", "Virtus robe top", "Virtus robe bottom"]
+    S["Dagon'hai robes set"] = ["Dagon'hai hat", "Dagon'hai robe top", "Dagon'hai robe bottom"]
+    S["Sunfire fanatic armour set"] = ["Sunfire fanatic helm", "Sunfire fanatic cuirass", "Sunfire fanatic chausses"]
+    S["Oathplate armour set"] = ["Oathplate helm", "Oathplate chest", "Oathplate legs"]
+    S["Bloodbark armour set"] = ["Bloodbark helm", "Bloodbark body", "Bloodbark legs", "Bloodbark gauntlets", "Bloodbark boots"]
+    S["Swampbark armour set"] = ["Swampbark helm", "Swampbark body", "Swampbark legs", "Swampbark gauntlets", "Swampbark boots"]
+    S["Dragonstone armour set"] = ["Dragonstone full helm", "Dragonstone platebody", "Dragonstone platelegs", "Dragonstone gauntlets", "Dragonstone boots"]
+    S["Hueycoatl hide armour set"] = ["Hueycoatl hide coif", "Hueycoatl hide body", "Hueycoatl hide chaps", "Hueycoatl hide vambraces"]
+    S["Dwarf cannon set"] = ["Cannon base", "Cannon stand", "Cannon barrels", "Cannon furnace"]
+    S["Combat potion set"] = ["Attack potion(4)", "Strength potion(4)", "Defence potion(4)"]
+    S["Super potion set"] = ["Super attack(4)", "Super strength(4)", "Super defence(4)"]
+    return S
+
+
+def sets_report(mapping, latest, hour, now, out):
+    """Pack (buy pieces -> sell set) and unpack (buy set -> sell pieces) margins.
+    Buys at the instant-buy price, sells at the instant-sell price after tax.
+    Capped by buy limits and half the hourly volume on each side; sets whose
+    piece total is far from the set price are skipped as a likely wrong recipe."""
+    by_name = {v["name"]: k for k, v in mapping.items()}
+
+    def px(i):
+        L, h = latest.get(str(i), {}), hour.get(str(i), {})
+        b = h.get("avgHighPrice") or L.get("high")
+        s = h.get("avgLowPrice") or L.get("low")
+        return (round(b) if b else None), (round(s) if s else None), \
+            (h.get("highPriceVolume") or 0), (h.get("lowPriceVolume") or 0)
+
+    rows = []
+    for set_name, parts in build_sets().items():
+        sid = by_name.get(set_name)
+        pids = [by_name.get(p) for p in parts]
+        if not sid or not all(pids):
+            continue
+        sb, ss, sbv, ssv = px(sid)
+        P = [px(i) for i in pids]
+        if not sb or not ss or not all(x[0] and x[1] for x in P):
+            continue
+        pieces_buy = sum(x[0] for x in P)
+        pieces_sell_net = sum(x[1] - tax(x[1], i) for x, i in zip(P, pids))
+        mid_set, mid_pieces = (sb + ss) / 2, sum((x[0] + x[1]) / 2 for x in P)
+        if mid_pieces <= 0 or abs(mid_set - mid_pieces) / mid_pieces > 0.35:
+            continue  # recipe probably wrong, or prices stale
+        lims = [mapping[i].get("limit") or 0 for i in pids]
+        slim = mapping[sid].get("limit") or 0
+        pieces_buy_pat = sum(x[1] for x in P)                                   # patient: bid at the sellers' level
+        pieces_sell_pat = sum(x[0] - tax(x[0], i) for x, i in zip(P, pids))     # patient: ask at the buyers' level
+        cap = {"pack": min([slim or 10**9] + lims + [x[2] * 2 for x in P] + [ssv * 2]),
+               "unpack": min([slim or 10**9] + [sbv * 2] + [x[3] * 2 for x in P])}
+        calc = {"pack": (ss - tax(ss, sid) - pieces_buy, sb - tax(sb, sid) - pieces_buy_pat, pieces_buy, pieces_buy_pat),
+                "unpack": (pieces_sell_net - sb, pieces_sell_pat - ss, sb, ss)}
+        for mode, (inst, pat, cost, cost_pat) in calc.items():
+            n = max(1, int(cap[mode]))
+            if pat <= 0 or pat / cost_pat < 0.015 or pat / cost_pat > 0.15:
+                continue  # need >=1.5% even with patient offers; >15% is likely stale
+            rows.append({"name": set_name, "mode": mode, "set_id": sid,
+                         "each": round(inst), "each_patient": round(pat), "roi_patient": round(pat / cost_pat, 4),
+                         "cost": cost, "cost_patient": cost_pat, "n_4h": n, "gp_4h": round(max(inst, 0) * n),
+                         "gp_4h_patient": round(pat * n),
+                         "set_buy": sb, "set_sell": ss,
+                         "pieces": [{"name": nm, "id": i, "buy": x[0], "sell": x[1],
+                                     "vol_h": (x[2] + x[3])} for nm, i, x in zip(parts, pids, P)],
+                         "set_vol_h": sbv + ssv})
+    rows.sort(key=lambda r: -r["gp_4h_patient"])
+    out["sets"] = rows[:40]
 
 
 def gp(n):
