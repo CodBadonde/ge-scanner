@@ -29,19 +29,6 @@
       "updated": "2026-12-05T15:02:00Z"
     },
     {
-      "id": 31081,
-      "name": "Antler guard",
-      "side": "SELL",
-      "qty": 48,
-      "price": 292000,
-      "target": 292000,
-      "stop": 265920,
-      "opened": "2026-12-04T17:55:00Z",
-      "note": "Antler guard - morning sell 5 Dec",
-      "cost": 277000,
-      "updated": "2026-12-05T08:05:00Z"
-    },
-    {
       "id": 28988,
       "name": "Blue Moon spear",
       "side": "SELL",
