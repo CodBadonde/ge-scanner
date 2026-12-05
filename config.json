@@ -64,19 +64,6 @@
       "note": "Brimstone ring - midday pick 5 Dec"
     },
     {
-      "id": 4738,
-      "name": "Karil's leatherskirt",
-      "side": "SELL",
-      "qty": 3,
-      "price": 349000,
-      "target": 349000,
-      "stop": 312000,
-      "opened": "2026-12-05T11:55:00Z",
-      "note": "Karil's skirt - 3 bought @325k, selling 349k",
-      "cost": 325000,
-      "updated": "2026-12-05T15:02:00Z"
-    },
-    {
       "id": 23389,
       "name": "Spiked manacles",
       "side": "BUY",
