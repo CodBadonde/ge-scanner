@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10151f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Money makers">
+<title>Money makers · GE Scanner</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2310151f'/%3E%3Cpath d='M12 44 L26 30 L36 38 L52 18' stroke='%23f5b82e' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%2310151f'/%3E%3Cpath d='M34 124 L74 84 L102 106 L146 50' stroke='%23f5b82e' stroke-width='16' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#10151f; --card:#1a2130; --card2:#202939; --line:#2a3446;
+  --fg:#e8ecf3; --muted:#8b95a8; --gold:#f5b82e; --green:#22c55e; --red:#ef4444;
+  --blue:#3b82f6; --orange:#f59e0b; --purple:#a78bfa;
+  --greenbg:rgba(34,197,94,.14); --redbg:rgba(239,68,68,.14); --amberbg:rgba(245,158,11,.14);
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;padding:6px 0 10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--card);display:grid;place-items:center;flex:none}
+.top h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.top .sub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top>div{min-width:0}
+.pill{display:inline-block;padding:3px 9px;border-radius:8px;font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill.g{background:var(--greenbg);color:var(--green)} .pill.r{background:var(--redbg);color:var(--red)} .pill.a{background:var(--amberbg);color:var(--orange)} .pill.m{background:var(--card2);color:var(--muted)}
+.ticker{overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 -14px 6px;padding:7px 0;font-size:13.5px;color:var(--fg)}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 45s linear infinite}
+.ticker b{color:var(--gold)}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker span{animation:none;padding-left:14px}}
+h2{display:flex;align-items:center;gap:8px;color:var(--gold);font-size:16.5px;margin:20px 0 10px;font-weight:700}
+h2 .n{color:var(--muted);font-weight:500;font-size:13px}
+.warn{background:var(--redbg);color:var(--red);border-radius:12px;padding:10px 12px;margin:8px 0;font-weight:600;font-size:14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border-radius:14px;padding:12px 14px;border-left:4px solid var(--line);position:relative;min-width:0}
+.c-gold{border-left-color:var(--gold)} .c-blue{border-left-color:var(--blue)} .c-green{border-left-color:var(--green)} .c-orange{border-left-color:var(--orange)} .c-red{border-left-color:var(--red)} .c-purple{border-left-color:var(--purple)}
+.stat .lbl{color:var(--muted);font-size:12.5px}
+.stat .val{font-size:21px;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .val small{font-size:13px;color:var(--muted);font-weight:500}
+.pressure{padding:14px}
+.pressure .row{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:5px;background:var(--red);overflow:hidden;margin:10px 0 8px}
+.bar>i{display:block;height:100%;background:var(--green)}
+.pressure .foot{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px}
+.list{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;overflow:hidden}
+.item>*{min-width:0}
+.item .name{font-size:17px;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.item .tag{font-size:11.5px;color:var(--muted);background:var(--card2);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:2px;font-weight:600}
+.item .meta{grid-column:1 / -1;overflow-wrap:anywhere;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.item .meta b{color:var(--fg);font-weight:600}
+.item .meta .up{color:var(--green);font-weight:700}
+.item .right{text-align:right;grid-row:1 / span 2;grid-column:2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.item .big{font-size:19px;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.item .big.neg{color:var(--red)}
+.spark{width:96px;height:30px;display:block}
+.flags{grid-column:1 / -1;display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;min-width:0}
+.flags .pill{white-space:normal;max-width:100%}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.filters label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.filters input,.filters select{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.more{display:block;width:100%;margin-top:10px;background:var(--card);color:var(--gold);border:1px solid var(--line);border-radius:12px;padding:11px;font-weight:700;font-size:14px}
+.chartcard{padding:10px}
+.chartcard svg{display:block;width:100%;height:auto}
+.chartcard text{fill:var(--muted);font-size:11px}
+.legend{display:flex;gap:12px;color:var(--muted);font-size:12px;margin:2px 4px 6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+.foot a{color:var(--muted)}
+.empty{color:var(--muted);font-size:14px;padding:6px 2px}
+.tip{position:fixed;z-index:5;background:#0b0f17;border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:12.5px;pointer-events:none;max-width:240px}
+.gear{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;width:40px;height:40px;font-size:18px;flex:none}
+.gear.on{border-color:var(--green)}
+.card[data-pick],.card[data-pos]{cursor:pointer}
+.card[data-pick]:active,.card[data-pos]:active{filter:brightness(1.15)}
+.sheetbg{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:10}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:11;background:#151b27;border-top:1px solid var(--line);border-radius:18px 18px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto;max-height:88vh;overflow:auto}
+.sheet h3{margin:0 0 2px;font-size:18px}
+.sheet .hint{color:var(--muted);font-size:13px;margin:0 0 12px}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.seg button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:10px 4px;font-weight:700;font-size:14px}
+.seg button[aria-pressed="true"]{background:var(--gold);color:#1a1300;border-color:var(--gold)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fields label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.fields input{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:11px 10px;font-size:16px;width:100%}
+.calc{background:var(--card);border-radius:12px;padding:10px 12px;margin:12px 0;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.calc b{color:var(--fg)} .calc .up{color:var(--green);font-weight:700} .calc .dn{color:var(--red);font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+.btn{border:0;border-radius:12px;padding:13px;font-weight:800;font-size:15px}
+.btn.pri{background:var(--gold);color:#1a1300} .btn.sec{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+.btn:disabled{opacity:.5}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;background:#0b0f17;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;max-width:90vw}
+.toast.ok{border-color:var(--green)} .toast.bad{border-color:var(--red)}
+@media (max-width:400px){.top .logo{display:none}.top h1{overflow:hidden;text-overflow:ellipsis}}
+.tabs-nav{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tabs-nav a{flex:none;text-decoration:none;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.tabs-nav a.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
+</style>
+<style>
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.set label{min-width:0}
+.set label{display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:12px}
+.set select,.set input{background:var(--card2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:15px;width:100%}
+.ticks{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.navbtn{background:var(--card);border:1px solid var(--line);color:var(--fg);border-radius:12px;height:40px;padding:0 12px;font-size:14px;font-weight:700;display:grid;place-items:center;text-decoration:none;flex:none}
+.note{color:var(--muted);font-size:12.5px;margin-top:8px;line-height:1.4}
+.best .name{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo" aria-hidden="true" style="font-size:22px">⚗️</div>
+    <div style="flex:1;min-width:0">
+      <h1>Money makers</h1>
+      <div class="sub" id="updated">Loading…</div>
+    </div>
+    <span class="pill m" id="age">–</span>
+  </div>
+  <nav class="tabs-nav"><a href="./">📈 Flips</a><a href="perf.html">📊 Performance</a><a href="makers.html" class="on">⚗️ Money makers</a><a href="herbs.html">🌿 Herb runs</a></nav>
+  <div id="warnings"></div>
+  <div class="card note" style="margin:0 0 10px">Quick or AFK jobs for while your flips sit. Prices refresh every 10 minutes. Inputs are priced at what you'd pay to <b>buy now</b>, outputs at what you'd get <b>selling now</b> after the 2% tax – so real results are usually a bit better if you use patient offers. These use GE slots too: only run them when flips leave slots free.</div>
+  <div class="ticks" id="tabs" style="margin:0 0 10px"></div>
+  <div class="note" id="tabnote" style="margin:-2px 2px 10px"></div>
+  <div class="list" id="list"></div>
+  <div class="foot">Rates per hour are typical assumptions (alching 1,200 casts, cleaning 4,000 herbs, unf potions 2,500), capped by the 4-hour buy limit. Check you have the level needed for each.</div>
+</div>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+  const full = (n) => Math.round(+n || 0).toLocaleString('en-GB');
+  const short = (n) => { const a = Math.abs(n), s = n < 0 ? '-' : ''; return a >= 1e6 ? s + (a / 1e6).toFixed(2) + 'M' : a >= 1e3 ? s + (a / 1e3).toFixed(1) + 'K' : s + Math.round(a); };
+  const TABS = {
+    alch: ['🔥 High alch', 'Buy the item, cast High Level Alchemy (1 nature rune each). Needs 55 Magic and a fire staff. No GE tax on alch coins.'],
+    decant: ['🧪 Decant', 'Buy one dose size, decant at Bob Barter (GE) for free, sell the other size. Compared per dose.'],
+    clean: ['🌿 Clean herbs', 'Buy grimy herbs, clean them, sell clean. Check your Herblore level for each herb.'],
+    unf: ['🫙 Unf potions', 'Buy clean herb + vial of water, make the unfinished potion, sell it. Check your Herblore level.']
+  };
+  let tab = 'alch'; try { tab = localStorage.getItem('ges_maker_tab') || 'alch'; } catch (e) {}
+  let D = null;
+  function line(...parts) { const d = el('div', 'meta'); parts.forEach((p) => d.append(p)); return d; }
+  const b = (t) => el('b', null, t);
+  function card(title, big, sub, lines, thin) {
+    const c = el('div', 'card item ' + (thin ? 'c-orange' : 'c-green'));
+    const right = el('div', 'right'); right.append(el('div', 'big', '+' + short(big)), el('span', 'pill g', sub));
+    c.append(el('div', 'name', title), right, ...lines);
+    if (thin) { const f = el('div', 'flags'); f.append(el('span', 'pill a', '⚠ ' + thin)); c.append(f); }
+    return c;
+  }
+  function render() {
+    if (!D) return;
+    const upd = new Date(D.updated_utc), mins = Math.round((Date.now() - upd) / 60000);
+    $('updated').textContent = 'Updated ' + upd.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' }) + ' UK';
+    $('age').textContent = mins <= 0 ? 'now' : mins + 'm ago';
+    $('age').className = 'pill ' + (mins <= 15 ? 'g' : mins <= 30 ? 'a' : 'r');
+    $('tabs').replaceChildren(...Object.entries(TABS).map(([k, [t]]) => { const x = el('button', 'chip', t); x.setAttribute('aria-pressed', k === tab); x.onclick = () => { tab = k; try { localStorage.setItem('ges_maker_tab', k); } catch (e) {} render(); }; return x; }));
+    $('tabnote').textContent = TABS[tab][1];
+    const L = D[tab] || [];
+    if (!L.length) { $('list').replaceChildren(el('div', 'empty', 'Nothing profitable right now.')); return; }
+    $('list').replaceChildren(...L.slice(0, 30).map((r) => {
+      if (tab === 'alch') return card(r.name, r.gp_h, '/hour',
+        [line('Buy ', b(full(r.buy)), ' → alch ', b(full(r.alch)), ' − rune ', b(full(D.nature_rune))),
+         line(el('span', 'up', '+' + full(r.each) + ' each'), ' · ', b(full(r.per_h)), ' casts/h · limit ', b(full(r.limit)) , '/4h')],
+        r.vol_h < 20 ? 'Thin market – you may not get the full limit' : '');
+      if (tab === 'decant') return card(r.name, r.gp_4h, 'per 4h',
+        [line('Buy ', b('(' + r.buy_dose + ') @ ' + full(r.buy)), ' → sell ', b('(' + r.sell_dose + ') @ ' + full(r.sell))),
+         line(el('span', 'up', '+' + r.per_dose + ' per dose'), ' · ', el('span', 'up', '+' + full(r.per_buy) + ' per potion bought')),
+         line('Buy ', b(full(r.limit)), ' → sell ', b(full(r.sells_4h)), ' · cost ', b(short(r.capital)))],
+        r.sell_vol_h < r.sells_4h / 4 ? 'Selling ' + full(r.sells_4h) + ' could take a while (' + full(r.sell_vol_h) + ' trade/h)' : '');
+      if (tab === 'clean') return card(r.name, r.gp_h, '/hour',
+        [line('Buy ', b(full(r.buy)), ' → sell ', b(full(r.sell)), ' · ', el('span', 'up', '+' + full(r.each) + ' each')),
+         line(b(full(r.per_h)), '/h (limit ', b(full(r.limit)), '/4h) · clean trades ', b(short(r.out_vol_h) + '/h'))],
+        r.out_vol_h < 200 ? 'Thin market for clean herbs' : '');
+      return card(r.name, r.gp_h, '/hour',
+        [line('Herb ', b(full(r.buy)), ' + vial ', b(full(r.vial)), ' → sell ', b(full(r.sell))),
+         line(el('span', 'up', '+' + full(r.each) + ' each'), ' · ', b(full(r.per_h)), '/h · unf trades ', b(short(r.out_vol_h) + '/h'))],
+        r.out_vol_h < 200 ? 'Thin market for this unf potion' : '');
+    }));
+  }
+  async function load() {
+    try { const r = await fetch('data/makers.json?t=' + Date.now(), { cache: 'no-store' }); D = await r.json(); $('warnings').replaceChildren(); render(); }
+    catch (e) { $('warnings').replaceChildren(el('div', 'warn', '⚠ Prices not ready yet – the next scan creates them.')); }
+  }
+  load(); setInterval(load, 60000);
+})();
+</script>
+</body>
+</html>

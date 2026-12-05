@@ -99,6 +99,10 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom));z-index:12;background:#0b0f17;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:600;font-size:14px;max-width:90vw}
 .toast.ok{border-color:var(--green)} .toast.bad{border-color:var(--red)}
 @media (max-width:400px){.top .logo{display:none}.top h1{overflow:hidden;text-overflow:ellipsis}}
+.tabs-nav{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;padding-bottom:2px;scrollbar-width:none}
+.tabs-nav::-webkit-scrollbar{display:none}
+.tabs-nav a{flex:none;text-decoration:none;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.tabs-nav a.on{color:var(--bg);background:var(--gold);border-color:var(--gold)}
 </style>
 <style>
 .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
@@ -120,9 +124,8 @@ h2 .n{color:var(--muted);font-weight:500;font-size:13px}
       <div class="sub" id="updated">Loading…</div>
     </div>
     <span class="pill m" id="age">–</span>
-    <a class="navbtn" href="perf.html" aria-label="Performance" style="min-width:40px">📊</a>
-    <a class="navbtn" href="./">← GE</a>
   </div>
+  <nav class="tabs-nav"><a href="./">📈 Flips</a><a href="perf.html">📊 Performance</a><a href="makers.html">⚗️ Money makers</a><a href="herbs.html" class="on">🌿 Herb runs</a></nav>
   <div id="warnings"></div>
 
   <h2>🏆 Best seed right now</h2>
