@@ -53,6 +53,61 @@
       "note": "Blue Moon spear - morning sell 5 Dec",
       "cost": 300500,
       "updated": "2026-12-05T08:05:00Z"
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "side": "BUY",
+      "qty": 50,
+      "price": 263000,
+      "target": 273000,
+      "stop": 252480,
+      "opened": "2026-12-05T11:55:00Z",
+      "note": "Toktz-ket-xil - midday pick 5 Dec"
+    },
+    {
+      "id": 22975,
+      "name": "Brimstone ring",
+      "side": "BUY",
+      "qty": 16,
+      "price": 1325000,
+      "target": 1372000,
+      "stop": 1272000,
+      "opened": "2026-12-05T11:55:00Z",
+      "note": "Brimstone ring - midday pick 5 Dec"
+    },
+    {
+      "id": 4738,
+      "name": "Karil's leatherskirt",
+      "side": "BUY",
+      "qty": 30,
+      "price": 325000,
+      "target": 340000,
+      "stop": 312000,
+      "opened": "2026-12-05T11:55:00Z",
+      "note": "Karil's leatherskirt - midday pick 5 Dec"
+    },
+    {
+      "id": 23389,
+      "name": "Spiked manacles",
+      "side": "BUY",
+      "qty": 16,
+      "price": 362500,
+      "target": 384000,
+      "stop": 348000,
+      "opened": "2026-12-05T11:55:00Z",
+      "note": "Spiked manacles - midday pick 5 Dec"
+    },
+    {
+      "id": 20520,
+      "name": "Elder chaos robe",
+      "side": "BUY",
+      "qty": 8,
+      "price": 208000,
+      "target": 230000,
+      "stop": 199680,
+      "opened": "2026-12-05T11:55:00Z",
+      "note": "Elder chaos robe - midday pick 5 Dec"
     }
   ],
   "topN": 100,
