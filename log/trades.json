@@ -329,6 +329,43 @@
       "qty": 24,
       "price": 912000,
       "cost": 883000
+    },
+    {
+      "ts": "2026-12-04T21:00:00Z",
+      "status": "SOLD",
+      "id": 30321,
+      "name": "Zombie helmet",
+      "qty": 16,
+      "price": 260000,
+      "cost": 225500
+    },
+    {
+      "ts": "2026-12-05T08:05:00Z",
+      "status": "SOLD",
+      "id": 30321,
+      "name": "Zombie helmet",
+      "qty": 4,
+      "price": 248000,
+      "cost": 225500
+    },
+    {
+      "ts": "2026-12-05T08:05:00Z",
+      "status": "SOLD",
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 50,
+      "price": 272000,
+      "cost": 263000
+    },
+    {
+      "ts": "2026-12-05T08:05:00Z",
+      "status": "CANCEL",
+      "id": 21733,
+      "name": "Guardian boots",
+      "qty": 8,
+      "price": 1177000,
+      "cost": null,
+      "note": "price jumped +15%"
     }
   ],
   "closed": [
@@ -560,6 +597,42 @@
       "roi": 0.0122,
       "closed": "2026-12-04T21:12:00Z",
       "opened": "2026-12-03T21:55:00Z"
+    },
+    {
+      "id": 30321,
+      "name": "Zombie helmet",
+      "qty": 16,
+      "buy": 225500,
+      "sell": 260000,
+      "tax": 83200,
+      "net": 468800,
+      "roi": 0.1299,
+      "closed": "2026-12-04T21:00:00Z",
+      "opened": null
+    },
+    {
+      "id": 30321,
+      "name": "Zombie helmet",
+      "qty": 4,
+      "buy": 225500,
+      "sell": 248000,
+      "tax": 19840,
+      "net": 70160,
+      "roi": 0.0778,
+      "closed": "2026-12-05T08:05:00Z",
+      "opened": null
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 50,
+      "buy": 263000,
+      "sell": 272000,
+      "tax": 272000,
+      "net": 178000,
+      "roi": 0.0135,
+      "closed": "2026-12-05T08:05:00Z",
+      "opened": null
     }
   ]
 }
