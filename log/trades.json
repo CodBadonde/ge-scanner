@@ -366,6 +366,66 @@
       "price": 1177000,
       "cost": null,
       "note": "price jumped +15%"
+    },
+    {
+      "ts": "2026-12-05T10:40:00Z",
+      "status": "SOLD",
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 6,
+      "price": 935000,
+      "cost": 887000,
+      "note": "from GE History screenshots; close time approx"
+    },
+    {
+      "ts": "2026-12-05T10:40:00Z",
+      "status": "SOLD",
+      "id": 28991,
+      "name": "Atlatl dart",
+      "qty": 11000,
+      "price": 173,
+      "cost": 169,
+      "note": "from GE History screenshots; close time approx"
+    },
+    {
+      "ts": "2026-12-05T10:40:00Z",
+      "status": "SOLD",
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 4,
+      "price": 924000,
+      "cost": 887000,
+      "note": "from GE History screenshots; close time approx"
+    },
+    {
+      "ts": "2026-12-05T10:40:00Z",
+      "status": "SOLD",
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 7,
+      "price": 914000,
+      "cost": 887000,
+      "note": "from GE History screenshots; close time approx"
+    },
+    {
+      "ts": "2026-12-05T10:40:00Z",
+      "status": "SOLD",
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 8,
+      "price": 399000,
+      "cost": 394000,
+      "note": "from GE History screenshots; close time approx"
+    },
+    {
+      "ts": "2026-12-05T10:40:00Z",
+      "status": "CANCELLED",
+      "id": 9143,
+      "name": "Adamant bolts",
+      "qty": 9000,
+      "price": 95,
+      "cost": null,
+      "note": "CHO: never placed"
     }
   ],
   "closed": [
@@ -442,6 +502,18 @@
       "opened": "2026-12-02T18:06:55.049Z"
     },
     {
+      "id": 11920,
+      "name": "Dragon pickaxe",
+      "qty": 7,
+      "buy": 634000,
+      "sell": 644000,
+      "tax": 90160,
+      "net": -20160,
+      "roi": -0.0045,
+      "closed": "2026-12-03T07:00:00Z",
+      "opened": null
+    },
+    {
       "id": 4675,
       "name": "Ancient staff",
       "qty": 70,
@@ -466,18 +538,6 @@
       "opened": null
     },
     {
-      "id": 11920,
-      "name": "Dragon pickaxe",
-      "qty": 7,
-      "buy": 634000,
-      "sell": 644000,
-      "tax": 90160,
-      "net": -20160,
-      "roi": -0.0045,
-      "closed": "2026-12-03T07:00:00Z",
-      "opened": null
-    },
-    {
       "id": 21301,
       "name": "Obsidian platebody",
       "qty": 3,
@@ -488,6 +548,19 @@
       "roi": 0.0772,
       "closed": "2026-12-03T11:41:00Z",
       "opened": "2026-12-02T19:20:00Z"
+    },
+    {
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 6,
+      "buy": 887000,
+      "sell": 935000,
+      "tax": 112200,
+      "net": 175800,
+      "roi": 0.033,
+      "closed": "2026-12-03T17:00:00Z",
+      "opened": null,
+      "note": "from GE History; time approx"
     },
     {
       "id": 31081,
@@ -550,6 +623,58 @@
       "opened": "2026-12-03T09:25:00Z"
     },
     {
+      "id": 28991,
+      "name": "Atlatl dart",
+      "qty": 11000,
+      "buy": 169,
+      "sell": 173,
+      "tax": 33000,
+      "net": 11000,
+      "roi": 0.0059,
+      "closed": "2026-12-03T20:30:00Z",
+      "opened": null,
+      "note": "from GE History; time approx"
+    },
+    {
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 4,
+      "buy": 887000,
+      "sell": 924000,
+      "tax": 73920,
+      "net": 74080,
+      "roi": 0.0209,
+      "closed": "2026-12-03T21:00:00Z",
+      "opened": null,
+      "note": "from GE History; time approx"
+    },
+    {
+      "id": 21301,
+      "name": "Obsidian platebody",
+      "qty": 7,
+      "buy": 887000,
+      "sell": 914000,
+      "tax": 127960,
+      "net": 61040,
+      "roi": 0.0098,
+      "closed": "2026-12-04T03:00:00Z",
+      "opened": null,
+      "note": "from GE History; time approx"
+    },
+    {
+      "id": 23389,
+      "name": "Spiked manacles",
+      "qty": 8,
+      "buy": 394000,
+      "sell": 399000,
+      "tax": 63840,
+      "net": -23840,
+      "roi": -0.0076,
+      "closed": "2026-12-04T05:00:00Z",
+      "opened": null,
+      "note": "from GE History; time approx"
+    },
+    {
       "id": 31081,
       "name": "Antler guard",
       "qty": 40,
@@ -587,18 +712,6 @@
       "opened": "2026-12-03T21:55:00Z"
     },
     {
-      "id": 12831,
-      "name": "Blessed spirit shield",
-      "qty": 24,
-      "buy": 883000,
-      "sell": 912000,
-      "tax": 437760,
-      "net": 258240,
-      "roi": 0.0122,
-      "closed": "2026-12-04T21:12:00Z",
-      "opened": "2026-12-03T21:55:00Z"
-    },
-    {
       "id": 30321,
       "name": "Zombie helmet",
       "qty": 16,
@@ -609,6 +722,18 @@
       "roi": 0.1299,
       "closed": "2026-12-04T21:00:00Z",
       "opened": null
+    },
+    {
+      "id": 12831,
+      "name": "Blessed spirit shield",
+      "qty": 24,
+      "buy": 883000,
+      "sell": 912000,
+      "tax": 437760,
+      "net": 258240,
+      "roi": 0.0122,
+      "closed": "2026-12-04T21:12:00Z",
+      "opened": "2026-12-03T21:55:00Z"
     },
     {
       "id": 30321,
