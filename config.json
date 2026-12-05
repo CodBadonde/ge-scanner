@@ -20,13 +20,13 @@
       "name": "Black mask",
       "side": "SELL",
       "qty": 9,
-      "price": 1075000,
-      "target": 1075000,
+      "price": 1062000,
+      "target": 1062000,
       "stop": 1001280,
       "opened": "2026-12-04T08:05:00Z",
-      "note": "Black mask - morning sell 5 Dec (qty est; cancel rest)",
+      "note": "Black mask - buyers slipped to ~1.05M; exit near break-even",
       "cost": 1043000,
-      "updated": "2026-12-05T08:05:00Z"
+      "updated": "2026-12-05T15:02:00Z"
     },
     {
       "id": 31081,
@@ -79,13 +79,15 @@
     {
       "id": 4738,
       "name": "Karil's leatherskirt",
-      "side": "BUY",
-      "qty": 30,
-      "price": 325000,
-      "target": 340000,
+      "side": "SELL",
+      "qty": 2,
+      "price": 349000,
+      "target": 349000,
       "stop": 312000,
       "opened": "2026-12-05T11:55:00Z",
-      "note": "Karil's leatherskirt - midday pick 5 Dec"
+      "note": "Karil's skirt - sellers jumped +5% above bid; cancel rest, sell ~2 bought (qty est)",
+      "cost": 325000,
+      "updated": "2026-12-05T15:02:00Z"
     },
     {
       "id": 23389,
@@ -101,13 +103,15 @@
     {
       "id": 20520,
       "name": "Elder chaos robe",
-      "side": "BUY",
-      "qty": 8,
-      "price": 208000,
-      "target": 230000,
+      "side": "SELL",
+      "qty": 2,
+      "price": 235000,
+      "target": 235000,
       "stop": 199680,
       "opened": "2026-12-05T11:55:00Z",
-      "note": "Elder chaos robe - midday pick 5 Dec"
+      "note": "Elder chaos robe - sellers 4% above bid; cancel rest, sell ~2 bought (qty est)",
+      "cost": 208000,
+      "updated": "2026-12-05T15:02:00Z"
     }
   ],
   "topN": 100,
