@@ -16,19 +16,6 @@
   "coreStopPct": 0.04,
   "positions": [
     {
-      "id": 8921,
-      "name": "Black mask",
-      "side": "SELL",
-      "qty": 9,
-      "price": 1045000,
-      "target": 1045000,
-      "stop": 1001280,
-      "opened": "2026-12-04T08:05:00Z",
-      "note": "Black mask - hold 1.045M; sell at market if buyers < 1.0M (stop)",
-      "cost": 1043000,
-      "updated": "2026-12-06T09:05:00Z"
-    },
-    {
       "id": 30066,
       "name": "Tome of Earth (empty)",
       "side": "BUY",
