@@ -1,17 +1,17 @@
 # GE Scanner – top candidates
 
-**Updated:** 2026-12-06 03:30 UK time
-**Data:** newest trade 03:29 · volume window ends 03:30 (5m×12) · **226** items passed filters
+**Updated:** 2026-12-06 03:31 UK time
+**Data:** newest trade 03:29 · volume window ends 03:30 (5m×12) · **225** items passed filters
 
 ## Your positions (live)
 
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
-| Black mask | SELL 9 @ 1,050,000 | 1,035,291 (4m) | 986,393 (12m) | 1,028,958 / 993,308 | Above market: buyers 1.4% below your sell · break-even 1,064,286 · ⚠️ BELOW break-even (deliberate exit?) |
+| Black mask | SELL 9 @ 1,050,000 | 1,035,291 (5m) | 986,393 (12m) | 1,028,958 / 993,308 | Above market: buyers 1.4% below your sell · break-even 1,064,286 · ⚠️ BELOW break-even (deliberate exit?) |
 | Toktz-ket-xil | SELL 50 @ 271,000 | 266,558 (4m) | 255,356 (9m) | 266,131 / 255,914 | Above market: buyers 1.6% below your sell · break-even 268,367 |
 | Brimstone ring | SELL 16 @ 1,362,000 | 1,336,577 (3m) | 1,311,916 (7m) | 1,344,126 / 1,298,977 | Above market: buyers 1.9% below your sell · break-even 1,352,041 |
-| Justiciar chestguard | SELL 1 @ 9,150,000 | 9,656,000 (5m) | 9,500,000 (5m) | 9,727,997 / 9,421,594 | Filling: buyers at/above your price · break-even 8,772,449 |
-| Tome of Earth (empty) | BUY 15 @ 700,000 | 735,799 (1m) | 700,000 (17m) | 724,230 / 701,898 | Filling: sellers at/below your price |
+| Justiciar chestguard | SELL 1 @ 9,150,000 | 9,656,000 (6m) | 9,500,000 (6m) | 9,727,997 / 9,421,594 | Filling: buyers at/above your price · break-even 8,772,449 |
+| Tome of Earth (empty) | BUY 15 @ 700,000 | 735,799 (2m) | 700,000 (17m) | 724,230 / 701,898 | Filling: sellers at/below your price |
 | Sunfire fanatic cuirass | BUY 10 @ 1,455,000 | 1,415,243 (8m) | 1,415,345 (8m) | 1,480,302 / 1,454,557 | Filling: sellers at/below your price |
 | Elder chaos hood | BUY 16 @ 232,000 | 253,648 (3m) | 225,440 (3m) | 253,283 / 230,512 | Filling: sellers at/below your price |
 
