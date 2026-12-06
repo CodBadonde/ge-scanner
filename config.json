@@ -18,13 +18,15 @@
     {
       "id": 30066,
       "name": "Tome of Earth (empty)",
-      "side": "BUY",
-      "qty": 15,
-      "price": 700000,
-      "target": 745000,
+      "side": "SELL",
+      "qty": 11,
+      "price": 765000,
+      "target": 765000,
       "stop": 672000,
       "opened": "2026-12-05T22:00:00Z",
-      "note": "Tome of Earth (empty) - bedtime pick 5 Dec"
+      "note": "Tome of Earth - ~11 bought (qty est); cancel rest (sellers +3.8%); sell 765k",
+      "cost": 700000,
+      "updated": "2026-12-06T18:55:00Z"
     },
     {
       "id": 31081,
@@ -40,13 +42,15 @@
     {
       "id": 28810,
       "name": "Zombie axe",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 12,
-      "price": 1104000,
-      "target": 1150000,
+      "price": 1145000,
+      "target": 1145000,
       "stop": 1059840,
       "opened": "2026-12-06T09:10:00Z",
-      "note": "Zombie axe - morning pick 6 Dec"
+      "note": "Zombie axe - 12 bought; sell 1.145M",
+      "cost": 1104000,
+      "updated": "2026-12-06T18:55:00Z"
     },
     {
       "id": 9244,
@@ -58,6 +62,50 @@
       "updated": "2026-12-06T15:19:59.365Z",
       "note": "Dragonstone bolts (e) - buy set from phone",
       "opened": "2026-12-06T15:19:59.365Z"
+    },
+    {
+      "id": 3140,
+      "name": "Dragon chainbody",
+      "side": "BUY",
+      "qty": 70,
+      "price": 150000,
+      "target": 160000,
+      "stop": 144000,
+      "opened": "2026-12-06T18:55:00Z",
+      "note": "Dragon chainbody - evening pick 6 Dec"
+    },
+    {
+      "id": 28933,
+      "name": "Sunfire fanatic helm",
+      "side": "BUY",
+      "qty": 12,
+      "price": 880000,
+      "target": 922000,
+      "stop": 844800,
+      "opened": "2026-12-06T18:55:00Z",
+      "note": "Sunfire fanatic helm - evening pick 6 Dec"
+    },
+    {
+      "id": 19481,
+      "name": "Heavy ballista",
+      "side": "BUY",
+      "qty": 16,
+      "price": 885000,
+      "target": 915000,
+      "stop": 849600,
+      "opened": "2026-12-06T18:55:00Z",
+      "note": "Heavy ballista - evening pick 6 Dec"
+    },
+    {
+      "id": 4720,
+      "name": "Dharok's platebody",
+      "side": "BUY",
+      "qty": 15,
+      "price": 688000,
+      "target": 714000,
+      "stop": 660480,
+      "opened": "2026-12-06T18:55:00Z",
+      "note": "Dharok's platebody - evening pick 6 Dec"
     }
   ],
   "topN": 100,
