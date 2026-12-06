@@ -539,6 +539,15 @@
       "price": 9150000,
       "cost": 8597000,
       "note": "complete in 09:02 screenshot; qty 1 per CHO screenshots; time approx"
+    },
+    {
+      "ts": "2026-12-06T12:03:16.871Z",
+      "status": "SOLD",
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 19,
+      "price": 269000,
+      "cost": 263000
     }
   ],
   "closed": [
@@ -982,6 +991,18 @@
       "closed": "2026-12-06T01:00:00Z",
       "opened": null,
       "note": "complete in 09:02 screenshot; qty 1 per CHO screenshots; time approx"
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 19,
+      "buy": 263000,
+      "sell": 269000,
+      "tax": 102220,
+      "net": 11780,
+      "roi": 0.0023574144486692016,
+      "closed": "2026-12-06T12:03:16.871Z",
+      "opened": "2026-12-05T11:55:00Z"
     }
   ]
 }
