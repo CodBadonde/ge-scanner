@@ -594,6 +594,15 @@
       "price": 310,
       "cost": null,
       "note": "CHO cancelled"
+    },
+    {
+      "ts": "2026-12-06T21:21:34.699Z",
+      "status": "SOLD",
+      "id": 30066,
+      "name": "Tome of Earth (empty)",
+      "qty": 11,
+      "price": 765000,
+      "cost": 700000
     }
   ],
   "closed": [
@@ -1084,6 +1093,18 @@
       "net": 82560,
       "roi": 0.02224137931034483,
       "closed": "2026-12-06T15:10:21.595Z",
+      "opened": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": 30066,
+      "name": "Tome of Earth (empty)",
+      "qty": 11,
+      "buy": 700000,
+      "sell": 765000,
+      "tax": 168300,
+      "net": 546700,
+      "roi": 0.071,
+      "closed": "2026-12-06T21:21:34.699Z",
       "opened": "2026-12-05T22:00:00Z"
     }
   ]
