@@ -509,6 +509,36 @@
       "price": 375282,
       "cost": 362500,
       "note": "complete in CHO screenshot 21:57"
+    },
+    {
+      "ts": "2026-12-05T21:00:00Z",
+      "status": "SOLD",
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 31,
+      "price": 273000,
+      "cost": 263000,
+      "note": "31 of 50 sold at 273k before relist; time approx"
+    },
+    {
+      "ts": "2026-12-06T02:00:00Z",
+      "status": "SOLD",
+      "id": 22975,
+      "name": "Brimstone ring",
+      "qty": 16,
+      "price": 1362000,
+      "cost": 1325000,
+      "note": "complete in 09:02 screenshot; time approx"
+    },
+    {
+      "ts": "2026-12-06T01:00:00Z",
+      "status": "SOLD",
+      "id": 22327,
+      "name": "Justiciar chestguard",
+      "qty": 1,
+      "price": 9150000,
+      "cost": 8597000,
+      "note": "complete in 09:02 screenshot; qty 1 per CHO screenshots; time approx"
     }
   ],
   "closed": [
@@ -913,6 +943,45 @@
       "roi": 0.0146,
       "closed": "2026-12-05T22:00:00Z",
       "opened": null
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 31,
+      "buy": 263000,
+      "sell": 273000,
+      "tax": 169260,
+      "net": 140740,
+      "roi": 0.0173,
+      "closed": "2026-12-05T21:00:00Z",
+      "opened": null,
+      "note": "31 of 50 sold at 273k before relist; time approx"
+    },
+    {
+      "id": 22975,
+      "name": "Brimstone ring",
+      "qty": 16,
+      "buy": 1325000,
+      "sell": 1362000,
+      "tax": 435840,
+      "net": 156160,
+      "roi": 0.0074,
+      "closed": "2026-12-06T02:00:00Z",
+      "opened": null,
+      "note": "complete in 09:02 screenshot; time approx"
+    },
+    {
+      "id": 22327,
+      "name": "Justiciar chestguard",
+      "qty": 1,
+      "buy": 8597000,
+      "sell": 9150000,
+      "tax": 183000,
+      "net": 370000,
+      "roi": 0.043,
+      "closed": "2026-12-06T01:00:00Z",
+      "opened": null,
+      "note": "complete in 09:02 screenshot; qty 1 per CHO screenshots; time approx"
     }
   ]
 }

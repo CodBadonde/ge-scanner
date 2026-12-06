@@ -20,52 +20,26 @@
       "name": "Black mask",
       "side": "SELL",
       "qty": 9,
-      "price": 1050000,
-      "target": 1050000,
+      "price": 1045000,
+      "target": 1045000,
       "stop": 1001280,
       "opened": "2026-12-04T08:05:00Z",
-      "note": "Black mask - evening drop; overnight exit 1.05M (~-100k)",
+      "note": "Black mask - hold 1.045M; sell at market if buyers < 1.0M (stop)",
       "cost": 1043000,
-      "updated": "2026-12-05T22:00:00Z"
+      "updated": "2026-12-06T09:05:00Z"
     },
     {
       "id": 6524,
       "name": "Toktz-ket-xil",
       "side": "SELL",
-      "qty": 50,
-      "price": 271000,
-      "target": 271000,
+      "qty": 19,
+      "price": 269000,
+      "target": 269000,
       "stop": 252480,
       "opened": "2026-12-05T11:55:00Z",
-      "note": "Toktz-ket-xil - rest repriced 271k",
+      "note": "Toktz-ket-xil - 19 left, 269k",
       "cost": 263000,
-      "updated": "2026-12-05T22:00:00Z"
-    },
-    {
-      "id": 22975,
-      "name": "Brimstone ring",
-      "side": "SELL",
-      "qty": 16,
-      "price": 1362000,
-      "target": 1362000,
-      "stop": 1272000,
-      "opened": "2026-12-05T11:55:00Z",
-      "note": "Brimstone ring - 16 bought; sell 1.362M",
-      "cost": 1325000,
-      "updated": "2026-12-05T22:00:00Z"
-    },
-    {
-      "id": 22327,
-      "name": "Justiciar chestguard",
-      "side": "SELL",
-      "qty": 1,
-      "price": 9150000,
-      "target": 9150000,
-      "updated": "2026-12-05T22:00:00Z",
-      "note": "Justiciar chestguard - cancel rest (sellers ran +6%); sell the ~1 bought (qty est)",
-      "opened": "2026-12-05T15:49:13.057Z",
-      "cost": 8597000,
-      "stop": 8250000
+      "updated": "2026-12-06T09:05:00Z"
     },
     {
       "id": 30066,
@@ -81,24 +55,28 @@
     {
       "id": 28936,
       "name": "Sunfire fanatic cuirass",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 10,
-      "price": 1455000,
-      "target": 1520000,
+      "price": 1515000,
+      "target": 1515000,
       "stop": 1396800,
       "opened": "2026-12-05T22:00:00Z",
-      "note": "Sunfire fanatic cuirass - bedtime pick 5 Dec"
+      "note": "Sunfire cuirass - 10 bought; sell 1.515M",
+      "cost": 1455000,
+      "updated": "2026-12-06T09:05:00Z"
     },
     {
       "id": 20595,
       "name": "Elder chaos hood",
-      "side": "BUY",
+      "side": "SELL",
       "qty": 16,
-      "price": 232000,
-      "target": 252000,
+      "price": 242000,
+      "target": 242000,
       "stop": 222720,
       "opened": "2026-12-05T22:00:00Z",
-      "note": "Elder chaos hood - bedtime pick 5 Dec"
+      "note": "Elder chaos hood - 16 bought; sell 242k (thin)",
+      "cost": 232000,
+      "updated": "2026-12-06T09:05:00Z"
     }
   ],
   "topN": 100,
