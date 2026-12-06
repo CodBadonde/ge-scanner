@@ -29,19 +29,6 @@
       "updated": "2026-12-06T09:05:00Z"
     },
     {
-      "id": 6524,
-      "name": "Toktz-ket-xil",
-      "side": "SELL",
-      "qty": 19,
-      "price": 269000,
-      "target": 269000,
-      "stop": 252480,
-      "opened": "2026-12-05T11:55:00Z",
-      "note": "Toktz-ket-xil - 19 left, 269k",
-      "cost": 263000,
-      "updated": "2026-12-06T09:05:00Z"
-    },
-    {
       "id": 30066,
       "name": "Tome of Earth (empty)",
       "side": "BUY",
