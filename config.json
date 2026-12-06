@@ -27,19 +27,6 @@
       "note": "Tome of Earth (empty) - bedtime pick 5 Dec"
     },
     {
-      "id": 20595,
-      "name": "Elder chaos hood",
-      "side": "SELL",
-      "qty": 16,
-      "price": 242000,
-      "target": 242000,
-      "stop": 222720,
-      "opened": "2026-12-05T22:00:00Z",
-      "note": "Elder chaos hood - 16 bought; sell 242k (thin)",
-      "cost": 232000,
-      "updated": "2026-12-06T09:05:00Z"
-    },
-    {
       "id": 31081,
       "name": "Antler guard",
       "side": "BUY",
