@@ -575,6 +575,15 @@
       "qty": 16,
       "price": 242000,
       "cost": 232000
+    },
+    {
+      "ts": "2026-12-06T15:19:59.365Z",
+      "status": "BUY",
+      "id": 9244,
+      "name": "Dragonstone bolts (e)",
+      "qty": 11000,
+      "price": 310,
+      "cost": null
     }
   ],
   "closed": [
