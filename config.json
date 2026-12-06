@@ -77,6 +77,28 @@
       "note": "Elder chaos hood - 16 bought; sell 242k (thin)",
       "cost": 232000,
       "updated": "2026-12-06T09:05:00Z"
+    },
+    {
+      "id": 31081,
+      "name": "Antler guard",
+      "side": "BUY",
+      "qty": 48,
+      "price": 277000,
+      "target": 290000,
+      "stop": 265920,
+      "opened": "2026-12-06T09:10:00Z",
+      "note": "Antler guard - morning pick 6 Dec"
+    },
+    {
+      "id": 28810,
+      "name": "Zombie axe",
+      "side": "BUY",
+      "qty": 12,
+      "price": 1104000,
+      "target": 1150000,
+      "stop": 1059840,
+      "opened": "2026-12-06T09:10:00Z",
+      "note": "Zombie axe - morning pick 6 Dec"
     }
   ],
   "topN": 100,
