@@ -584,6 +584,16 @@
       "qty": 11000,
       "price": 310,
       "cost": null
+    },
+    {
+      "ts": "2026-12-06T18:52:00Z",
+      "status": "CANCEL",
+      "id": 9244,
+      "name": "Dragonstone bolts (e)",
+      "qty": 11000,
+      "price": 310,
+      "cost": null,
+      "note": "CHO cancelled"
     }
   ],
   "closed": [
