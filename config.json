@@ -16,19 +16,6 @@
   "coreStopPct": 0.04,
   "positions": [
     {
-      "id": 30066,
-      "name": "Tome of Earth (empty)",
-      "side": "SELL",
-      "qty": 11,
-      "price": 765000,
-      "target": 765000,
-      "stop": 672000,
-      "opened": "2026-12-05T22:00:00Z",
-      "note": "Tome of Earth - ~11 bought (qty est); cancel rest (sellers +3.8%); sell 765k",
-      "cost": 700000,
-      "updated": "2026-12-06T18:55:00Z"
-    },
-    {
       "id": 31081,
       "name": "Antler guard",
       "side": "BUY",
