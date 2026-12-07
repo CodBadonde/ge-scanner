@@ -603,6 +603,16 @@
       "qty": 11,
       "price": 765000,
       "cost": 700000
+    },
+    {
+      "ts": "2026-12-07T09:42:00Z",
+      "status": "CANCEL",
+      "id": 3140,
+      "name": "Dragon chainbody",
+      "qty": 70,
+      "price": 150000,
+      "cost": null,
+      "note": "sellers jumped +8% above bid (L14)"
     }
   ],
   "closed": [
