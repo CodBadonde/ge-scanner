@@ -7,13 +7,13 @@
 
 | Item | Your offer | Buyers paying (age) | Sellers taking (age) | 1h avg buy / sell | Status |
 |---|---|---|---|---|---|
-| Antler guard | BUY 48 @ 277,000 | 294,960 (2m) | 277,624 (23m) | 292,072 / 278,216 | Waiting: sellers 0.2% above your buy |
-| Zombie axe | SELL 12 @ 1,100,000 | 933,979 (5m) | 968,789 (3m) | 1,015,492 / 944,922 | Above market: buyers 15.1% below your sell · break-even 1,126,531 · ⚠️ BELOW break-even (deliberate exit?) |
+| Antler guard | BUY 48 @ 277,000 | 294,960 (2m) | 277,624 (24m) | 292,072 / 278,216 | Waiting: sellers 0.2% above your buy |
+| Zombie axe | SELL 12 @ 1,100,000 | 933,979 (5m) | 968,789 (4m) | 1,015,492 / 944,922 | Above market: buyers 15.1% below your sell · break-even 1,126,531 · ⚠️ BELOW break-even (deliberate exit?) |
 | Sunfire fanatic helm | SELL 12 @ 905,000 | 880,179 (4m) | 846,874 (2m) | 885,519 / 847,156 | Above market: buyers 2.7% below your sell · break-even 897,959 |
-| Dharok's platebody | SELL 15 @ 705,000 | 705,000 (24m) | 699,600 (1m) | 705,000 / 699,599 | Filling: buyers at/above your price · break-even 702,041 |
-| Dragonfruit sapling | BUY 100 @ 133,500 | 139,198 (8m) | 133,500 (34m) | 139,198 / 133,500 | Filling: sellers at/below your price |
+| Dharok's platebody | SELL 15 @ 705,000 | 705,000 (24m) | 699,600 (2m) | 705,000 / 699,599 | Filling: buyers at/above your price · break-even 702,041 |
+| Dragonfruit sapling | BUY 100 @ 133,500 | 139,198 (9m) | 133,500 (34m) | 139,198 / 133,500 | Filling: sellers at/below your price |
 | Toktz-ket-xil | BUY 50 @ 241,000 | 250,216 (2m) | 241,000 (4m) | 253,178 / 239,593 | Filling: sellers at/below your price |
-| Ardeaglais teleport | BUY 150 @ 32,000 | 35,994 (5m) | 35,176 (6m) | 35,994 / 32,530 | Waiting: sellers 9.9% above your buy |
+| Ardeaglais teleport | BUY 150 @ 32,000 | 35,994 (6m) | 35,176 (7m) | 35,994 / 32,530 | Waiting: sellers 9.9% above your buy |
 
 ## New candidates
 

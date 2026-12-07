@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-07T14:30:41+00:00",
+ "updated_utc": "2026-12-07T14:30:56+00:00",
  "error": null,
  "passed": 182,
  "meta": {
@@ -18,13 +18,13 @@
     "high": 294960,
     "age_hi": 2,
     "low": 277624,
-    "age_lo": 23,
+    "age_lo": 24,
     "avg_hi": 292072,
     "avg_lo": 278216,
     "buys_h": 15,
     "sells_h": 11,
     "hint": "Waiting: sellers 0.2% above your buy",
-    "trend": 0.0061,
+    "trend": 0.0045,
     "fill_h": 21.8
    },
    {
@@ -37,7 +37,7 @@
     "high": 933979,
     "age_hi": 5,
     "low": 968789,
-    "age_lo": 3,
+    "age_lo": 4,
     "avg_hi": 1015492,
     "avg_lo": 944922,
     "buys_h": 21,
@@ -62,7 +62,7 @@
     "buys_h": 3,
     "sells_h": 4,
     "hint": "Above market: buyers 2.7% below your sell \u00b7 break-even 897,959",
-    "trend": -0.0196,
+    "trend": -0.0335,
     "fill_h": 20.0
    },
    {
@@ -75,7 +75,7 @@
     "high": 705000,
     "age_hi": 24,
     "low": 699600,
-    "age_lo": 1,
+    "age_lo": 2,
     "avg_hi": 705000,
     "avg_lo": 699599,
     "buys_h": 5,
@@ -92,7 +92,7 @@
     "qty": 100,
     "cost": 0,
     "high": 139198,
-    "age_hi": 8,
+    "age_hi": 9,
     "low": 133500,
     "age_lo": 34,
     "avg_hi": 139198,
@@ -119,7 +119,7 @@
     "buys_h": 11,
     "sells_h": 21,
     "hint": "Filling: sellers at/below your price",
-    "trend": -0.0252,
+    "trend": -0.0323,
     "fill_h": 11.9
    },
    {
@@ -130,15 +130,15 @@
     "qty": 150,
     "cost": 0,
     "high": 35994,
-    "age_hi": 5,
+    "age_hi": 6,
     "low": 35176,
-    "age_lo": 6,
+    "age_lo": 7,
     "avg_hi": 35994,
     "avg_lo": 32530,
     "buys_h": 34,
     "sells_h": 6,
     "hint": "Waiting: sellers 9.9% above your buy",
-    "trend": 0.0193,
+    "trend": 0.0669,
     "fill_h": 125.0
    }
   ],
@@ -587,7 +587,7 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 2.2,
-   "trend": -0.075
+   "trend": -0.0297
   },
   {
    "expected": 192953,
@@ -604,7 +604,7 @@
    "limit": 8000,
    "sells_h": 8933,
    "buys_h": 9000,
-   "age_lo": 5,
+   "age_lo": 6,
    "age_hi": 12,
    "flags": "OK",
    "fill_h": 4.5,
@@ -646,7 +646,7 @@
    "limit": 2000,
    "sells_h": 5057,
    "buys_h": 7697,
-   "age_lo": 3,
+   "age_lo": 4,
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 2.0,
@@ -671,7 +671,7 @@
    "sells_h": 6538,
    "buys_h": 5018,
    "age_lo": 3,
-   "age_hi": 10,
+   "age_hi": 11,
    "flags": "OK",
    "fill_h": 7.5,
    "trend": 0.0304
@@ -737,7 +737,7 @@
    "sells_h": 9,
    "buys_h": 8,
    "age_lo": 8,
-   "age_hi": 15,
+   "age_hi": 16,
    "flags": "OK",
    "fill_h": 9.4,
    "trend": 0.021
@@ -758,10 +758,10 @@
    "sells_h": 11,
    "buys_h": 5,
    "age_lo": 4,
-   "age_hi": 2,
+   "age_hi": 3,
    "flags": "OK",
    "fill_h": 8.0,
-   "trend": 0.0864
+   "trend": 0.0889
   },
   {
    "expected": 120748,
@@ -782,7 +782,7 @@
    "age_hi": 4,
    "flags": "OK",
    "fill_h": 27.9,
-   "trend": -0.0295,
+   "trend": -0.0301,
    "band_buy": 8391,
    "band_sell": 8769,
    "band_roi": 0.0242
@@ -806,7 +806,7 @@
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 2.4,
-   "trend": -0.0631
+   "trend": -0.0786
   },
   {
    "expected": 109385,
@@ -824,7 +824,7 @@
    "sells_h": 6,
    "buys_h": 24,
    "age_lo": 17,
-   "age_hi": 14,
+   "age_hi": 15,
    "flags": "OK",
    "fill_h": 6.7,
    "trend": -0.0073
@@ -896,10 +896,10 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 11.7,
-   "trend": 0.0141,
-   "band_buy": 4050,
-   "band_sell": 4245,
-   "band_roi": 0.0274
+   "trend": 0.0165,
+   "band_buy": 4061,
+   "band_sell": 4251,
+   "band_roi": 0.0259
   },
   {
    "expected": 90182,
@@ -944,10 +944,10 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 56.9,
-   "trend": 0.1715,
+   "trend": 0.1904,
    "band_buy": 8700,
-   "band_sell": 9347,
-   "band_roi": 0.053
+   "band_sell": 9530,
+   "band_roi": 0.0736
   },
   {
    "expected": 81780,
@@ -1016,7 +1016,7 @@
    "age_hi": 13,
    "flags": "OK",
    "fill_h": 15.0,
-   "trend": -0.0123
+   "trend": -0.0118
   },
   {
    "expected": 68038,
@@ -1037,10 +1037,7 @@
    "age_hi": 8,
    "flags": "OK",
    "fill_h": 15.0,
-   "trend": -0.019,
-   "band_buy": 654393,
-   "band_sell": 715672,
-   "band_roi": 0.0718
+   "trend": 0.1127
   },
   {
    "expected": 66967,
@@ -1057,7 +1054,7 @@
    "limit": 5,
    "sells_h": 6,
    "buys_h": 12,
-   "age_lo": 1,
+   "age_lo": 2,
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 4.2,
@@ -1100,10 +1097,10 @@
    "sells_h": 7,
    "buys_h": 11,
    "age_lo": 5,
-   "age_hi": 5,
+   "age_hi": 6,
    "flags": "OK",
    "fill_h": 50.0,
-   "trend": 0.0319
+   "trend": 0.08
   },
   {
    "expected": 62871,
@@ -1120,7 +1117,7 @@
    "limit": 3000,
    "sells_h": 1526,
    "buys_h": 2643,
-   "age_lo": 7,
+   "age_lo": 8,
    "age_hi": 3,
    "flags": "OK",
    "fill_h": 9.8,
@@ -1193,10 +1190,10 @@
    "sells_h": 5,
    "buys_h": 9,
    "age_lo": 1,
-   "age_hi": 16,
+   "age_hi": 17,
    "flags": "OK",
    "fill_h": 20.0,
-   "trend": 0.0141
+   "trend": 0.0327
   },
   {
    "expected": 54742,
@@ -1259,8 +1256,8 @@
    "age_hi": 3,
    "flags": "OK",
    "fill_h": 20.0,
-   "trend": -0.08,
-   "band_buy": 27000,
+   "trend": -0.0902,
+   "band_buy": 27001,
    "band_sell": 29326,
    "band_roi": 0.0644
   },
@@ -1279,14 +1276,14 @@
    "limit": 11000,
    "sells_h": 2974,
    "buys_h": 1821,
-   "age_lo": 24,
+   "age_lo": 25,
    "age_hi": 5,
    "flags": "OK",
    "fill_h": 30.2,
    "trend": -0.0469,
-   "band_buy": 2683,
+   "band_buy": 2711,
    "band_sell": 2800,
-   "band_roi": 0.0227
+   "band_roi": 0.0122
   },
   {
    "expected": 50600,
@@ -1304,7 +1301,7 @@
    "sells_h": 2895,
    "buys_h": 1828,
    "age_lo": 1,
-   "age_hi": 6,
+   "age_hi": 7,
    "flags": "OK",
    "fill_h": 0.5,
    "trend": -0.0425,
@@ -1327,14 +1324,14 @@
    "limit": 8,
    "sells_h": 32,
    "buys_h": 72,
-   "age_lo": 5,
+   "age_lo": 6,
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 1.2,
-   "trend": 0.0147,
+   "trend": 0.0236,
    "band_buy": 298547,
-   "band_sell": 314846,
-   "band_roi": 0.0335
+   "band_sell": 315500,
+   "band_roi": 0.0356
   },
   {
    "expected": 46800,
@@ -1351,11 +1348,11 @@
    "limit": 250,
    "sells_h": 1110,
    "buys_h": 450,
-   "age_lo": 2,
-   "age_hi": 10,
+   "age_lo": 3,
+   "age_hi": 11,
    "flags": "OK",
    "fill_h": 2.8,
-   "trend": -0.0118
+   "trend": -0.0149
   },
   {
    "expected": 45332,
@@ -1373,10 +1370,13 @@
    "sells_h": 3063,
    "buys_h": 7882,
    "age_lo": 6,
-   "age_hi": 2,
+   "age_hi": 3,
    "flags": "OK",
    "fill_h": 16.3,
-   "trend": 0.0144
+   "trend": 0.0146,
+   "band_buy": 2274,
+   "band_sell": 2385,
+   "band_roi": 0.0281
   },
   {
    "expected": 42641,
@@ -1393,8 +1393,8 @@
    "limit": 2000,
    "sells_h": 326,
    "buys_h": 2280,
-   "age_lo": 2,
-   "age_hi": 2,
+   "age_lo": 3,
+   "age_hi": 3,
    "flags": "OK",
    "fill_h": 30.7,
    "trend": -0.0188,
@@ -1480,7 +1480,7 @@
    "limit": 200,
    "sells_h": 106,
    "buys_h": 72,
-   "age_lo": 2,
+   "age_lo": 3,
    "age_hi": 27,
    "flags": "OK",
    "fill_h": 13.9,
@@ -1501,7 +1501,7 @@
    "limit": 11000,
    "sells_h": 1829,
    "buys_h": 3640,
-   "age_lo": 2,
+   "age_lo": 3,
    "age_hi": 3,
    "flags": "OK",
    "fill_h": 30.1,
@@ -1525,11 +1525,11 @@
    "limit": null,
    "sells_h": 11,
    "buys_h": 15,
-   "age_lo": 23,
+   "age_lo": 24,
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 20.0,
-   "trend": 0.0061,
+   "trend": 0.0045,
    "band_buy": 277504,
    "band_sell": 296000,
    "band_roi": 0.0453
@@ -1574,7 +1574,7 @@
    "sells_h": 20,
    "buys_h": 13,
    "age_lo": 5,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 26.9,
    "trend": -0.0471,
@@ -1601,7 +1601,7 @@
    "age_hi": 8,
    "flags": "OK",
    "fill_h": 43.9,
-   "trend": -0.0202
+   "trend": -0.0191
   },
   {
    "expected": 32170,
@@ -1622,7 +1622,7 @@
    "age_hi": 5,
    "flags": "OK",
    "fill_h": 38.9,
-   "trend": -0.074,
+   "trend": -0.0574,
    "band_buy": 139500,
    "band_sell": 151916,
    "band_roi": 0.0672
@@ -1667,10 +1667,10 @@
    "sells_h": 25,
    "buys_h": 28,
    "age_lo": 6,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 14.0,
-   "trend": 0.0007,
+   "trend": -0.0009,
    "band_buy": 161585,
    "band_sell": 168588,
    "band_roi": 0.0225
@@ -1691,7 +1691,7 @@
    "sells_h": 2551,
    "buys_h": 5002,
    "age_lo": 1,
-   "age_hi": 9,
+   "age_hi": 10,
    "flags": "OK",
    "fill_h": 19.6,
    "trend": 0.0117,
@@ -1736,7 +1736,7 @@
    "sells_h": 67,
    "buys_h": 151,
    "age_lo": 2,
-   "age_hi": 4,
+   "age_hi": 5,
    "flags": "OK",
    "fill_h": 7.5,
    "trend": -0.011,
@@ -1763,7 +1763,7 @@
    "age_hi": 19,
    "flags": "OK",
    "fill_h": 4.5,
-   "trend": 0.0488
+   "trend": 0.0338
   },
   {
    "expected": 27696,
@@ -1781,7 +1781,7 @@
    "sells_h": 17,
    "buys_h": 29,
    "age_lo": 10,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 20.6,
    "trend": -0.0568,
@@ -1825,7 +1825,7 @@
    "limit": 15,
    "sells_h": 6,
    "buys_h": 12,
-   "age_lo": 2,
+   "age_lo": 3,
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 12.5,
@@ -1912,7 +1912,7 @@
    "limit": 600,
    "sells_h": 823,
    "buys_h": 297,
-   "age_lo": 3,
+   "age_lo": 4,
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 10.1,
@@ -1936,8 +1936,8 @@
    "limit": 100,
    "sells_h": 9,
    "buys_h": 23,
-   "age_lo": 16,
-   "age_hi": 4,
+   "age_lo": 17,
+   "age_hi": 5,
    "flags": "OK",
    "fill_h": 55.6,
    "trend": 0.068
@@ -1961,7 +1961,7 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 6.7,
-   "trend": -0.0471
+   "trend": -0.0375
   },
   {
    "expected": 18734,
@@ -1982,7 +1982,7 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 38.9,
-   "trend": -0.047,
+   "trend": -0.0314,
    "band_buy": 163307,
    "band_sell": 171106,
    "band_roi": 0.0268
@@ -2006,7 +2006,7 @@
    "age_hi": 8,
    "flags": "OK",
    "fill_h": 113.6,
-   "trend": 0.057,
+   "trend": 0.0572,
    "band_buy": 5251,
    "band_sell": 5548,
    "band_roi": 0.0356
@@ -2030,7 +2030,7 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 31.8,
-   "trend": -0.0252,
+   "trend": -0.0323,
    "band_buy": 241611,
    "band_sell": 256910,
    "band_roi": 0.0421
@@ -2050,8 +2050,8 @@
    "limit": 10000,
    "sells_h": 15338,
    "buys_h": 3713,
-   "age_lo": 1,
-   "age_hi": 2,
+   "age_lo": 2,
+   "age_hi": 3,
    "flags": "OK",
    "fill_h": 13.5,
    "trend": null,
@@ -2074,11 +2074,11 @@
    "limit": 70,
    "sells_h": 50,
    "buys_h": 172,
-   "age_lo": 1,
+   "age_lo": 2,
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 7.0,
-   "trend": 0.0173,
+   "trend": 0.0101,
    "band_buy": 63100,
    "band_sell": 65844,
    "band_roi": 0.0226
@@ -2126,7 +2126,7 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 20.8,
-   "trend": 0.1761
+   "trend": 0.1734
   },
   {
    "expected": 15406,
@@ -2168,7 +2168,7 @@
    "sells_h": 135,
    "buys_h": 476,
    "age_lo": 4,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 7.4,
    "trend": -0.0064,
@@ -2191,7 +2191,7 @@
    "limit": 70,
    "sells_h": 17,
    "buys_h": 21,
-   "age_lo": 3,
+   "age_lo": 4,
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 20.6,
@@ -2213,7 +2213,7 @@
    "sells_h": 1316,
    "buys_h": 625,
    "age_lo": 3,
-   "age_hi": 8,
+   "age_hi": 9,
    "flags": "OK",
    "fill_h": 1.0,
    "trend": 0.0667,
@@ -2261,7 +2261,7 @@
    "age_hi": 8,
    "flags": "OK",
    "fill_h": 294.1,
-   "trend": -0.0087
+   "trend": 0.0743
   },
   {
    "expected": 13208,
@@ -2278,11 +2278,11 @@
    "limit": 8,
    "sells_h": 30,
    "buys_h": 13,
-   "age_lo": 3,
+   "age_lo": 4,
    "age_hi": 4,
    "flags": "OK",
    "fill_h": 3.1,
-   "trend": -0.0075
+   "trend": -0.0062
   },
   {
    "expected": 12677,
@@ -2299,8 +2299,8 @@
    "limit": 10000,
    "sells_h": 1149,
    "buys_h": 834,
-   "age_lo": 8,
-   "age_hi": 2,
+   "age_lo": 9,
+   "age_hi": 3,
    "flags": "OK",
    "fill_h": 60.0,
    "trend": null
@@ -2324,7 +2324,7 @@
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 5.3,
-   "trend": 0.005
+   "trend": 0.0027
   },
   {
    "expected": 12490,
@@ -2366,7 +2366,7 @@
    "sells_h": 4759,
    "buys_h": 733,
    "age_lo": 21,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 68.2,
    "trend": 0.0067,
@@ -2389,8 +2389,8 @@
    "limit": 15,
    "sells_h": 9,
    "buys_h": 34,
-   "age_lo": 13,
-   "age_hi": 1,
+   "age_lo": 14,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 8.3,
    "trend": -0.0172,
@@ -2414,10 +2414,10 @@
    "sells_h": 10,
    "buys_h": 14,
    "age_lo": 17,
-   "age_hi": 2,
+   "age_hi": 3,
    "flags": "OK",
    "fill_h": 7.5,
-   "trend": -0.1063,
+   "trend": -0.1061,
    "band_buy": 48605,
    "band_sell": 53886,
    "band_roi": 0.0865
@@ -2438,7 +2438,7 @@
    "sells_h": 38,
    "buys_h": 94,
    "age_lo": 2,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 9.2,
    "trend": -0.0008,
@@ -2465,7 +2465,7 @@
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 326.8,
-   "trend": -0.067,
+   "trend": -0.0978,
    "band_buy": 9230,
    "band_sell": 10017,
    "band_roi": 0.0636
@@ -2489,10 +2489,10 @@
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 0.3,
-   "trend": 0.0168,
-   "band_buy": 4553,
+   "trend": 0.011,
+   "band_buy": 4356,
    "band_sell": 4900,
-   "band_roi": 0.0547
+   "band_roi": 0.1024
   },
   {
    "expected": 9486,
@@ -2510,10 +2510,10 @@
    "sells_h": 18,
    "buys_h": 14,
    "age_lo": 5,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 20.0,
-   "trend": -0.002,
+   "trend": -0.0063,
    "band_buy": 37001,
    "band_sell": 42971,
    "band_roi": 0.1381
@@ -2558,7 +2558,10 @@
    "age_hi": 8,
    "flags": "OK",
    "fill_h": 91.7,
-   "trend": 0.0345
+   "trend": 0.0353,
+   "band_buy": 7730,
+   "band_sell": 8787,
+   "band_roi": 0.1141
   },
   {
    "expected": 8407,
@@ -2600,7 +2603,7 @@
    "sells_h": 13,
    "buys_h": 5,
    "age_lo": 17,
-   "age_hi": 1,
+   "age_hi": 2,
    "flags": "OK",
    "fill_h": 5.0,
    "trend": null
@@ -2624,10 +2627,7 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 8.0,
-   "trend": 0.0096,
-   "band_buy": 93761,
-   "band_sell": 108851,
-   "band_roi": 0.1377
+   "trend": 0.0263
   },
   {
    "expected": 7760,
@@ -2669,10 +2669,10 @@
    "age_hi": 2,
    "flags": "OK",
    "fill_h": 2381.0,
-   "trend": -0.0023,
-   "band_buy": 44140,
-   "band_sell": 46650,
-   "band_roi": 0.0357
+   "trend": -0.0042,
+   "band_buy": 44141,
+   "band_sell": 46535,
+   "band_roi": 0.0332
   },
   {
    "expected": 6810,
@@ -2714,10 +2714,7 @@
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 7857.1,
-   "trend": 0.0007,
-   "band_buy": 136572,
-   "band_sell": 143000,
-   "band_roi": 0.0261
+   "trend": -0.0029
   },
   {
    "expected": 6076,
@@ -2810,7 +2807,7 @@
    "age_hi": 1,
    "flags": "OK",
    "fill_h": 10.8,
-   "trend": -0.0008,
+   "trend": 0.0095,
    "band_buy": 5358,
    "band_sell": 5737,
    "band_roi": 0.0495
