@@ -613,6 +613,15 @@
       "price": 150000,
       "cost": null,
       "note": "sellers jumped +8% above bid (L14)"
+    },
+    {
+      "ts": "2026-12-07T14:15:00Z",
+      "status": "SOLD",
+      "id": 19481,
+      "name": "Heavy ballista",
+      "qty": 8,
+      "price": 938000,
+      "cost": 885000
     }
   ],
   "closed": [
@@ -1116,6 +1125,18 @@
       "roi": 0.071,
       "closed": "2026-12-06T21:21:34.699Z",
       "opened": "2026-12-05T22:00:00Z"
+    },
+    {
+      "id": 19481,
+      "name": "Heavy ballista",
+      "qty": 8,
+      "buy": 885000,
+      "sell": 938000,
+      "tax": 150080,
+      "net": 273920,
+      "roi": 0.0387,
+      "closed": "2026-12-07T14:15:00Z",
+      "opened": "2026-12-06T18:55:00Z"
     }
   ]
 }

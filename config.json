@@ -31,11 +31,11 @@
       "name": "Zombie axe",
       "side": "SELL",
       "qty": 12,
-      "price": 1040000,
+      "price": 1100000,
       "target": 1040000,
       "stop": 1059840,
       "opened": "2026-12-06T09:10:00Z",
-      "note": "Zombie axe - fell 9% overnight, stop 1.06M breached; exit at ~1h-avg buyers 1.04M (~-1.02M)",
+      "note": "Zombie axe - listed ~1.1M by CHO; buyers 0.95-1.02M; decision pending",
       "cost": 1104000,
       "updated": "2026-12-07T09:42:00Z"
     },
@@ -53,19 +53,6 @@
       "updated": "2026-12-07T09:42:00Z"
     },
     {
-      "id": 19481,
-      "name": "Heavy ballista",
-      "side": "SELL",
-      "qty": 6,
-      "price": 938000,
-      "target": 938000,
-      "stop": 849600,
-      "opened": "2026-12-06T18:55:00Z",
-      "note": "Heavy ballista - cancel rest; sell ~6 bought (qty est)",
-      "cost": 885000,
-      "updated": "2026-12-07T09:42:00Z"
-    },
-    {
       "id": 4720,
       "name": "Dharok's platebody",
       "side": "SELL",
@@ -77,6 +64,39 @@
       "note": "Dharok's platebody - 15 bought; sell 705k",
       "cost": 688000,
       "updated": "2026-12-07T09:42:00Z"
+    },
+    {
+      "id": 22866,
+      "name": "Dragonfruit sapling",
+      "side": "BUY",
+      "qty": 100,
+      "price": 133500,
+      "target": 140000,
+      "stop": 128160,
+      "opened": "2026-12-07T14:15:00Z",
+      "note": "Dragonfruit sapling - afternoon pick 7 Dec"
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "side": "BUY",
+      "qty": 50,
+      "price": 241000,
+      "target": 255000,
+      "stop": 231360,
+      "opened": "2026-12-07T14:15:00Z",
+      "note": "Toktz-ket-xil - afternoon pick 7 Dec"
+    },
+    {
+      "id": 34033,
+      "name": "Ardeaglais teleport",
+      "side": "BUY",
+      "qty": 150,
+      "price": 32000,
+      "target": 35500,
+      "stop": 30720,
+      "opened": "2026-12-07T14:15:00Z",
+      "note": "Ardeaglais teleport - afternoon pick 7 Dec"
     }
   ],
   "topN": 100,
