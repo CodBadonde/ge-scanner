@@ -33,13 +33,13 @@
       "name": "Zombie axe",
       "side": "SELL",
       "qty": 12,
-      "price": 1100000,
-      "target": 1040000,
+      "price": 880000,
+      "target": 880000,
       "stop": 1059840,
       "opened": "2026-12-06T09:10:00Z",
-      "note": "Zombie axe - DELIBERATE HOLD by CHO 7 Dec 14:15 (stop 1.06M breached; buyers ~1.0M). Listed ~1.1M.",
+      "note": "Zombie axe - CHO exit at ~880k (8 Dec)",
       "cost": 1104000,
-      "updated": "2026-12-07T09:42:00Z"
+      "updated": "2026-12-08T08:15:00Z"
     },
     {
       "id": 22866,
