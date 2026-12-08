@@ -622,6 +622,26 @@
       "qty": 8,
       "price": 938000,
       "cost": 885000
+    },
+    {
+      "ts": "2026-12-08T08:15:00Z",
+      "status": "SOLD",
+      "id": 28933,
+      "name": "Sunfire fanatic helm",
+      "qty": 12,
+      "price": 905000,
+      "cost": 880000,
+      "note": "complete in 08:12 screenshot"
+    },
+    {
+      "ts": "2026-12-08T08:15:00Z",
+      "status": "SOLD",
+      "id": 4720,
+      "name": "Dharok's platebody",
+      "qty": 15,
+      "price": 705000,
+      "cost": 688000,
+      "note": "complete in 08:12 screenshot"
     }
   ],
   "closed": [
@@ -1137,6 +1157,32 @@
       "roi": 0.0387,
       "closed": "2026-12-07T14:15:00Z",
       "opened": "2026-12-06T18:55:00Z"
+    },
+    {
+      "id": 28933,
+      "name": "Sunfire fanatic helm",
+      "qty": 12,
+      "buy": 880000,
+      "sell": 905000,
+      "tax": 217200,
+      "net": 82800,
+      "roi": 0.0078,
+      "closed": "2026-12-08T02:00:00Z",
+      "opened": null,
+      "note": "time approx"
+    },
+    {
+      "id": 4720,
+      "name": "Dharok's platebody",
+      "qty": 15,
+      "buy": 688000,
+      "sell": 705000,
+      "tax": 211500,
+      "net": 43500,
+      "roi": 0.0042,
+      "closed": "2026-12-08T02:00:00Z",
+      "opened": null,
+      "note": "time approx"
     }
   ]
 }
