@@ -1,6 +1,6 @@
 # GE Scanner – top candidates
 
-**Updated:** 2026-12-08 19:30 UK time
+**Updated:** 2026-12-08 19:31 UK time
 **Data:** newest trade 19:29 · volume window ends 19:30 (5m×12) · **209** items passed filters
 
 ## Your positions (live)
@@ -10,7 +10,7 @@
 | Antler guard | SELL 26 @ 310,000 | 295,000 (1m) | 279,651 (14m) | 293,721 / 278,417 | Above market: buyers 4.8% below your sell · break-even 282,653 |
 | Zombie axe | SELL 12 @ 880,000 | 879,968 (2m) | 873,885 (1m) | 900,760 / 882,238 | Above market: buyers 0.0% below your sell · break-even 1,126,531 · ⚠️ BELOW break-even (deliberate exit?) |
 | Dragonfruit sapling | BUY 100 @ 133,500 | 140,582 (1m) | 140,308 (3m) | 145,132 / 139,934 | Waiting: sellers 5.1% above your buy |
-| Toktz-ket-xil | SELL 35 @ 255,000 | 256,686 (4m) | 251,164 (2m) | 254,449 / 246,763 | Filling: buyers at/above your price · break-even 245,918 |
+| Toktz-ket-xil | SELL 35 @ 255,000 | 256,686 (4m) | 251,164 (3m) | 254,449 / 246,763 | Filling: buyers at/above your price · break-even 245,918 |
 | Ardeaglais teleport | BUY 150 @ 32,000 | 35,600 (11m) | 34,100 (4m) | 35,317 / 32,791 | Waiting: sellers 6.6% above your buy |
 
 ## New candidates
