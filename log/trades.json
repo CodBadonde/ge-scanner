@@ -692,6 +692,46 @@
       "price": 32000,
       "cost": null,
       "note": "CHO: everything sold 9 Dec 17:05; final qty/prices TBC from GE History"
+    },
+    {
+      "ts": "2026-12-09T17:09:00Z",
+      "status": "SOLD",
+      "id": 22866,
+      "name": "Dragonfruit sapling",
+      "qty": 4,
+      "price": 149883,
+      "cost": 133500,
+      "note": "CHO reported in chat"
+    },
+    {
+      "ts": "2026-12-09T17:09:00Z",
+      "status": "SOLD",
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 36,
+      "price": 249900,
+      "cost": 241000,
+      "note": "CHO reported in chat"
+    },
+    {
+      "ts": "2026-12-09T17:09:00Z",
+      "status": "SOLD",
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 24,
+      "price": 294600,
+      "cost": 277000,
+      "note": "CHO reported in chat"
+    },
+    {
+      "ts": "2026-12-09T17:09:00Z",
+      "status": "SOLD",
+      "id": 28810,
+      "name": "Zombie axe",
+      "qty": 12,
+      "price": 862400,
+      "cost": 1104000,
+      "note": "CHO reported in chat"
     }
   ],
   "closed": [
@@ -1233,6 +1273,58 @@
       "closed": "2026-12-08T02:00:00Z",
       "opened": null,
       "note": "time approx"
+    },
+    {
+      "id": 22866,
+      "name": "Dragonfruit sapling",
+      "qty": 4,
+      "buy": 133500,
+      "sell": 149883,
+      "tax": 11988,
+      "net": 53544,
+      "roi": 0.1003,
+      "closed": "2026-12-09T17:00:00Z",
+      "opened": null,
+      "note": "CHO reported; time approx"
+    },
+    {
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 36,
+      "buy": 241000,
+      "sell": 249900,
+      "tax": 179928,
+      "net": 140472,
+      "roi": 0.0162,
+      "closed": "2026-12-09T17:00:00Z",
+      "opened": null,
+      "note": "CHO reported; time approx"
+    },
+    {
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 24,
+      "buy": 277000,
+      "sell": 294600,
+      "tax": 141408,
+      "net": 280992,
+      "roi": 0.0423,
+      "closed": "2026-12-09T17:00:00Z",
+      "opened": null,
+      "note": "CHO reported; time approx"
+    },
+    {
+      "id": 28810,
+      "name": "Zombie axe",
+      "qty": 12,
+      "buy": 1104000,
+      "sell": 862400,
+      "tax": 206976,
+      "net": -3106176,
+      "roi": -0.2345,
+      "closed": "2026-12-09T17:00:00Z",
+      "opened": null,
+      "note": "CHO reported; time approx"
     }
   ]
 }
