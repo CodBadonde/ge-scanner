@@ -642,6 +642,56 @@
       "price": 705000,
       "cost": 688000,
       "note": "complete in 08:12 screenshot"
+    },
+    {
+      "ts": "2026-12-09T17:05:00Z",
+      "status": "CLEARED",
+      "id": 31081,
+      "name": "Antler guard",
+      "qty": 26,
+      "price": 294000,
+      "cost": 277000,
+      "note": "CHO: everything sold 9 Dec 17:05; final qty/prices TBC from GE History"
+    },
+    {
+      "ts": "2026-12-09T17:05:00Z",
+      "status": "CLEARED",
+      "id": 28810,
+      "name": "Zombie axe",
+      "qty": 12,
+      "price": 975000,
+      "cost": 1104000,
+      "note": "CHO: everything sold 9 Dec 17:05; final qty/prices TBC from GE History"
+    },
+    {
+      "ts": "2026-12-09T17:05:00Z",
+      "status": "CLEARED",
+      "id": 22866,
+      "name": "Dragonfruit sapling",
+      "qty": 100,
+      "price": 133500,
+      "cost": null,
+      "note": "CHO: everything sold 9 Dec 17:05; final qty/prices TBC from GE History"
+    },
+    {
+      "ts": "2026-12-09T17:05:00Z",
+      "status": "CLEARED",
+      "id": 6524,
+      "name": "Toktz-ket-xil",
+      "qty": 35,
+      "price": 251000,
+      "cost": 241000,
+      "note": "CHO: everything sold 9 Dec 17:05; final qty/prices TBC from GE History"
+    },
+    {
+      "ts": "2026-12-09T17:05:00Z",
+      "status": "CLEARED",
+      "id": 34033,
+      "name": "Ardeaglais teleport",
+      "qty": 150,
+      "price": 32000,
+      "cost": null,
+      "note": "CHO: everything sold 9 Dec 17:05; final qty/prices TBC from GE History"
     }
   ],
   "closed": [
