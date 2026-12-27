@@ -1,7 +1,7 @@
 # GE Scanner – top candidates
 
-**Updated:** 2026-12-27 17:10 UK time
-**Data:** newest trade 17:09 · volume window ends 17:10 (5m×12) · **239** items passed filters
+**Updated:** 2026-12-27 17:11 UK time
+**Data:** newest trade 17:09 · volume window ends 17:10 (5m×12) · **236** items passed filters
 
 Screening only. Prices must be confirmed live before any offer.
 
@@ -98,14 +98,14 @@ Screening only. Prices must be confirmed live before any offer.
 | 89 | Black d'hide chaps | 3,411 | 3,740 | 255 | 7.5% | 70 | 238,770 | 17,850 | 17,850 | 1,531,539 | 787/449 | OK |
 | 90 | Sarachnis cudgel | 72,057 | 79,113 | 5,474 | 7.6% | 70 | 5,043,990 | 383,180 | 17,517 | 576,456 | 11/8 | OK |
 | 91 | Summer pie | 1,035 | 1,070 | 14 | 1.4% | 10000 | 10,350,000 | 140,000 | 17,427 | 3,220,920 | 3112/19941 | OK |
-| 92 | Rune claws | 6,197 | 6,613 | 284 | 4.6% | 70 | 433,790 | 19,880 | 17,267 | 941,944 | 152/282 | OK |
-| 93 | Young impling jar | 3,364 | 3,499 | 66 | 2.0% | 18000 | 60,552,000 | 1,188,000 | 17,081 | 2,176,508 | 3350/647 | OK |
-| 94 | Granite shield | 38,441 | 41,481 | 2,211 | 5.8% | 70 | 2,690,870 | 154,770 | 16,804 | 730,379 | 80/19 | OK |
-| 95 | Leaf-bladed battleaxe | 56,554 | 60,750 | 2,981 | 5.3% | 70 | 3,958,780 | 208,670 | 16,694 | 791,756 | 15/14 | OK |
-| 96 | Verac's plateskirt | 227,620 | 239,360 | 6,953 | 3.1% | 15 | 3,414,300 | 104,295 | 16,687 | 1,365,720 | 38/6 | OK |
-| 97 | Ancient d'hide body | 77,689 | 83,516 | 4,157 | 5.4% | 8 | 621,512 | 33,256 | 16,628 | 776,890 | 12/10 | OK |
-| 98 | Dragon axe | 61,622 | 64,736 | 1,820 | 3.0% | 40 | 2,464,880 | 72,800 | 16,016 | 1,355,684 | 32/22 | OK |
-| 99 | Mind altar teleport (tablet) | 3,607 | 3,954 | 268 | 7.4% | 10000 | 36,070,000 | 2,680,000 | 15,973 | 537,443 | 149/234 | OK |
-| 100 | Rune crossbow | 9,081 | 9,498 | 228 | 2.5% | 70 | 635,670 | 15,960 | 15,960 | 2,479,113 | 407/273 | OK |
+| 92 | Young impling jar | 3,364 | 3,499 | 66 | 2.0% | 18000 | 60,552,000 | 1,188,000 | 17,081 | 2,176,508 | 3350/647 | OK |
+| 93 | Granite shield | 38,441 | 41,481 | 2,211 | 5.8% | 70 | 2,690,870 | 154,770 | 16,804 | 730,379 | 80/19 | OK |
+| 94 | Leaf-bladed battleaxe | 56,554 | 60,750 | 2,981 | 5.3% | 70 | 3,958,780 | 208,670 | 16,694 | 791,756 | 15/14 | OK |
+| 95 | Verac's plateskirt | 227,620 | 239,360 | 6,953 | 3.1% | 15 | 3,414,300 | 104,295 | 16,687 | 1,365,720 | 38/6 | OK |
+| 96 | Ancient d'hide body | 77,689 | 83,516 | 4,157 | 5.4% | 8 | 621,512 | 33,256 | 16,628 | 776,890 | 12/10 | OK |
+| 97 | Dragon axe | 61,622 | 64,736 | 1,820 | 3.0% | 40 | 2,464,880 | 72,800 | 16,016 | 1,355,684 | 32/22 | OK |
+| 98 | Mind altar teleport (tablet) | 3,607 | 3,954 | 268 | 7.4% | 10000 | 36,070,000 | 2,680,000 | 15,973 | 537,443 | 149/234 | OK |
+| 99 | Rune crossbow | 9,081 | 9,498 | 228 | 2.5% | 70 | 635,670 | 15,960 | 15,960 | 2,479,113 | 407/273 | OK |
+| 100 | Cannon stand | 193,054 | 203,758 | 6,629 | 3.4% | 70 | 13,513,780 | 464,030 | 15,910 | 1,158,324 | 6/20 | OK |
 
 Max qty = full 4h buy limit (sizing is decided at check-in, not here). Exp. net = net at max × likely fill share (10% of thin-side volume over 4h). Flags: MOVING = price >8% from the 1h average (dump/spike); WIDE_SPREAD = spread >3× normal; INVERTED = instabuy below instasell.
