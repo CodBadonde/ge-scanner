@@ -1,7 +1,7 @@
 # GE Scanner – top candidates
 
-**Updated:** 2026-12-27 22:20 UK time
-**Data:** newest trade 22:19 · volume window ends 22:20 (5m×12) · **240** items passed filters
+**Updated:** 2026-12-27 22:21 UK time
+**Data:** newest trade 22:19 · volume window ends 22:20 (5m×12) · **239** items passed filters
 
 Screening only. Prices must be confirmed live before any offer.
 
